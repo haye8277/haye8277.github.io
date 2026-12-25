@@ -1,0 +1,158 @@
+# Design: the Dragon, in teal
+
+Jacob picked this on 2026-12-25 after four rounds. This file is the source for stage 4. If the build and this file disagree, fix one of them the same day.
+
+Working reference: `index.html`, `sale-manager.html` and `dragon.css` in `C:\Users\Jacob\Documents\GitHub\personal site\directions`, outside this repository.
+
+## The idea
+
+**It looks like magic. It's mostly homework.**
+
+The background is a real fractal, a Julia set, worked out by a script and lit like an object. From far away it looks like a dragon's scales. Up close it is the same small rule, repeated with patience. That is the point of the headline and of Jacob.
+
+What someone should remember an hour later: the teal dragon, the headline, his face.
+
+Three things carry the look. Everything else stays quiet.
+
+1. The dragon, one picture behind the whole page.
+2. Very large, plain headlines.
+3. His portrait, lit by the same light as the dragon.
+
+## Never
+
+- No swords, sabers, ships or dragons drawn as pictures. Jacob asked for the lightsaber to go. The fantasy is in the pattern. The only place for the little ships is the 404 page, see "Small jokes".
+- No orange. No pale teal page colour. That was the old site.
+- No cards, boxes, rounded panels or drop shadows. Text sits on the page with a soft shade behind it.
+- No small capital labels above headings, no icons beside headings, no scrolling strips.
+- No second accent colour.
+- No text on the bright part of the dragon without the shade.
+- No change to Jacob's face in the photo. Colour and edge light only.
+
+## Colour
+
+One set of names, two themes. Numbers in brackets are contrast against the page colour. The rule is 4.5 for text and 3 for large text.
+
+| Name | Used for | Light | Dark |
+|---|---|---|---|
+| `--ink` | The page itself, and the shade behind text | `#fbf9f3` warm paper | `#02070b` near black |
+| `--strong` | Headings, menu, footer | `#082c3b` (13.9) | `#ffffff` (20.2) |
+| `--text` | Reading text | `#2b4954` (9.1) | `#d0e2e3` (15.1) |
+| `--hot` | The one accent: service names, the biggest number, the email address, focus ring | `#0a6871` (6.2) | `#7fe3d8` (13.4) |
+| `--line` | Thin rules between list items, never the only sign of anything | `#cbd8d3` | `#17434d` |
+| `--btn` and `--btn-t` | Button and its text | `#0a6871`, `#ffffff` (6.5) | `#7fe3d8`, `#02161a` (12.3) |
+| `--btn-h` | Button under the pointer | `#064550` | `#c4f8f0` |
+
+The theme follows the visitor's system until they press the switch. Their choice is kept in the browser. It has to be applied before the page paints, so no one sees a flash of the wrong theme.
+
+## Type
+
+Two free fonts, both made for Radio Canada, both variable, both hosted on the site. About 44 KB together. They are drawn for screens, they are Canadian, and they handle French accents.
+
+| Font | File | Used for |
+|---|---|---|
+| Radio Canada Big, 700 | 18 KB | Headings, big numbers, the email address |
+| Radio Canada, 400 to 700 | 25 KB | Everything else |
+
+Headings are set at -0.02em spacing and 1.1 line height, in sentence case. The hero is tighter, 0.98 to 1.02. Reading text is never smaller than 17 px, with a 1.6 line height and lines no longer than 36em.
+
+| Piece | Phone | Tablet, 600 up | Computer, 900 up |
+|---|---|---|---|
+| Hero headline | 36 to 52 px, by width | 76 px | 70 to 104 px, by width |
+| Closing headline | 46 px | 68 px | 96 px |
+| Section heading | 36 px | 46 px | 56 px |
+| Service name | 34 px | 42 px | 50 px |
+| Small heading | 24 px | 24 px | 28 px |
+| Lead text | 20 px | 20 px | 23 px |
+| Reading text | 18 px | 18 px | 20 px |
+| Menu, footer | 17 px | 17 px | 19 px, footer 17 px |
+
+## Space
+
+- Page column: 1240 px at most, with 16 px at each side on a phone.
+- Reading column on a computer: 600 px, always on the left. The dragon owns the right.
+- Sections: 130 px above and below on a phone, 190 px on a computer. The numbers section gets 260 px.
+- Between sections there is an empty stretch, `.see`, 46% of the screen height on a phone and 60% on a computer. It is there so the dragon can be seen. It is the most important space on the page, so don't fill it.
+- List items: 24 px above and below on a phone, 32 px on a computer, with a 2 px rule on top.
+- Corners are square. Only the small portrait and the theme switch are round.
+
+## The dragon
+
+A fixed layer behind the page. It never moves with the text.
+
+Every page looks at a different spot in the same dragon, so moving through the site feels like moving through one place. Each spot needs four files: wide and tall, light and dark.
+
+| Spot | Page | Centre | Width of view, wide / tall |
+|---|---|---|---|
+| Home | Home | 0, 0 | 3.0 / 1.55 |
+| Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.34 |
+| Spare | A second project | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
+| Spare | About or blog | 0.1876044120088252, 0.23373404008687548 | about 0.62 |
+
+The number behind all of them is c = -0.79 + 0.15i. Keep it. Changing it makes a different animal.
+
+- Wide file 2240 by 1400, tall file 860 by 1862, AVIF. Phones get the tall one. Tablets get the wide one, framed at the top. A visitor only downloads the one they need.
+- Dark is lit by a warm light from one side and a cool light from the other. Light is teal enamel on paper. They are two separate pictures, not one picture with a filter.
+- Pages with a lot of reading, such as blog posts, show the dragon at the top only and then plain page colour.
+- To make or change one, use the scripts in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`: `frac.mjs` works it out, `final_teal.py` colours and saves it, `face_teal.py` lights the portrait.
+
+### The shade
+
+Text never gets a box. It gets a soft patch of the page colour that fades out before its edges.
+
+- Phone: the whole width, 90% strong, fading over 120 px above and below.
+- Computer, text on the left: 92% strong behind the column, gone about 300 px past its edge.
+- The shade is measured from where the text column ends, `--mid`, not from the middle of the window. Using the middle failed the contrast rule on small laptops.
+- Computer, full width text such as the numbers: 89%, so the dragon is a ghost behind them.
+
+## Motion
+
+One movement: on screens 900 px and wider, the dragon slowly grows and turns as the page scrolls. It ends at 1.5 times the size, turned 8 degrees. Home turns left, projects turn right.
+
+- It is tied to the scroll bar in CSS. No JavaScript. Browsers without support show a still picture.
+- 8 degrees is the limit. At 12, a bare corner shows on ultrawide screens.
+- Off for anyone who prefers reduced motion, and off on phones.
+- Nothing fades in, slides in or waits. Text is there from the first moment.
+
+## Components
+
+| Component | What it is | Notes |
+|---|---|---|
+| Header | Monogram, name, Work, About, Blog, Email, theme switch | See through, on a soft shade. The name hides under 700 px. The current page is underlined. No menu button is needed at any width |
+| Hero | Headline, small round portrait beside one sentence, button and written address | Fills the first screen, text at the bottom left. The button must be on the first screen at 375 by 667 |
+| Project hero | "All projects" link, name, one line | Same shape, no portrait |
+| Service list | Name in teal, one short paragraph | Three rows with a rule on top |
+| Numbers | Four facts, each smaller than the last | The shrinking copies the fractal. One row from 1180 px, two by two from 900, stacked below that. The first is teal |
+| Stories | Three short true stories under the numbers | Three columns on a computer |
+| Project list | Name and one line, the whole row is the link | A list on purpose, not cards |
+| Portrait | Cut out, standing in front of the dragon, sweater fading at the edge | Light and dark versions |
+| Price figure | $40, $32, $40 | Only for Sale Manager. Every strong project gets one figure that explains it, drawn in type and rules |
+| Story parts | What was wrong, What I did, The result | Same three headings on every project page |
+| Next project | One link in large type | |
+| Close | "Tell me what's stuck.", two sentences, the address in large type | On every page except the 404 |
+| Footer | Copyright and links | Fades up from the page colour, no hard edge |
+
+Buttons are square, 54 px tall on a phone and 60 on a computer. Links in text are underlined. Every link and button is at least 44 px tall.
+
+## Small jokes and the hand drawn feel
+
+The brief asks to keep both. They are lighter in this look than on the old site, so they need a home on purpose:
+
+- The JH monogram stays as drawn, in the header of every page. It is the main hand drawn piece.
+- The headline is the main joke, with "Look closer", "Closer still" and "Up close, it's just me" running down the page.
+- The 404 page keeps its joke and the little ships, drawn in one line weight in `--hot`.
+- The droid jokes move into the text in stage 5.
+
+## Pages still to design in stage 4
+
+About, blog list, blog post, 404 and the pages for the other strong projects. They use the parts above. A new part needs a line in this file.
+
+## Rules the build must meet
+
+- WCAG 2.2 AA in both themes, measured on the real pixels behind the text and not only on the colour table.
+- A "Skip to the content" link as the first stop for keyboards. The mock ups don't have it yet.
+- A 3 px focus ring in `--hot`, 3 px away from the item.
+- Works at 320 px wide with no sideways scrolling, and at 200% zoom.
+- Printing hides the dragon and prints black on white. Nothing goes missing.
+- First visit budget: 200 KB on a phone and 300 KB on a computer. The mock ups are at 176 and 245 for home, 159 and 259 for the project.
+- The dragon loads early on the home page because it is the biggest thing on the screen. The large portrait loads only when needed, and only in the theme being used.
+- AVIF first, with a WebP copy for older browsers. If neither loads, the page colour is already right and all text can still be read.

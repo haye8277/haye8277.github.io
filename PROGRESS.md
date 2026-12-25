@@ -7,7 +7,7 @@ Read this first when picking the work up again. This repository is public, so no
 | Stage | State |
 |---|---|
 | 1. Audit | Done |
-| 2. Design | Rounds one to three shown, none picked. Round four is three computed fractals (K, L, M) in four colours on a new home page, waiting for his pick. Then the project page in that look, then `DESIGN.md` |
+| 2. Design | Done, waiting for Jacob's OK on the project page. He picked the Dragon in teal on 2026-12-25. Everything about the look is in `DESIGN.md` |
 | 3. Move to Astro | Not started |
 | 4. Build | Not started |
 | 5. Text | Not started |
@@ -18,7 +18,7 @@ Read this first when picking the work up again. This repository is public, so no
 - Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
 - Branch: `astro-redesign`, local only. Nothing has been pushed.
 - Live site: `master` at 4c21a99, identical on GitHub and on this PC.
-- Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), this file. Later: `DESIGN.md`, `COPY_CHANGES.md`.
+- Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), `DESIGN.md` (the look), this file. Later: `COPY_CHANGES.md`.
 
 ## Rules that never change
 
@@ -147,7 +147,7 @@ Looked at on 375 and 1440: home, about, projects, blog and the newest post in bo
 
 ## Stage 2: the directions
 
-Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html` for round four, `round-three.html` and `round-two.html` for the earlier ones).
+Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html` for the chosen look, `round-four.html`, `round-three.html` and `round-two.html` for the earlier ones).
 
 ### Round one, turned down
 
@@ -180,7 +180,7 @@ Checked: 16 combinations of background, size and theme. No sideways scrolling, a
 
 Jacob's verdict: the right direction but still not right. J was closest. Too literal, too flat, wrong colours. The mood is a mix of cinematic space, old magic and sleek technical, and he likes fractals. The photo, the layout and the headline needed work too.
 
-### Round four, waiting for a pick
+### Round four, the Dragon in teal was picked
 
 One new home page. The background is a real fractal, worked out by a script and lit by a warm light and a cool light, so it has depth. No swords, ships or sabers drawn anywhere: Jacob asked for the lightsaber to go. A bar at the bottom swaps scene and colour. It is for the preview only.
 
@@ -198,8 +198,19 @@ Checked: 48 combinations of scene, colour, size and theme. No sideways scrolling
 
 The tools that make the pictures are in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`, outside this repository.
 
+### The chosen look: Dragon in teal
+
+Two finished mock ups, home and the Sale Manager project page, both themes. `DESIGN.md` holds the colours, type, spacing, parts and rules.
+
+What changed after the pick: the blue leaned out of the teal so it reads as teal, the light theme sits on warm paper instead of pale blue, and the project page looks at its own spot deeper in the same dragon.
+
+Checked: both pages in both themes at 375, 768, 900, 1024, 1200 and 1440, and earlier the same day at 320, 1920 and 2560. No sideways scrolling, all text passes the AA contrast rule on the real pixels, the theme follows the system and remembers a choice, motion follows the scroll bar and stops with reduced motion, no bare corners up to 3440 wide. First visit: home 176 KB on a phone and 245 KB on a computer, project 159 and 259 KB. Not tried on a real phone.
+
+Found and fixed on the way: at small laptop widths the shade stopped short of the text and failed contrast, the portrait shrank to a stamp, and a 12 degree turn showed a bare corner on ultrawide screens.
+
 ## Decisions so far
 
+- The look: Dragon, teal, "It looks like magic. It's mostly homework."
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.
 - New claim from Jacob: "millions of dollars earned from my work". Settle the exact wording in stage 5.
@@ -207,4 +218,4 @@ The tools that make the pictures are in `C:\Users\Jacob\Documents\GitHub\persona
 
 ## Waiting on Jacob
 
-1. Which scene, colour and headline to build on.
+1. OK on the project page and `DESIGN.md`, then stage 3, the move to Astro, can start.
