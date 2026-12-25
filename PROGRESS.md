@@ -1,0 +1,158 @@
+# Progress: kneejar.com redesign, Jekyll to Astro
+
+Read this first when picking the work up again. This repository is public, so nothing private goes in here. Private points are raised with Jacob in chat.
+
+## Where things stand
+
+| Stage | State |
+|---|---|
+| 1. Audit | Done, waiting for Jacob's go ahead |
+| 2. Design | Next. Three directions, home and project page, 375 and 1440 |
+| 3. Move to Astro | Not started |
+| 4. Build | Not started |
+| 5. Text | Not started |
+| 6. New post and project | Not started, needs an interview |
+| 7. Review and test | Not started |
+| 8. Launch plan | Not started |
+
+- Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
+- Branch: `astro-redesign`, local only. Nothing has been pushed.
+- Live site: `master` at e9d897c, identical on GitHub and on this PC.
+- Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), this file. Later: `DESIGN.md`, `COPY_CHANGES.md`.
+
+## Rules that never change
+
+1. Pushing to `master` publishes. Never push, merge or change GitHub settings without a clear yes.
+2. Do not use oneshot, land-and-deploy or gstack-ship.
+3. Never name the employer, its brands or its stores. Not in pages, code, notes or commit messages.
+4. Never invent clients, results, numbers, quotes or dates. Ask.
+5. Never commit anything listed in `.gitignore`.
+6. Site text: Canadian spelling, no hyphens or dashes, no "cozy", keep the casual voice. Old posts keep their wording.
+7. Stop after every stage, and after each page in stage 4, with screenshots at 375 and 1440 in light and dark.
+
+## Skills
+
+| Asked for | Found |
+|---|---|
+| ponytail-audit, ponytail-review, stop-slop | Yes |
+| gstack-review | Yes, installed under the name `review` |
+| design-direction, web-design, dogfood | Not installed. Do that work by hand |
+
+## Verdict on moving
+
+No strong reason to stay on Jekyll. The site is small and works, but it can't be built on this PC, nothing checks it before it goes live, and each project page would be hand made. The cost of moving is a set of packages to keep updated and one GitHub Pages setting to change on launch day.
+
+## Audit of the code
+
+What this repo does: a personal site of 4 pages, 15 posts and a 404 page. GitHub builds it with Jekyll on every push to `master`, and Cloudflare sits in front. Assumed load: a few visitors at a time, one editor.
+
+### Must fix
+
+1. **Contact links depend on a Cloudflare script** (every page, live only)
+   - What this is: Cloudflare swaps each email link for a scrambled one, then a script puts it back.
+   - Problem: if that script is blocked or fails, "Start a conversation" opens a 404 page and the address reads "[email protected]". Tested by blocking the script.
+   - Fix: wrap the address in Cloudflare's `email_off` comments, or turn off Email Address Obfuscation.
+   - If we skip it: some people who want to hire Jacob can't.
+2. **The phone home page is slow** (`_includes/head.html`, `index.html`)
+   - What this is: the main text waits for Google's font file and the stylesheet, then for its entrance animation.
+   - Problem: main content shows at 4.3 s on a phone, and 268 KB of the 396 KB is fonts.
+   - Fix: host fewer, smaller fonts on the site, and never animate the headline in.
+   - If we skip it: the first impression on a phone is a blank page.
+
+### Should fix
+
+3. **Printing or saving as PDF leaves blanks** (`_layouts/default.html`, `_sass/_layout.scss`)
+   - What this is: sections stay invisible until you scroll to them.
+   - Problem: print the About page without scrolling and 26 blocks are missing.
+   - Fix: content is visible by default. Motion only adds to it.
+   - If we skip it: anyone passing the page to a boss as a PDF sends half of it.
+4. **Reduced motion still hides things** (`_sass/_layout.scss:76`)
+   - What this is: people who turn motion off should see everything at once.
+   - Problem: the animation length is cut but not its delay, so the name and the role labels are missing for about a second, then pop in.
+   - Fix: no animation at all under reduced motion.
+   - If we skip it: the setting does the opposite of what it promises.
+5. **An invisible button takes keyboard focus** (`_layouts/default.html:23`)
+   - What this is: "Back to top" is hidden until you scroll.
+   - Problem: it is only see through, so a keyboard user lands on nothing at the top of a page.
+   - Fix: leave the button out of the new design, or hide it properly.
+   - If we skip it: small but real annoyance for keyboard users.
+6. **Nothing checks a change before it is public** (whole repo)
+   - What this is: a push to `master` goes straight to visitors.
+   - Problem: a mistyped address or a broken link is live before anyone sees it, and there is no way to run the same build here.
+   - Fix: build in GitHub Actions and test every row in `URLS.md` before publishing.
+   - If we skip it: the first person to find a mistake is a visitor.
+7. **No security headers, and a script the repo doesn't know about** (live only)
+   - What this is: headers are short rules the server sends to the browser. Cloudflare also adds a visitor statistics script to every page.
+   - Problem: none of the six usual headers are sent, so another site can show kneejar.com inside a frame. A strict content policy would also block the statistics script.
+   - Fix: a content policy inside each page. The rest are switches in Cloudflare, listed in stage 7. Decide whether to keep the statistics.
+   - If we skip it: low risk for a site with no login, but easy to do right.
+8. **Search engines get thin details for posts** (`_layouts/post.html`, `_includes/head.html:44`)
+   - What this is: each page tells search engines what it is about.
+   - Problem: three 2016 posts describe themselves as "Site Updates" or "In the new update:". Posts lack the full structured data the pages have.
+   - Fix: written descriptions for those three, and proper article data on every post.
+   - If we skip it: weak search listings.
+9. **One project lives in three places** (`blog.html:18`, `blog.html:37`, `projects.html`)
+   - What this is: the blog picks a project picture from a hand kept list of post names.
+   - Problem: add a project and forget one list, and its card has no picture.
+   - Fix: one file per project, read by every page that needs it.
+   - If we skip it: every new project is three edits.
+10. **The styles have outgrown the site** (`_sass/_layout.scss`)
+    - What this is: 3,718 lines, 247 named styles and 40 animations for five kinds of page.
+    - Problem: small changes have side effects, which happened several times in November.
+    - Fix: start again from `DESIGN.md`, with each component keeping its own styles.
+    - If we skip it: the redesign inherits the tangle.
+
+### Nice to have
+
+11. The 23 KB monogram drawing is pasted into every page. Simplify the drawing, or share one file.
+12. The "9" in "9 years" is typed by hand and goes out of date in September 2027. Work it out from the start date at build time.
+13. `http://kneejar.com` takes two hops to reach the secure address. One Cloudflare rule fixes it.
+14. Two branches from 2016, `buildbranch` and `livebranch`, hold nothing that isn't in `master`.
+15. `.visually-hidden` is never used.
+
+Verdict: healthy, small and safe. Fix the contact links first.
+
+Not checked: Cloudflare settings, the LinkedIn profile, and a real phone in the hand.
+
+## Audit of the pages
+
+Looked at in light and dark, at 375 and 1440: home, about, projects, blog, the newest post, four 2016 posts, another 2026 post and the 404 page. No sideways scrolling and no script errors anywhere.
+
+**Keep:** the JH monogram, the portrait, the handwriting, the little ships and the droid jokes, the 404 joke, both themes and the switch, one file per post, the honest tone.
+
+**Change**
+
+- The offer. "Open to select consulting work" is small grey text under two buttons that lead elsewhere. The main button should be about hiring Jacob.
+- The headline. "Marketing that actually connects with people" could be anyone's. It should say who, what and for whom.
+- Projects. One long page. The strongest ones get their own page with the problem, what he did and the result.
+- The proof. The best stories, the launch, three brands and the PR recovery, have no page and no detail.
+- Long 2016 openings are set as large intro text, so one of them fills a phone screen and a half.
+
+**Remove**
+
+- The repeats: "serious about, creative about" three times, the smile three times, the convention three times, and organic or no vanity seven times.
+- The six matching expertise cards, the scrolling strip, the "right now" box and the floating labels.
+- The blog on the home page as three equal cards.
+
+**Claims that need Jacob's word**
+
+- "9 years for the same group of brands" sits next to "enough small businesses behind me to spot the patterns". Which is right, or are both?
+- Are 100K+ followers, 1M+ monthly views and roughly 1,000 attendees still right today?
+
+## Facts for stage 3
+
+- Post addresses come from the category line in each post: `site update` becomes `/site/update/`, `Day 1` becomes `/day/1/`, and `site update;` keeps its semicolon. Posts from 2026 have no category. Copy the addresses from `URLS.md` and don't recalculate them.
+- Dates in the 2016 posts carry a time zone. The 2026 ones are a plain day, Toronto time.
+- The feed has the newest 10 posts, full text, with the full address as the id.
+- GitHub Pages today: source is the `master` branch, old style build, custom domain `www.kneejar.com`, custom 404. The `github-pages` environment only allows chosen branches.
+- GitHub shows no certificate of its own for the domain because Cloudflare handles HTTPS. "Enforce HTTPS" is off in GitHub. Don't touch either without checking the Cloudflare mode first.
+- Cloudflare keeps the stylesheet for 4 hours and pages are not cached. File names with a hash solve the first.
+- Versions seen on 2026-12-24: Astro 7.5.3 (needs Node 22.23.4 or newer, this PC has 24.14.0), `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8, `withastro/action` 6.1.4, `actions/checkout` 7.0.1, `actions/deploy-pages` 5.0.1.
+- ESET on this PC unpacks web traffic, so weights measured here read high. Compare like with like.
+
+## Waiting on Jacob
+
+1. The private point raised in chat.
+2. What he most wants to be hired for.
+3. Keep or drop Cloudflare's visitor statistics.
+4. The two claims above.
