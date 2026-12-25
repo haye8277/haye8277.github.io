@@ -206,10 +206,13 @@ What changed after the pick: the blue leaned out of the teal so it reads as teal
 
 Checked: both pages in both themes at 375, 768, 900, 1024, 1200 and 1440, and earlier the same day at 320, 1920 and 2560. No sideways scrolling, all text passes the AA contrast rule on the real pixels, the theme follows the system and remembers a choice, motion follows the scroll bar and stops with reduced motion, no bare corners up to 3440 wide. First visit: home 176 KB on a phone and 245 KB on a computer, project 159 and 259 KB. Not tried on a real phone.
 
+Then Jacob asked for movement in the background. The home dragon breathes and its spirals coil. The project page winds into its spiral forever. It uses one small script, bends the picture already on the page, and has a pause button that is remembered. The phone picture for the project page was made again, closer in, so the winding never reaches the edge of the part that repeats. First visit is now 188 and 256 KB for home, 193 and 270 KB for the project. Checked while moving at 320, 375, 768, 900, 1024, 1200, 1440, 1920 and 2560: contrast, no sideways scrolling, pause by keyboard, reduced motion, no JavaScript, no graphics chip, a slow device. Two clips are in `directions/img`, `dragon-moving-computer.mp4` and `dragon-moving-phone.mp4`.
+
 Found and fixed on the way: at small laptop widths the shade stopped short of the text and failed contrast, the portrait shrank to a stamp, and a 12 degree turn showed a bare corner on ultrawide screens.
 
 ## Decisions so far
 
+- The background moves, with a pause button. The words don't.
 - The look: Dragon, teal, "It looks like magic. It's mostly homework."
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.

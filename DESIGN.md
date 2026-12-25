@@ -2,7 +2,7 @@
 
 Jacob picked this on 2026-12-25 after four rounds. This file is the source for stage 4. If the build and this file disagree, fix one of them the same day.
 
-Working reference: `index.html`, `sale-manager.html` and `dragon.css` in `C:\Users\Jacob\Documents\GitHub\personal site\directions`, outside this repository.
+Working reference: `index.html`, `sale-manager.html`, `dragon.css` and `dragon.js` in `C:\Users\Jacob\Documents\GitHub\personal site\directions`, outside this repository.
 
 ## The idea
 
@@ -77,14 +77,14 @@ Headings are set at -0.02em spacing and 1.1 line height, in sentence case. The h
 
 ## The dragon
 
-A fixed layer behind the page. It never moves with the text.
+A fixed layer behind the page. It never scrolls with the text.
 
 Every page looks at a different spot in the same dragon, so moving through the site feels like moving through one place. Each spot needs four files: wide and tall, light and dark.
 
 | Spot | Page | Centre | Width of view, wide / tall |
 |---|---|---|---|
 | Home | Home | 0, 0 | 3.0 / 1.55 |
-| Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.34 |
+| Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.17 |
 | Spare | A second project | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
 | Spare | About or blog | 0.1876044120088252, 0.23373404008687548 | about 0.62 |
 
@@ -106,12 +106,25 @@ Text never gets a box. It gets a soft patch of the page colour that fades out be
 
 ## Motion
 
-One movement: on screens 900 px and wider, the dragon slowly grows and turns as the page scrolls. It ends at 1.5 times the size, turned 8 degrees. Home turns left, projects turn right.
+The dragon is alive. Jacob asked for this on 2026-12-25. The words never move.
 
-- It is tied to the scroll bar in CSS. No JavaScript. Browsers without support show a still picture.
-- 8 degrees is the limit. At 12, a bare corner shows on ultrawide screens.
-- Off for anyone who prefers reduced motion, and off on phones.
-- Nothing fades in, slides in or waits. Text is there from the first moment.
+| Where | What it does |
+|---|---|
+| Home | Breathes. Every spiral coils and uncoils, up to about 35 degrees at its heart, once every 12 to 13 seconds. The body sways a few pixels. A soft glint of light passes over the scales |
+| Projects | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, 9 seconds long, with no visible seam |
+| Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, projects turn right. 8 is the limit, at 12 a bare corner shows on ultrawide screens |
+
+How it works: `dragon.js`, about 4 KB zipped, bends the picture that is already on the page, using the graphics chip. Nothing extra is downloaded and no video is used. The scroll part is CSS only.
+
+Rules:
+
+- The still picture comes first and is always underneath. The movement starts only after the page has finished loading.
+- **There is always a pause button**, "Let the dragon rest" and "Wake the dragon". WCAG asks for one on anything that moves by itself for more than five seconds. The choice is remembered on every page.
+- It never starts for people who prefer reduced motion or save data.
+- 30 pictures a second at most. If a device can't keep up it lowers the detail, and if that isn't enough it goes back to the still picture.
+- Measured on an older Intel graphics chip, UHD 630: 3 to 10 thousandths of a second per picture, out of 33 available.
+- A picture used for the endless winding must fit inside .26 of the spiral's centre. Past that the pattern stops repeating and it tears.
+- Nothing else moves. Text does not fade in, slide in or wait.
 
 ## Components
 
@@ -129,6 +142,7 @@ One movement: on screens 900 px and wider, the dragon slowly grows and turns as 
 | Story parts | What was wrong, What I did, The result | Same three headings on every project page |
 | Next project | One link in large type | |
 | Close | "Tell me what's stuck.", two sentences, the address in large type | On every page except the 404 |
+| Pause button | "Let the dragon rest" | In the hero. A round icon over the art on phones and tablets, with words at the bottom right on computers. Hidden when nothing moves |
 | Footer | Copyright and links | Fades up from the page colour, no hard edge |
 
 Buttons are square, 54 px tall on a phone and 60 on a computer. Links in text are underlined. Every link and button is at least 44 px tall.
@@ -138,7 +152,7 @@ Buttons are square, 54 px tall on a phone and 60 on a computer. Links in text ar
 The brief asks to keep both. They are lighter in this look than on the old site, so they need a home on purpose:
 
 - The JH monogram stays as drawn, in the header of every page. It is the main hand drawn piece.
-- The headline is the main joke, with "Look closer", "Closer still" and "Up close, it's just me" running down the page.
+- The headline is the main joke, with "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one.
 - The 404 page keeps its joke and the little ships, drawn in one line weight in `--hot`.
 - The droid jokes move into the text in stage 5.
 
@@ -153,6 +167,6 @@ About, blog list, blog post, 404 and the pages for the other strong projects. Th
 - A 3 px focus ring in `--hot`, 3 px away from the item.
 - Works at 320 px wide with no sideways scrolling, and at 200% zoom.
 - Printing hides the dragon and prints black on white. Nothing goes missing.
-- First visit budget: 200 KB on a phone and 300 KB on a computer. The mock ups are at 176 and 245 for home, 159 and 259 for the project.
+- First visit budget: 200 KB on a phone and 300 KB on a computer. The mock ups are at 188 and 256 for home, 193 and 270 for the project, movement included.
 - The dragon loads early on the home page because it is the biggest thing on the screen. The large portrait loads only when needed, and only in the theme being used.
 - AVIF first, with a WebP copy for older browsers. If neither loads, the page colour is already right and all text can still be read.
