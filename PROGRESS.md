@@ -7,7 +7,7 @@ Read this first when picking the work up again. This repository is public, so no
 | Stage | State |
 |---|---|
 | 1. Audit | Done |
-| 2. Design | Round one turned down. Round two (D, E, F) shown, waiting for Jacob's pick. Then write `DESIGN.md` |
+| 2. Design | Rounds one and two shown. Jacob asked to keep working on the background, so round three is four backgrounds (G, H, I, J) on one home page, waiting for his pick. Then write `DESIGN.md` |
 | 3. Move to Astro | Not started |
 | 4. Build | Not started |
 | 5. Text | Not started |
@@ -147,7 +147,7 @@ Looked at on 375 and 1440: home, about, projects, blog and the newest post in bo
 
 ## Stage 2: the directions
 
-Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html`).
+Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html` for round three, `round-two.html` for round two).
 
 ### Round one, turned down
 
@@ -155,7 +155,7 @@ A. The Ship's Manual, B. The Receipts, C. The First Conversation. Don't bring th
 
 What Jacob asked for instead: more of him in it. Intelligent, hardworking, always learning, committed, with proven skills. Sci fi and fantasy: swords, lightsabers, spaceships, magic. Still professional. A very distinct background with abstract graphic patterning. Stand out. Text that is easy to read.
 
-### Round two, waiting for a pick
+### Round two, not picked
 
 | Direction | Idea | First visit weight on a phone |
 |---|---|---|
@@ -164,6 +164,19 @@ What Jacob asked for instead: more of him in it. Intelligent, hardworking, alway
 | F. The Tapestry | A wall of geometric tiles: swords, sabers, ships, moons, planets. Each project gets its own mix. Text only on plain colour | 137 KB |
 
 Checked: 24 views, no sideways scrolling, text contrast passes in both themes, theme switches and links work, body text is 18 px on phones and 20 px on computers, and every claim in the draft text comes from the live site or from Jacob.
+
+### Round three, backgrounds only, waiting for a pick
+
+One home page, four backgrounds, with a bar at the bottom to swap them. Each is an SVG file drawn by a script, in a wide and a tall shape and in both themes. It stays still behind the page while solid slabs scroll over it.
+
+| Background | Idea | Art alone, as sent |
+|---|---|---|
+| G. Vortex | Swords, sabers and ships in one spiral. The same ring repeated at every size. Turns as you scroll on a computer | 0.9 KB |
+| H. Jump | The jump to light speed in emerald. Every streak is a blade | 12 KB |
+| I. Weave | Knotwork on the left turns into circuit traces on the right. Gold in the dark theme | 2.4 KB |
+| J. Engraving | Banknote lines that swell into a ringed planet and ships, crossed by a saber | 16 KB |
+
+Checked: 16 combinations of background, size and theme. No sideways scrolling, also at 320, 768 and 1920. Worst text contrast 6.2 to 1, measured on the pixels behind each line of text, where 4.5 is the rule. The turning is tied to scrolling, needs no JavaScript and switches off with reduced motion. First visit on a phone is 140 to 155 KB.
 
 ## Decisions so far
 
@@ -174,4 +187,4 @@ Checked: 24 views, no sideways scrolling, text contrast passes in both themes, t
 
 ## Waiting on Jacob
 
-1. Which direction to build.
+1. Which background to build on.
