@@ -1,0 +1,144 @@
+---
+import Page from '../../layouts/Page.astro';
+import Piece from '../../components/Piece.astro';
+import { site } from '../../site.js';
+---
+<Page path="/about/" title="About" description="How a business-first problem solver came up through sales, customer care, creative and technical work into leading marketing, teams and products.">
+<section class="page-hero about-hero">
+  <div class="about-photo">
+    <Piece name="sketch-arch" />
+    <div class="arch">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-760.webp 760w" sizes="(max-width: 600px) 240px, 300px">
+        <img src="/assets/img/portrait.jpg" srcset="/assets/img/portrait-480.jpg 480w, /assets/img/portrait.jpg 900w" sizes="(max-width: 600px) 240px, 300px" alt="Jacob Hayes" width="900" height="1127" fetchpriority="high">
+      </picture>
+    </div>
+    <!-- An X-wing chasing a TIE around the portrait -->
+    <div class="chase" aria-hidden="true">
+      <svg class="chase-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 6"/></svg>
+      <div class="chase-spin">
+        <span class="chase-ship chase-tie"><Piece name="ship-tie" /></span>
+        <span class="chase-ship chase-xwing"><Piece name="ship-xwing" /></span>
+        <span class="chase-bolt"></span>
+      </div>
+    </div>
+  </div>
+  <div class="about-intro">
+    <span class="note note-about" aria-hidden="true">idea &rarr; plan &rarr; done</span>
+    <p class="eyebrow hero-in" style="--d: 0">About</p>
+    <h1 class="page-title hero-in" style="--d: 1">Business first.<br> <em>Problem solver</em> by nature.</h1>
+    <p class="hero-tagline hero-in" style="--d: 2">Nearly a decade with small businesses, using marketing, project management and an understanding of software development to find the best decision, not just the easiest one. Serious about the outcome, creative about the route, and always with a smile.</p>
+    <div class="link-row hero-in" style="--d: 3">
+      <a href={site.mailto} class="btn btn-primary">Email me <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+      <a href={site.linkedin} target="_blank" rel="noopener" class="text-link">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      <a href={site.github} target="_blank" rel="noopener" class="text-link">GitHub <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<dl class="facts">
+  <div class="fact">
+    <dt>Approach</dt>
+    <dd>Business first, then the right tool for the job</dd>
+  </div>
+  <div class="fact">
+    <dt>Marketing since</dt>
+    <dd>2017</dd>
+  </div>
+  <div class="fact">
+    <dt>Toolkit</dt>
+    <dd>Marketing, project management and software development</dd>
+  </div>
+  <div class="fact">
+    <dt>On the side</dt>
+    <dd>Music as Knee Jar, and a video game</dd>
+  </div>
+</dl>
+
+<section class="section">
+  <div class="section-head">
+    <span class="section-index">How I work</span>
+    <h2>From idea to <em>execution</em></h2>
+    <p class="section-sub">Every problem gets the same treatment: a clear head, some creative thinking, and a lot of know-how from a lot of different places.</p>
+  </div>
+  <ol class="steps" role="list">
+    <li class="step spot">
+      <svg class="doodle step-doodle" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M16 4 C10 4 7.5 8.5 8.2 12.6 C8.8 16 11.5 17.5 12 20.5 L20 20.6 C20.4 17.6 23.4 16 23.9 12.4 C24.5 8 21.5 4.1 16 4 Z M12.4 23.5 L19.8 23.7 M13.4 26.6 L18.6 26.4 M15.6 8.6 C13.8 9 12.8 10.4 12.6 12.2" /></svg>
+      <h3>Understand the business</h3>
+      <p>Start with what the business actually needs and what success looks like, before reaching for any tool.</p>
+    </li>
+    <li class="step spot">
+      <svg class="doodle step-doodle" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M7.2 6.6 C13 6 19 6.4 24.8 6.1 C25.2 13 25 19.5 25.3 26 C19 26.4 13 25.8 6.9 26.2 C7.3 19.6 6.8 13 7.2 6.6 Z M10.2 11.6 L11.8 13.3 L14.6 10.1 M17.2 11.9 C18.8 11.6 20.4 11.8 22 11.6 M10.2 18 L11.8 19.7 L14.6 16.5 M17.2 18.1 C18.9 18.3 20.5 18 22.2 18.2 M10.4 22.9 C11.6 23 12.8 22.8 14 22.9" /></svg>
+      <h3>Turn the idea into a plan</h3>
+      <p>Work with leadership to shape an idea into something a team can actually run with.</p>
+    </li>
+    <li class="step spot">
+      <svg class="doodle step-doodle" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M8.2 28 C8.1 20 8.6 12 8.3 4.6 M8.6 5.2 C12 3.1 15.2 7.1 19 5.3 C21.4 4.2 23 4.7 24.6 5.6 C24.2 9 24.5 12.2 24.1 15.6 C21.6 14 19.5 14.7 17 15.7 C13.6 17 11.4 13.9 8.6 15.4 M5.5 28.2 C8 27.8 10.6 28.1 13 27.9" /></svg>
+      <h3>See it through</h3>
+      <p>Keep people aligned and the work moving until it's live, working and measured.</p>
+    </li>
+  </ol>
+</section>
+
+<article class="about-story">
+
+  <section class="story-block">
+  <h2 class="story-head">How I got here</h2>
+  <div class="story-body">
+  <p>I'm a problem solver at heart, and the business always comes first. Pretty much every job I've had, I've ended up being the guy figuring out what's actually going wrong and what the best fix is. Sometimes that's a marketing change, sometimes it's a better process, and sometimes it's a script or a tool that makes things run smoother. Knowing a bit about how software gets built comes in handy more than you'd think.</p>
+  <p>Some of my favourite work happens between a good idea and a finished result: shaping it together with leadership, turning it into a plan people can get behind, and helping see it through to the end.</p>
+  <p>In 2017 I took a marketing job, and honestly it kind of snowballed from there. One role turned into a bunch of them: managing people, product development, ecommerce, social media, branding, keeping projects on track. A few highlights along the way: launching a product in front of around 1,000 people at a convention, growing three brands from scratch with no paid shortcuts, and helping a brand get through a pretty rough PR situation.</p>
+  <blockquote class="pull-quote">The message matters more than where you post it. I'm not big on fluff or vanity metrics. I just want to do stuff that actually works.<span class="note note-quote" aria-hidden="true">the short version</span></blockquote>
+  </div>
+  </section>
+
+  <section class="story-block">
+  <h2 class="story-head">Where the know-how comes from</h2>
+  <div class="story-body">
+  <p>I didn't start at the top. I worked my way up from the front lines, through sales and customer-facing roles, into creative and technical work, and eventually into leading marketing, teams and products. Every step taught me something I still use today.</p>
+  <div class="climb">
+    <svg class="climb-line" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 108.5 C 84 106, 116 91, 150 88.5 S 216 71, 250 68.5 S 316 51, 350 48.5 S 416 31, 450 28.5 S 516 11, 550 8.5" /></svg>
+    <ol class="career-path" role="list" aria-label="Skill sets picked up along the way">
+      <li><span>Front lines</span></li>
+      <li><span>Sales</span></li>
+      <li><span>Customer care</span></li>
+      <li><span>Creative</span></li>
+      <li><span>Technical</span></li>
+      <li class="is-now"><span>Leadership<Piece name="scribble-circle" /></span></li>
+    </ol>
+  </div>
+  <p>That mix is where the wide range of knowledge comes from. I understand the customer side, the creative side, the technical side and the business side, so when a problem cuts across a business, there's a good chance I've seen it from more than one angle.</p>
+  <p class="has-margin-note">None of that happened on my own. I've been lucky to work with a lot of people who were generous with what they knew, and I'm genuinely thankful to every one of them. A good part of what I bring to the table was passed along by them.<span class="note-margin" aria-hidden="true">seriously, thank you</span></p>
+  </div>
+  </section>
+
+  <section class="story-block">
+  <h2 class="story-head">What I'm up to now</h2>
+  <div class="story-body">
+  <p>Lately that's meant building some of the fixes myself. I've made tools to fix problems I kept running into at work, a sale manager and an analytics tool, plus a little app that makes the living room lights follow the TV (more on all of those on the <a href="/projects/">projects page</a>). And just for fun, I'm building a video game on the side.</p>
+  <p>I lean on a lot of newer tools to build all of this. I'm not really into hype, but the practical stuff is pretty exciting. Things that would have taken me months are coming together in weeks.</p>
+  </div>
+  </section>
+
+  <section class="story-block">
+  <h2 class="story-head">Music <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h2>
+  <div class="story-body">
+  <p>When I need a break I make music as <strong>Knee Jar</strong>. It's experimental electronic stuff, kind of dark and ambient, and honestly hard to describe. No training, no rules, I just mess around until something sounds cool. I've been playing with some newer production tools recently, which has taken things in a few directions I didn't expect. It's all up on <a href="https://soundcloud.com/knee-jar" target="_blank" rel="noopener">SoundCloud</a> if you want to check it out.</p>
+  </div>
+  </section>
+
+</article>
+
+<section class="cta-block">
+  <div class="cta-text">
+    <span class="section-index">Consulting</span>
+    <h2>Currently employed, open to select projects.</h2>
+    <p>If you're a small business that could use help with marketing, operations, or the next step, email me with a few details.</p>
+  </div>
+  <div class="cta-action">
+    <Piece name="lets-talk" />
+    <a href={site.mailto} class="btn btn-light">Get in touch <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="cta-alt" href={site.mailto}>{site.email}</a>
+  </div>
+</section>
+</Page>

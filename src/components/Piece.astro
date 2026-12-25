@@ -1,0 +1,8 @@
+---
+// one small drawing from src/old/pieces, by name
+const files = import.meta.glob('../old/pieces/*', { query: '?raw', import: 'default', eager: true });
+const { name } = Astro.props;
+const found = Object.keys(files).find(f => f.replace(/^.*\/|\.\w+$/g, '') === name);
+if (!found) throw new Error(`No drawing called ${name}`);
+---
+<Fragment set:html={files[found].trim()} />

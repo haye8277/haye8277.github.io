@@ -1,0 +1,56 @@
+# Builds the site, tests every address, and publishes it. Only a push to master publishes.
+# A pull request gets the same build and tests, but never publishes.
+name: Build, test and publish
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# nothing is allowed unless a job below asks for it
+permissions: {}
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # GitHub's own actions only, each pinned to an exact version so nobody can swap it later
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # exactly the packages in package-lock.json, without letting them run their own install scripts
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # put the finished site on GitHub Pages
+      id-token: write # prove to GitHub Pages that this workflow sent it
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,10 +1,33 @@
 # kneejar.com
 
-Jacob Hayes's personal site: a Jekyll site served by GitHub Pages from the `master` branch.
+Jacob Hayes's personal site. A static site built with [Astro](https://astro.build) and served by GitHub Pages.
 
-- Pages: `index.html`, `about.html`, `projects.html`, `blog.html`, `404.html`
-- Posts: `_posts/`
-- Styles: `css/main.scss` pulls in `_sass/_theme.scss` (colour tokens, light and dark), `_sass/_base.scss` and `_sass/_layout.scss`
-- Shared pieces: `_includes/` (header with the JH monogram, footer, the little ships and hand-drawn bits)
+## Everyday use
 
-The monogram, favicon and social card are generated from the same pen-drawn JH.
+```
+npm install      once, and again after an update
+npm run dev      work on the site, with changes showing as you save
+npm run build    make the finished site in dist/
+npm test         check every address in URLS.md against dist/
+npm run preview  look at the finished site
+```
+
+A push to `master` builds, tests and publishes the site. If a test fails, nothing is published.
+
+## Where things are
+
+- `src/content/posts/` one Markdown file per blog post. The file name sets the date and the address
+- `src/pages/` one file per page, plus the feed and the sitemap
+- `src/layouts/Page.astro` everything the pages share
+- `public/` files that go out exactly as they are
+- `tests/addresses.mjs` the address test
+- `DESIGN.md`, `PROGRESS.md`, `URLS.md`, `BASELINE.md` working notes. None of them are published
+
+## Packages
+
+- `astro` builds the site
+- `@astrojs/markdown-satteri` is the Markdown reader Astro already uses. It's listed so its settings can be changed
+
+`overrides` in `package.json` moves three packages inside an unused SVG tool to versions without known problems.
+
+The last Jekyll version is the tag `jekyll-final`.

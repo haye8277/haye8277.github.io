@@ -7,16 +7,16 @@ Read this first when picking the work up again. This repository is public, so no
 | Stage | State |
 |---|---|
 | 1. Audit | Done |
-| 2. Design | Done, waiting for Jacob's OK on the project page. He picked the Dragon in teal on 2026-12-25. Everything about the look is in `DESIGN.md` |
-| 3. Move to Astro | Not started |
-| 4. Build | Not started |
+| 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. The headline is open again |
+| 3. Move to Astro | Done on 2026-12-25, waiting for Jacob's OK. See "Stage 3" below |
+| 4. Build | Next: header and footer, then home, projects, about, blog, 404. Stop after each |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
 | 8. Launch plan | Not started |
 
 - Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
-- Branch: `astro-redesign`, local only. Nothing has been pushed.
+- Branch: `astro-redesign`, local only. The tag `jekyll-final` marks the last Jekyll version, also local only. Nothing has been pushed.
 - Live site: `master` at 4c21a99, identical on GitHub and on this PC.
 - Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), `DESIGN.md` (the look), this file. Later: `COPY_CHANGES.md`.
 
@@ -212,10 +212,36 @@ Jacob then asked for more movement, and for subtle animations and transitions so
 
 Found and fixed on the way: at small laptop widths the shade stopped short of the text and failed contrast, the portrait shrank to a stamp, and a 12 degree turn showed a bare corner on ultrawide screens.
 
+## Stage 3: the move to Astro
+
+The same site as before, now built by Astro. Same pages, same words, same look, on purpose, so old and new could be compared piece by piece. The new look goes on in stage 4, page by page.
+
+What is where: see `readme.md`. Everything in `src/old/` and `public/css/main.css` belongs to the old look and goes away during stage 4.
+
+Packages, both pinned: `astro` 7.5.3 builds the site. `@astrojs/markdown-satteri` 0.5.1 is the Markdown reader Astro already uses, listed so the old posts can be read as plain Markdown. The feed and the sitemap are two small files of our own. The official sitemap package can't make `/sitemap.xml`.
+
+`overrides` in `package.json` moves three small packages (`css-select`, `css-what`, `domutils`) to versions without known problems. They belong to an SVG tool that comes with Astro and that this site doesn't use. Remove the three lines once `svgo` asks for those versions itself.
+
+Checked against a copy of the live site saved the same day:
+
+- All 53 rows in `URLS.md` answer as they did, plus 474 links and files inside the pages. `npm test` repeats this, and it fails when a page is moved, a notes file is published or a capital letter changes.
+- 20 pages compared element by element. The words are the same everywhere. Differences left: the version mark on the stylesheet address, wrappers around one code sample in a 2016 post, and the search description of another 2016 post, which used to show `&gt;` instead of `>`.
+- 7 kinds of page photographed at 375 and 1440 in both themes, old next to new: no visible difference.
+- Feed: same 10 posts, ids, dates and words. One title used to read "I&apos;ve Been Busy!" in some readers and is now right. Sitemap: same addresses and dates.
+- Theme switch, links and scripts work, no errors. A clean copy installs, builds and passes on its own.
+
+The saved copy of the live site and the comparison scripts are in `C:\Users\Jacob\Documents\GitHub\personal site\live-site-2026-12-25`, outside this repository.
+
+Not checked: the workflow has never run on GitHub, because nothing is pushed. The GitHub Pages rules in the test are written from how the live site answers.
+
+`.github/workflows/publish.yml` builds, tests and publishes from `master` only. Only the last job may publish. GitHub's own actions, pinned to exact versions.
+
+For launch day: GitHub Pages must be switched from "Deploy from a branch" to "GitHub Actions" before the merge reaches `master`. If the merge goes first, the old style build runs on the new files, and could put raw files and these notes on the site. The `github-pages` environment already allows `master` and nothing else.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
-- The look: Dragon, teal, "It looks like magic. It's mostly homework."
+- The look: Dragon, teal. Jacob turned down the headline "It looks like magic. It's mostly homework." Don't bring it back.
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.
 - New claim from Jacob: "millions of dollars earned from my work". Settle the exact wording in stage 5.
@@ -223,4 +249,5 @@ Found and fixed on the way: at small laptop widths the shade stopped short of th
 
 ## Waiting on Jacob
 
-1. OK on the project page and `DESIGN.md`, then stage 3, the move to Astro, can start.
+1. A new headline.
+2. OK on stage 3, then stage 4 starts with the header and footer.

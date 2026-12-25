@@ -6,9 +6,9 @@ Working reference: `index.html`, `sale-manager.html`, `dragon.css` and `dragon.j
 
 ## The idea
 
-**It looks like magic. It's mostly homework.**
+**Headline: open.** Jacob turned down "It looks like magic. It's mostly homework." The new one should be about as long, so it fits the same space.
 
-The background is a real fractal, a Julia set, worked out by a script and lit like an object. From far away it looks like a dragon's scales. Up close it is the same small rule, repeated with patience. That is the point of the headline and of Jacob.
+The background is a real fractal, a Julia set, worked out by a script and lit like an object. From far away it looks like a dragon's scales. Up close it is the same small rule, repeated with patience. That is the point of the picture and of Jacob.
 
 What someone should remember an hour later: the teal dragon, the headline, his face.
 
@@ -174,7 +174,7 @@ Buttons are square, 54 px tall on a phone and 60 on a computer. Links in text ar
 The brief asks to keep both. They are lighter in this look than on the old site, so they need a home on purpose:
 
 - The JH monogram stays as drawn, in the header of every page. It is the main hand drawn piece.
-- The headline is the main joke, with "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one.
+- The small jokes run beside the headline: "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one.
 - The 404 page keeps its joke and the little ships, drawn in one line weight in `--hot`.
 - The droid jokes move into the text in stage 5.
 

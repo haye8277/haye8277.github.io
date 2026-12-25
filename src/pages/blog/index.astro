@@ -1,0 +1,55 @@
+---
+import Page from '../../layouts/Page.astro';
+import Piece from '../../components/Piece.astro';
+import { posts, longDate, shortDate, yearOf, words } from '../../posts.js';
+
+const [latest, ...rest] = posts;
+// when the newest post is about a project, the big card borrows that project's picture
+const [tile, visual] = {
+  'sale-manager': ['tint-peach', 'visual-sale'],
+  'analytics-tool': ['tint-sky', 'visual-analytics'],
+  'getting-reviews-where-they-belong': ['tint-lilac', 'visual-reviews'],
+  'lights-that-follow-the-screen': ['project-visual-tv', 'visual-tv'],
+  'a-game-just-for-fun': ['project-visual-space', 'visual-game'],
+  'first-build-of-the-game': ['project-visual-space', 'visual-game'],
+}[latest.slug] ?? [];
+const years = [...new Set(posts.map(p => yearOf(p.date)))];
+---
+<Page path="/blog/" title="Blog" description="Project updates and notes from Jacob Hayes, newest first, going back to 2016.">
+<section class="page-hero">
+  <p class="eyebrow hero-in" style="--d: 0">Blog</p>
+  <h1 class="page-title hero-in" style="--d: 1">Notes &amp; <em>updates</em>.</h1>
+  <p class="hero-tagline hero-in" style="--d: 2">Project updates and things worth writing down. Newest first.</p>
+</section>
+
+<a class:list={['featured-post', 'spot', { 'has-visual': tile }]} href={latest.address}>
+  <span class="note note-featured" aria-hidden="true">fresh off the press</span>
+  <div class="featured-meta">
+    <span class="section-index">Latest post</span>
+    <span class="featured-date">{longDate(latest.date)} &middot; {latest.minutes} min read</span>
+  </div>
+  <h2>{latest.title}</h2>
+  <p>{words(latest.excerpt, 40)}</p>
+  <span class="btn btn-primary">Read it <span class="btn-arrow" aria-hidden="true">&rarr;</span></span>
+  {tile && <div class={`project-visual featured-visual ${tile}`} aria-hidden="true"><Piece name={visual} /></div>}
+  <span class="droid-patrol" aria-hidden="true"><span class="droid-turn"><Piece name="ship-droid" /></span></span>
+</a>
+
+{years.map(year => (
+<section class:list={['year-group', { 'is-archive': year < 2020 }]}>
+  <h2 class="year-label">{year}{year < 2020 && <Fragment> <span class="year-note">Archive</span> <span class="note-inline" aria-hidden="true">the early days</span></Fragment>}</h2>
+  <div class="blog-list">
+    {rest.filter(p => yearOf(p.date) === year).map(post => (
+    <a class="blog-row" href={post.address}>
+      <span class="blog-row-date">{shortDate(post.date)}</span>
+      <span class="blog-row-body">
+        <span class="blog-row-title">{post.title}</span>
+        {year >= 2020 && <span class="blog-row-excerpt">{words(post.excerpt, 26)}</span>}
+      </span>
+      <span class="blog-row-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    ))}
+  </div>
+</section>
+))}
+</Page>

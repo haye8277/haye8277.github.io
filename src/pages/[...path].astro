@@ -1,0 +1,53 @@
+---
+// every blog post, at the address it has always had
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { site } from '../site.js';
+import { posts, isoDate, longDate, letters } from '../posts.js';
+
+export const getStaticPaths = () => posts.map((post, i) => ({
+  params: { path: post.address.replace(/^\/|\.html$/g, '') },
+  props: { post, older: posts[i + 1], newer: posts[i - 1] },
+}));
+
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post.entry);
+---
+<Page path={post.address} title={post.title} description={letters(post.excerpt, 160)} post={post}>
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <a class="back-link hero-in" style="--d: 0" href="/blog/">&larr; All posts</a>
+    <h1 class="post-title hero-in" style="--d: 1" itemprop="name headline">{post.title}</h1>
+    <p class="post-meta">
+      <time datetime={isoDate(post.date)} itemprop="datePublished">{longDate(post.date)}</time>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span>{post.minutes} min read</span>
+      <meta itemprop="author" content={site.title}>
+    </p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <Content />
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-signoff">
+      <img src="/assets/img/profile.jpg" alt="" width="52" height="52">
+      <p><strong>Jacob Hayes</strong><br>Marketing, operations and product. <a href={site.mailto}>Get in touch</a></p>
+    </div>
+
+    <nav class="post-nav" aria-label="More posts">
+      {older ? <a class="post-nav-card" href={older.address}>
+        <span class="post-nav-label">&larr; Older</span>
+        <span class="post-nav-title">{older.title}</span>
+      </a> : <span></span>}
+      {newer && <a class="post-nav-card post-nav-next" href={newer.address}>
+        <span class="post-nav-label">Newer &rarr;</span>
+        <span class="post-nav-title">{newer.title}</span>
+      </a>}
+    </nav>
+  </footer>
+
+</article>
+</Page>
