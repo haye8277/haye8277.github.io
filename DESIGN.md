@@ -84,11 +84,12 @@ Every page looks at a different spot in the same dragon, so moving through the s
 | Spot | Page | Centre | Width of view, wide / tall |
 |---|---|---|---|
 | Home | Home | 0, 0 | 3.0 / 1.55 |
+| About | About | 0, 0, turned the other way | 2.5 / 1.45 |
 | Work | Projects list | 1.1497276064084585, -0.09713345687415374 | 0.5 / 0.36 |
 | Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.17 |
 | Review | Review Sharer | 0.1876044120088252, 0.23373404008687548 | 1.0 / 0.5 |
 | Analytics | Analytics Tool | 0.9890589952476226, -0.37984660127727377 | 0.62 / 0.24 |
-| Spare | About or blog | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
+| Spare | Blog | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
 
 A new spot needs a line in `views` at the top of `dragon-worker.js` too: centre, width of view, shape, where the centre sits on the screen, and the turn.
 
@@ -115,6 +116,7 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 | Where | What it does |
 |---|---|
 | Home | Swims. Every spiral coils and uncoils, up to about 70 degrees at its heart, once every 8 seconds. The body sways about 16 pixels on a laptop, and the whole dragon slowly leans in and rolls. A glint of light passes over the scales |
+| About | Swims like home, closer to its heart: one big spiral on each side of the portrait |
 | Projects list, Review Sharer, Analytics Tool | Swim like home. These are close ups cut off by the frame, so the movement calms down toward the edges. The big fan on Review Sharer also turns to and fro, up to about 23 degrees |
 | Sale Manager | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
 | With a mouse | The dragon leans a little toward the pointer |
@@ -160,8 +162,10 @@ Rules:
 | Header | Monogram, name, Work, About, Blog, Email, theme switch | See through, on a soft shade. The name hides under 700 px. The current page is underlined. No menu button is needed at any width |
 | Hero | Headline, small round portrait beside one sentence, button and written address | Fills the first screen, text at the bottom left. The button must be on the first screen at 375 by 667 |
 | Project hero | "All projects" link, name, one line | Same shape, no portrait |
+| Portrait hero | The portrait large in front of the dragon, headline, one short paragraph, button and LinkedIn | About page only. On a phone the portrait fills whatever the words leave over. The button must be on the first screen at 375 by 667 |
 | Service list | Name in teal, one short paragraph | Three rows with a rule on top |
 | Numbers | Four facts, each smaller than the last | The shrinking copies the fractal. One row from 1180 px, two by two from 900, stacked below that. The first is teal |
+| Climb | Six steps from front lines to leadership, each bigger than the last | About page only. The numbers on home shrink, these grow, the way a spiral opens up. The last is teal |
 | Stories | Three short true stories under the numbers | Three columns on a computer |
 | Project list | Name and one line, the whole row is the link | A list on purpose, not cards. On the projects page the names are bigger and in teal, with one or two sentences more |
 | Portrait | Cut out, standing in front of the dragon, sweater fading at the edge | Light and dark versions |
@@ -186,7 +190,7 @@ The brief asks to keep both. They are lighter in this look than on the old site,
 
 ## Pages still to design in stage 4
 
-About, blog list, blog post and 404. They use the parts above. A new part needs a line in this file.
+Blog list, blog post and 404. They use the parts above. A new part needs a line in this file.
 
 ## Rules the build must meet
 

@@ -9,7 +9,7 @@ Read this first when picking the work up again. This repository is public, so no
 | 1. Audit | Done |
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
-| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done on 2026-12-25, waiting for Jacob's OK. Then about, blog, 404. Stop after each |
+| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done on 2026-12-25, waiting for Jacob's OK. Then blog, 404. Stop after each |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
@@ -291,6 +291,23 @@ Checked: text contrast on the real pixels with the dragon moving, 7 sizes from 3
 
 Not checked: a real phone, Safari, Firefox.
 
+### About
+
+`src/pages/about/index.astro`. Jacob is the opening picture, standing in front of the very middle of the dragon. Then how he got here, how he works, the short version, who helped, what he does now and after hours.
+
+- The words are his own from the old page, shortened. The headline comes from his line "I've ended up being the guy figuring out what's actually going wrong".
+- Left out because home already says it: the product launch, the three brands and the PR recovery. Also gone: the four fact boxes, and the ships circling the portrait.
+- The portrait is fetched early, because it is the biggest thing on the first screen. Only the one for the theme in use is downloaded.
+- `Page.astro` has a `head` slot now, for things only one page needs early.
+
+Lighthouse from this PC: 100 for all four scores, phone and computer. Main content at 1.7 s on a phone, was 3.0 s. First visit, zipped: 191 KB on a phone in the dark theme, was 375 KB.
+
+Checked: text contrast on the real pixels with the dragon moving, 8 sizes from 320 to 1920 in both themes. The moving dragon sits on the still one at 8 sizes. Pause button, theme switch swapping the portrait, keyboard, reduced motion, no JavaScript, page changes. Home still matches its mock up, and the blog, a post and the 404 page look the same as before.
+
+Going from here to a blog post skips the page animation sometimes. The old post page still waits for Google's fonts. It goes away when posts are rebuilt.
+
+Not checked: a real phone, Safari, Firefox.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
@@ -302,4 +319,4 @@ Not checked: a real phone, Safari, Firefox.
 
 ## Waiting on Jacob
 
-1. OK on the projects pages, then the about page is next.
+1. OK on the about page, then the blog is next.
