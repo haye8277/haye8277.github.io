@@ -6,8 +6,8 @@ Read this first when picking the work up again. This repository is public, so no
 
 | Stage | State |
 |---|---|
-| 1. Audit | Done, waiting for Jacob's go ahead |
-| 2. Design | Next. Three directions, home and project page, 375 and 1440 |
+| 1. Audit | Done |
+| 2. Design | Three directions shown, waiting for Jacob's pick. Then write `DESIGN.md` |
 | 3. Move to Astro | Not started |
 | 4. Build | Not started |
 | 5. Text | Not started |
@@ -17,7 +17,7 @@ Read this first when picking the work up again. This repository is public, so no
 
 - Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
 - Branch: `astro-redesign`, local only. Nothing has been pushed.
-- Live site: `master` at e9d897c, identical on GitHub and on this PC.
+- Live site: `master` at 4c21a99, identical on GitHub and on this PC.
 - Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), this file. Later: `DESIGN.md`, `COPY_CHANGES.md`.
 
 ## Rules that never change
@@ -134,11 +134,6 @@ Looked at on 375 and 1440: home, about, projects, blog and the newest post in bo
 - The six matching expertise cards, the scrolling strip, the "right now" box and the floating labels.
 - The blog on the home page as three equal cards.
 
-**Claims that need Jacob's word**
-
-- "9 years for the same group of brands" sits next to "enough small businesses behind me to spot the patterns". Which is right, or are both?
-- Are 100K+ followers, 1M+ monthly views and roughly 1,000 attendees still right today?
-
 ## Facts for stage 3
 
 - Post addresses come from the category line in each post: `site update` becomes `/site/update/`, `Day 1` becomes `/day/1/`, and `site update;` keeps its semicolon. Posts from 2026 have no category. Copy the addresses from `URLS.md` and don't recalculate them.
@@ -150,9 +145,25 @@ Looked at on 375 and 1440: home, about, projects, blog and the newest post in bo
 - Versions seen on 2026-12-24: Astro 7.5.3 (needs Node 22.23.4 or newer, this PC has 24.14.0), `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8, `withastro/action` 6.1.4, `actions/checkout` 7.0.1, `actions/deploy-pages` 5.0.1.
 - ESET on this PC unpacks web traffic, so weights measured here read high. Compare like with like.
 
+## Stage 2: the three directions
+
+Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html`).
+
+| Direction | Idea | First visit weight |
+|---|---|---|
+| A. The Ship's Manual | The home page is one hand drawn rocket. Planning on the bridge, ecommerce in the cargo bay, marketing in the engine room | 266 KB |
+| B. The Receipts | The home page is a till receipt with proof itemised and notes in pen | 87 KB |
+| C. The First Conversation | The site is the first chat with a visitor, set in one stretchy typeface | 270 KB |
+
+Checked: 24 views, no sideways scrolling, text contrast passes in both themes, theme switches and links work. Fonts can still be trimmed.
+
+## Decisions so far
+
+- Services, in Jacob's words: marketing, business planning and ecommerce management.
+- Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.
+- New claim from Jacob: "millions of dollars earned from my work". Settle the exact wording in stage 5.
+- Cloudflare's visitor statistics stay, so the content policy in stage 7 must allow them.
+
 ## Waiting on Jacob
 
-1. The private point raised in chat.
-2. What he most wants to be hired for.
-3. Keep or drop Cloudflare's visitor statistics.
-4. The two claims above.
+1. Which direction to build.

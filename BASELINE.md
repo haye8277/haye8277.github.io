@@ -1,6 +1,6 @@
 # Baseline: the Jekyll site before the redesign
 
-Measured on the live site on 2026-12-24, commit e9d897c. The new site must not score lower on any row.
+Measured on the live site on 2026-12-24, commit 4c21a99. The new site must not score lower on any row.
 
 ## Lighthouse
 
