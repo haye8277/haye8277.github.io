@@ -9,7 +9,7 @@ Read this first when picking the work up again. This repository is public, so no
 | 1. Audit | Done |
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
-| 4. Build | Header and footer done on 2026-12-25, waiting for Jacob's OK. Then home, projects, about, blog, 404. Stop after each |
+| 4. Build | Header and footer done and approved. Home done on 2026-12-25, waiting for Jacob's OK. Then projects, about, blog, 404. Stop after each |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
@@ -254,6 +254,27 @@ Until a page is rebuilt, its old content sits under the new header. The old styl
 
 Checked: 14 widths from 320 to 2560, both themes, 4 kinds of page. No sideways scrolling, nothing overlaps, every link and button is at least 44 px tall. Keyboard order, focus rings, skip link, theme switch, reduced motion, high contrast mode, printing and no JavaScript all work. Found and fixed: the theme switch was squashed at 320.
 
+### Home
+
+`src/pages/index.astro`, built from the approved mock up and compared with it pixel by pixel: the same at 375, 768 and 1440 in both themes.
+
+- `src/layouts/Base.astro` is the head, header and footer of every page. `Page.astro` adds the new look and the dragon. `Old.astro` adds the old look, for the pages not rebuilt yet.
+- `src/styles/look.css` holds the type, space, shade, dragon and small movements. Styles for one page or one part stay in that file.
+- The dragon is drawn in its own thread, `src/scripts/dragon-worker.js`. `dragon.js` tells it what to do. Starting the graphics chip held the page for 200 ms or more on the main thread, on Jacob's PC. Now it holds nothing.
+- The two fonts are fetched early, so the words are laid out once and not twice.
+- The email links on every page sit inside one pair of Cloudflare `email_off` marks, in `Base.astro`.
+- "9 years" is worked out from September 2017 on every build, so it goes up by itself, but only when the site is built again.
+- Project links go to `/projects/#name` until the project pages exist. The list is in `src/projects.js`.
+- The ship drawings no page uses right now are kept in `src/old/pieces` for the 404 page.
+
+Lighthouse, three runs, from this PC: 100 for all four scores on a phone and a computer, every time. Main content at 1.1 s on a phone, was 4.3 s. First visit, zipped: 131 to 160 KB on a phone and 173 to 229 KB on a computer, light to dark. It was 396 KB on a phone.
+
+Checked: text contrast on the real pixels with the dragon moving, 8 sizes from 320 to 1920 in both themes. No sideways scrolling. Pause button and its memory, theme switch, keyboard order, reduced motion, data saver, no graphics chip, losing the chip, an older browser, no JavaScript, WebP when AVIF fails, printing. The other pages look exactly as they did before, 20 views.
+
+For stage 7: the content policy must allow the worker (`worker-src 'self'`) and the picture it reads (`connect-src 'self'`).
+
+Not checked: a real phone, Safari, Firefox.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
@@ -265,4 +286,4 @@ Checked: 14 widths from 320 to 2560, both themes, 4 kinds of page. No sideways s
 
 ## Waiting on Jacob
 
-1. OK on the header and footer, then the home page is next.
+1. OK on the home page, then the projects pages are next.

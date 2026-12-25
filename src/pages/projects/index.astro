@@ -1,10 +1,10 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Old from '../../layouts/Old.astro';
 import Piece from '../../components/Piece.astro';
 import { site } from '../../site.js';
 import { addressOf } from '../../posts.js';
 ---
-<Page path="/projects/" title="Projects" description="Tools built from real problems: a store-wide sale manager, an analytics tool, review sharing across stores, smart lights that follow the TV, plus music and a game made just for fun.">
+<Old path="/projects/" title="Projects" description="Tools built from real problems: a store-wide sale manager, an analytics tool, review sharing across stores, smart lights that follow the TV, plus music and a game made just for fun.">
 <section class="page-hero page-hero-noted">
   <span class="note note-page" aria-hidden="true">all built after hours</span>
   <!-- Every so often a dogfight zips across the top of the page -->
@@ -159,4 +159,4 @@ import { addressOf } from '../../posts.js';
     <a class="cta-alt" href={site.mailto}>{site.email}</a>
   </div>
 </section>
-</Page>
+</Old>

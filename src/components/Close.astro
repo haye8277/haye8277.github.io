@@ -1,0 +1,20 @@
+---
+// the last thing on every page except the 404: how to reach Jacob
+import { site } from '../site.js';
+---
+<section class="end fade side">
+  <div class="wrap"><div class="col">
+    <h2>Tell me what's stuck.</h2>
+    <p class="lead">I have a day job and take on a few projects at a time. A couple of sentences is plenty.</p>
+    <a class="mail rise" href={site.mailto}>{site.email}</a>
+  </div></div>
+</section>
+
+<style>
+  .end { padding: 130px 0 150px; }
+  h2 { font-size: 46px; line-height: 1.02; }
+  .mail { display: inline-block; padding: 8px 0; margin: 14px 0; font: 700 clamp(27px, 8.2vw, 34px)/1.2 Head, system-ui, sans-serif; color: var(--hot); }
+  @media (min-width: 600px) { h2 { font-size: 68px; } }
+  @media (min-width: 900px) { .end { padding: 210px 0 200px; } h2 { font-size: 96px; } .mail { font-size: 50px; } }
+  @media screen and (prefers-reduced-motion: no-preference) { .mail { transition: text-underline-offset .25s var(--ease); } .mail:hover { text-underline-offset: 8px; } }
+</style>

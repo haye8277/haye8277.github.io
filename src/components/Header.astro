@@ -12,7 +12,7 @@ const current = address => address === path ? 'page' : address === '/blog/' && i
     <a class="brand" href="/" aria-label="Jacob Hayes, home"><Fragment set:html={monogram} /><span>Jacob Hayes</span></a>
     <nav aria-label="Main">
       {menu.map(([address, name]) => <a href={address} aria-current={current(address)}>{name}</a>)}
-      <!--email_off--><a href={site.mailto}>Email</a><!--/email_off-->
+      <a href={site.mailto}>Email</a>
     </nav>
     <button class="theme" type="button" aria-label="Change theme"></button>
   </div>
@@ -85,6 +85,10 @@ const current = address => address === path ? 'page' : address === '/blog/' && i
     root.style.setProperty('--fx', box.x + box.width / 2 + 'px');
     root.style.setProperty('--fy', box.y + box.height / 2 + 'px');
     root.dataset.flip = '';
-    document.startViewTransition(set).finished.then(done, done);
+    // have the other theme's dragon ready first, so it opens complete. Half a second at most
+    const next = getComputedStyle(root).getPropertyValue(`--${innerWidth < 600 ? 'tall' : 'wide'}-${dark() ? 'light' : 'dark'}`).match(/url\("?(.*?)"?\)/), picture = new Image();
+    if (next) picture.src = next[1];
+    Promise.race([next && picture.decode().catch(() => {}), new Promise(go => setTimeout(go, 500))])
+      .then(() => document.startViewTransition(set).finished).then(done, done);
   });
 </script>

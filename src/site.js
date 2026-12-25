@@ -2,7 +2,7 @@
 export const site = {
   url: 'https://www.kneejar.com',
   title: 'Jacob Hayes',
-  tagline: 'Marketing, operations and product',
+  tagline: 'Marketing, business planning and ecommerce',
   description: 'Marketing, operations and product, with a business-first approach to problem solving. Nearly a decade with small businesses, plus a few tools and side projects built along the way.',
   email: 'jacob@kneejar.com',
   mailto: 'mailto:jacob@kneejar.com',
@@ -11,3 +11,6 @@ export const site = {
   soundcloud: 'https://soundcloud.com/knee-jar',
   image: '/assets/img/social-card.jpg', // link previews, 1200 x 630
 };
+
+// full years with the same brands, since September 2017. Counted again on every build
+export const years = Math.floor((Date.now() - Date.UTC(2017, 8, 1)) / 31557600000);

@@ -1,7 +1,7 @@
 ---
 // every blog post, at the address it has always had
 import { render } from 'astro:content';
-import Page from '../layouts/Page.astro';
+import Old from '../layouts/Old.astro';
 import { site } from '../site.js';
 import { posts, isoDate, longDate, letters } from '../posts.js';
 
@@ -13,7 +13,7 @@ export const getStaticPaths = () => posts.map((post, i) => ({
 const { post, older, newer } = Astro.props;
 const { Content } = await render(post.entry);
 ---
-<Page path={post.address} title={post.title} description={letters(post.excerpt, 160)} post={post}>
+<Old path={post.address} title={post.title} description={letters(post.excerpt, 160)} post={post}>
 <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
 
   <header class="post-header">
@@ -50,4 +50,4 @@ const { Content } = await render(post.entry);
   </footer>
 
 </article>
-</Page>
+</Old>

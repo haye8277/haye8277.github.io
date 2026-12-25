@@ -1,9 +1,9 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Old from '../../layouts/Old.astro';
 import Piece from '../../components/Piece.astro';
 import { site } from '../../site.js';
 ---
-<Page path="/about/" title="About" description="How a business-first problem solver came up through sales, customer care, creative and technical work into leading marketing, teams and products.">
+<Old path="/about/" title="About" description="How a business-first problem solver came up through sales, customer care, creative and technical work into leading marketing, teams and products.">
 <section class="page-hero about-hero">
   <div class="about-photo">
     <Piece name="sketch-arch" />
@@ -141,4 +141,4 @@ import { site } from '../../site.js';
     <a class="cta-alt" href={site.mailto}>{site.email}</a>
   </div>
 </section>
-</Page>
+</Old>

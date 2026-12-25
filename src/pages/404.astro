@@ -1,8 +1,8 @@
 ---
-import Page from '../layouts/Page.astro';
+import Old from '../layouts/Old.astro';
 import Piece from '../components/Piece.astro';
 ---
-<Page path="/404.html" title="Page not found" description="That page isn't here. Head back to the home page or the blog.">
+<Old path="/404.html" title="Page not found" description="That page isn't here. Head back to the home page or the blog.">
 <section class="page-hero not-found">
   <!-- A droid that has clearly taken a wrong turn -->
   <div class="lost-droid" aria-hidden="true"><Piece name="ship-droid" /><span class="note note-lost">wrong turn</span></div>
@@ -15,4 +15,4 @@ import Piece from '../components/Piece.astro';
     <a href="/projects/" class="text-link">Projects <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
-</Page>
+</Old>

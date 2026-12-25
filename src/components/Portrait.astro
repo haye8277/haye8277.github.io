@@ -1,0 +1,12 @@
+---
+// Jacob, lit to match the dragon, in a day and a night version. Only the one being shown is downloaded when lazy
+const files = import.meta.glob('../img/me-*', { query: '?url', import: 'default', eager: true });
+const { name, width, height, alt, lazy } = Astro.props;
+const file = (theme, type) => files[`../img/${name}-${theme}.${type}`];
+---
+{[['dark', 'night'], ['light', 'day']].map(([theme, when]) => (
+  <picture>
+    <source type="image/avif" srcset={file(theme, 'avif')}>
+    <img class={when} src={file(theme, 'webp')} width={width} height={height} alt={alt} loading={lazy ? 'lazy' : undefined}>
+  </picture>
+))}

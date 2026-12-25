@@ -1,83 +1,25 @@
 ---
-import '../styles/site.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import script from '../old/page.js?raw';
-import { site } from '../site.js';
-import { isoDate } from '../dates.js';
+// a page in the new look, with its own spot in the dragon behind it
+import '../styles/look.css';
+import Base from './Base.astro';
 
-// path is the page's own address. post is only there on blog posts
-const { path, title, description, post } = Astro.props;
-const pageTitle = title ? `${title} | ${site.title}` : `${site.title} | ${site.tagline}`;
-const address = site.url + encodeURI(path), image = site.url + site.image;
-const person = {
-  '@context': 'https://schema.org', '@type': 'Person', name: site.title, url: `${site.url}/`, image: `${site.url}/assets/img/portrait.jpg`,
-  description: site.description, sameAs: [site.linkedin, site.github, site.soundcloud],
-};
+// spot says which pictures to use: src/img/dragon-SPOT-wide-dark.avif and so on
+const { spot, ...page } = Astro.props;
+const files = import.meta.glob('../img/dragon-*', { query: '?url', import: 'default', eager: true });
+const picture = (shape, theme, type) => files[`../img/dragon-${spot}-${shape}-${theme}.${type}`] ?? (() => { throw new Error(`No ${type} picture for ${spot}, ${shape}, ${theme}`); })();
+const all = ['wide', 'tall'].flatMap(shape => ['light', 'dark'].map(theme => ({ name: `--${shape}-${theme}`, shape, theme, avif: picture(shape, theme, 'avif'), webp: picture(shape, theme, 'webp') })));
+const list = value => all.map(p => `${p.name}:${value(p)}`).join(';');
+const styles = `:root{${list(p => `url(${p.webp})`)}}` +
+  `@supports (background:image-set(url(x) type("image/avif"))){:root{${list(p => `image-set(url(${p.avif}) type("image/avif"),url(${p.webp}) type("image/webp"))`)}}}` +
+  // every page needs its own name for its words, or the browser slides the old ones to the new spot
+  `main{view-transition-name:words${page.path.replace(/\W+/g, '-')}}`;
 ---
-<!DOCTYPE html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <script is:inline>
-    // before the page paints: the picked theme, and whether the visitor came from another page here
-    (function (d) {
-      d.classList.add('js');
-      if (document.referrer.indexOf(location.origin + '/') === 0) d.dataset.inside = '';
-      try { var t = localStorage.getItem('jh-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
-    })(document.documentElement);
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbf9f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#02070b" media="(prefers-color-scheme: dark)">
-
-  <title>{pageTitle}</title>
-  <meta name="description" content={description}>
-  <meta name="author" content={site.title}>
-  <link rel="canonical" href={address}>
-
-  <meta property="og:site_name" content={site.title}>
-  <meta property="og:type" content={post ? 'article' : 'website'}>
-  <meta property="og:title" content={title ?? pageTitle}>
-  <meta property="og:description" content={description}>
-  <meta property="og:url" content={address}>
-  <meta property="og:image" content={image}>
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="en_CA">
-  {post && <meta property="article:published_time" content={isoDate(post.date)}>}
-  {post && <meta property="article:author" content={site.title}>}
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content={title ?? pageTitle}>
-  <meta name="twitter:description" content={description}>
-  <meta name="twitter:image" content={image}>
-
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-  {/* the old look, until the last page has the new one. In a layer, so it always loses to the new styles */}
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style is:inline>@import url("/css/main.css?v=old") layer(old);</style>
-  <link rel="alternate" type="application/rss+xml" title={site.title} href={`${site.url}/feed.xml`}>
-  {!post && <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />}
-</head>
-<body>
-
-<a class="skip" href="#main">Skip to the content</a>
-
-<Header path={path} inBlog={!!post} />
-
-<main id="main" class="page-content">
-  <div class="wrapper">
-    <p class="masthead-name" aria-hidden="true">{path !== '/about/' && <img src="/assets/img/profile.jpg" alt="" width="30" height="30" loading="lazy">}<span>Jacob Hayes</span></p>
-    <slot />
-  </div>
-</main>
-
-<Footer />
-
-<script is:inline set:html={script} />
-</body>
-</html>
+<Base {...page}>
+  <Fragment slot="head">
+    <style is:inline set:html={styles} />
+    {all.map(p => <link rel="preload" as="image" type="image/avif" href={p.avif} media={`(${p.shape === 'wide' ? 'min' : 'max'}-width: ${p.shape === 'wide' ? '600px' : '599.98px'}) and (prefers-color-scheme: ${p.theme})`} fetchpriority="high">)}
+  </Fragment>
+  <div slot="scene" class="scene" data-spot={spot} aria-hidden="true"><i></i></div>
+  <slot />
+</Base>
+<script>import '../scripts/dragon.js';</script>

@@ -1,5 +1,5 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Old from '../../layouts/Old.astro';
 import Piece from '../../components/Piece.astro';
 import { posts, longDate, shortDate, yearOf, words } from '../../posts.js';
 
@@ -15,7 +15,7 @@ const [tile, visual] = {
 }[latest.slug] ?? [];
 const years = [...new Set(posts.map(p => yearOf(p.date)))];
 ---
-<Page path="/blog/" title="Blog" description="Project updates and notes from Jacob Hayes, newest first, going back to 2016.">
+<Old path="/blog/" title="Blog" description="Project updates and notes from Jacob Hayes, newest first, going back to 2016.">
 <section class="page-hero">
   <p class="eyebrow hero-in" style="--d: 0">Blog</p>
   <h1 class="page-title hero-in" style="--d: 1">Notes &amp; <em>updates</em>.</h1>
@@ -52,4 +52,4 @@ const years = [...new Set(posts.map(p => yearOf(p.date)))];
   </div>
 </section>
 ))}
-</Page>
+</Old>

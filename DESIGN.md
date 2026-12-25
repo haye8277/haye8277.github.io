@@ -2,7 +2,7 @@
 
 Jacob picked this on 2026-12-25 after four rounds. This file is the source for stage 4. If the build and this file disagree, fix one of them the same day.
 
-Working reference: `index.html`, `sale-manager.html`, `dragon.css` and `dragon.js` in `C:\Users\Jacob\Documents\GitHub\personal site\directions`, outside this repository.
+The build: `src/styles/look.css`, `src/layouts/Page.astro` and `src/components`. Working reference: `index.html`, `sale-manager.html`, `dragon.css` and `dragon.js` in `C:\Users\Jacob\Documents\GitHub\personal site\directions`, outside this repository.
 
 ## The idea
 
@@ -115,7 +115,7 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 | With a mouse | The dragon leans a little toward the pointer |
 | Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, projects turn right. 8 is the limit, at 12 a bare corner shows on ultrawide screens |
 
-How it works: `dragon.js`, about 4.5 KB zipped, bends the picture that is already on the page, using the graphics chip. Nothing extra is downloaded and no video is used. The scroll part is CSS only.
+How it works: `dragon-worker.js` bends the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. The scroll part is CSS only.
 
 Rules:
 
