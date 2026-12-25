@@ -24,7 +24,7 @@ const steps = [
     <Hero>
       <h1>I'm the guy who figures out what's wrong.</h1>
       <p class="lead">The business always comes first. Sometimes the fix is marketing, sometimes a better process, and sometimes a little tool I build myself.</p>
-      <div class="go"><a class="btn" href={site.mailto}>Email me</a><a class="in" href={site.linkedin}>LinkedIn</a></div>
+      <div class="go"><a class="btn" href={site.mailto}>Email me</a><a href={site.linkedin}>LinkedIn</a></div>
     </Hero>
   </div>
   <div class="see"></div>
@@ -88,8 +88,6 @@ const steps = [
   .top-of-page { display: flex; flex-direction: column; min-height: 100svh; }
   .pic { position: relative; flex: 1; min-height: 290px; }
   .pic :global(img) { position: absolute; bottom: -14px; left: 50%; translate: -50%; width: auto; height: calc(100% - 48px); max-width: none; }
-  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 26px; }
-  .in { padding: 12px 0; font-weight: 600; }
 
   /* each step is bigger than the last, the way a spiral opens up */
   .climb { margin: 44px 0 40px; font: 700 6vw/1 Head, system-ui, sans-serif; letter-spacing: -.02em; color: var(--strong); }

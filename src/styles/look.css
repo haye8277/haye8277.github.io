@@ -22,6 +22,9 @@ picture { display: contents; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .btn { display: inline-flex; align-items: center; min-height: 54px; padding: 10px 24px; font-weight: 700; text-decoration: none; background: var(--btn); color: var(--btn-t); }
 .btn:hover { background: var(--btn-h); text-decoration: underline; }
+/* a button with links beside it */
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 26px; }
+.go a:not(.btn) { padding: 12px 0; font-weight: 600; }
 /* the small round portrait */
 .face { flex: none; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 75% 25%, color-mix(in srgb, var(--hot) 75%, var(--ink)), color-mix(in srgb, var(--hot) 22%, var(--ink)) 80%); box-shadow: 0 0 0 3px var(--hot); }
 .face img { width: 100%; height: 100%; }
@@ -42,16 +45,17 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
 /* ---------- the dragon ---------- fixed behind the page, one picture for wide screens and one for phones */
 .scene { position: fixed; z-index: -2; inset: 0 0 auto; height: 100lvh; overflow: hidden; }
 .scene i { position: absolute; inset: 0; container-type: size; background: var(--tall) 50% 0 / cover no-repeat; }
-/* the moving copy, drawn by dragon.js exactly on top of the still one. --w is the width the still picture is shown at */
-.scene canvas { --w: max(100cqw, 46.187cqh); --x: .5; --y: 0; --h: 2.16512; position: absolute; width: var(--w); height: calc(var(--w) * var(--h)); left: calc((100cqw - var(--w)) * var(--x)); top: calc((100cqh - var(--w) * var(--h)) * var(--y)); opacity: 0; transition: opacity 1.4s; }
+/* the moving copy, drawn by dragon.js exactly on top of the still one, and the ships on the 404 page above both. --w is the width the still picture is shown at */
+.scene :is(canvas, .ships) { --w: max(100cqw, 46.187cqh); --x: .5; --y: 0; --h: 2.16512; position: absolute; width: var(--w); height: calc(var(--w) * var(--h)); left: calc((100cqw - var(--w)) * var(--x)); top: calc((100cqh - var(--w) * var(--h)) * var(--y)); }
+.scene canvas { opacity: 0; transition: opacity 1.4s; }
 .scene canvas.on { opacity: 1; }
 
-@media (min-width: 600px) { .scene canvas { --w: max(100cqw, 160cqh); --x: .69; --y: .5; --h: .625; } }
+@media (min-width: 600px) { .scene :is(canvas, .ships) { --w: max(100cqw, 160cqh); --x: .69; --y: .5; --h: .625; } }
 @media (min-width: 600px) and (max-width: 899.98px) {
   h2 { font-size: 46px; }
   .big { font-size: 42px; }
   .scene i { background: var(--wide) 69% 0 / max(100vw, 128lvh) auto no-repeat; -webkit-mask-image: linear-gradient(#000 58lvh, #0000 78lvh); mask-image: linear-gradient(#000 58lvh, #0000 78lvh); }
-  .scene canvas { --w: max(100cqw, 128cqh); --y: 0; }
+  .scene :is(canvas, .ships) { --w: max(100cqw, 128cqh); --y: 0; }
 }
 @media (min-width: 900px) {
   :root { --mid: max(50vw, 636px); } /* where the text column ends. The shade follows it */

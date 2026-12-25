@@ -96,4 +96,4 @@ Old or private addresses that answer 404 today. None of them should come back, a
 
 ## 6. Files free to change
 
-The stylesheet `/css/main.css` and the resized portraits (`portrait-480.jpg`, `portrait-480.webp`, `portrait-760.webp`) are only used by the site's own pages.
+The stylesheet `/css/main.css` and the resized portraits (`portrait-480.jpg`, `portrait-480.webp`, `portrait-760.webp`) were only used by the site's own pages. They went away with the old look on 2026-12-25.

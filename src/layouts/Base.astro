@@ -23,7 +23,6 @@ const person = {
   <script is:inline>
     // before the page paints: the picked theme, and whether the visitor came from another page here
     (function (d) {
-      d.classList.add('js');
       if (document.referrer.indexOf(location.origin + '/') === 0) d.dataset.inside = '';
       try { var t = localStorage.getItem('jh-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
     })(document.documentElement);
@@ -77,7 +76,6 @@ const person = {
 </main>
 
 <Footer />
-<slot name="end" />
 <!--/email_off-->
 </body>
 </html>

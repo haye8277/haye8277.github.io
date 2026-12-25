@@ -90,7 +90,7 @@ Every page looks at a different spot in the same dragon, so moving through the s
 | Review | Review Sharer | 0.1876044120088252, 0.23373404008687548 | 1.0 / 0.5 |
 | Analytics | Analytics Tool | 0.9890589952476226, -0.37984660127727377 | 0.62 / 0.24 |
 | Blog | Blog list and every post | 1.1, -0.08, the tail | 1.5 / 0.85 |
-| Spare | 404, maybe | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
+| Lost | 404 | Same as Sale, turned further round | 0.42 / 0.2 |
 
 A new spot needs a line in `views` at the top of `dragon-worker.js` too: centre, width of view, shape, where the centre sits on the screen, and the turn.
 
@@ -122,8 +122,9 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 | Blog | Swims like home. On a post it stops when the first screen is scrolled away, and goes on again at the top |
 | Projects list, Review Sharer, Analytics Tool | Swim like home. These are close ups cut off by the frame, so the movement calms down toward the edges. The big fan on Review Sharer also turns to and fro, up to about 23 degrees |
 | Sale Manager | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
+| 404 | Winds into its spiral like Sale Manager. Six little ships fly down the dark lane between its arms, turning and shrinking at the rate the spiral does, so they never leave the lane. One trip takes 48 seconds |
 | With a mouse | The dragon leans a little toward the pointer |
-| Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, every other page turns right. 8 is the limit, at 12 a bare corner shows on ultrawide screens |
+| Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, every other page turns right. 8 is the limit, at 12 a bare corner shows on ultrawide screens. Not on the 404, which is one screen |
 
 How it works: `dragon-worker.js` bends the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. The scroll part is CSS only.
 
@@ -153,7 +154,7 @@ All CSS, except four short lines for the theme switch. One idea: lines draw them
 Rules:
 
 - **Words are never hidden or faded while someone waits for them.** They only move. The one fade is the half second of changing page.
-- Nothing small plays on a loop. It answers an arrival, a scroll, a pointer or a press, and it is over in about a second. Only the dragon keeps going, and it has the pause button.
+- Nothing small plays on a loop. It answers an arrival, a scroll, a pointer or a press, and it is over in about a second. Only the dragon keeps going, and the ships on the 404 page. The pause button stops both.
 - Only movement, size and line length change, so nothing pushes the page around. Measured layout shift is 0.0001.
 - The light over the button is fainter in the light theme, so the white label stays above 4.5 to 1.
 - Reduced motion switches off every one of these. Browsers that don't know scroll or page animations just show the finished page.
@@ -179,6 +180,7 @@ Rules:
 | Story parts | What was wrong, What I did, The result | Same three headings on every project page |
 | Next | One link in large type: the next project, or the newer and older post | `Next.astro`. `small` for post titles, 46 px on a computer and 32 on a phone |
 | Close | "Tell me what's stuck.", two sentences, the address in large type | On every page except the 404 |
+| Lost | Headline in three short lines, one sentence, button home, links to the work and the blog | 404 only. One screen and the footer. Three lines keep the headline out of the ships' way |
 | Pause button | "Let the dragon rest" | In the hero. A round icon over the art on phones and tablets, with words at the bottom right on computers. Hidden when nothing moves |
 | Footer | Copyright and links | Fades up from the page colour, no hard edge |
 
@@ -190,12 +192,12 @@ The brief asks to keep both. They are lighter in this look than on the old site,
 
 - The JH monogram stays as drawn, in the header of every page. It is the main hand drawn piece.
 - The small jokes run beside the headline: "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one. The blog is "The tale so far", beside the tail.
-- The 404 page keeps its joke and the little ships, drawn in one line weight in `--hot`.
+- The 404 page keeps its joke, "This isn't the page you're looking for.", and the little ships, drawn in one line weight in `--hot` over a thick outline in the page colour, so they can be seen on the scales. The lost droid leads the way.
 - The droid jokes move into the text in stage 5.
 
-## Pages still to design in stage 4
+## New pages and parts
 
-The 404. It uses the parts above. A new part needs a line in this file.
+Every page has its design now. A new part needs a line in this file.
 
 ## Rules the build must meet
 

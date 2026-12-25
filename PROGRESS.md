@@ -9,7 +9,7 @@ Read this first when picking the work up again. This repository is public, so no
 | 1. Audit | Done |
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
-| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done on 2026-12-25, waiting for Jacob's OK. Then the 404. Stop after each |
+| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done and approved. 404 done on 2026-12-25, waiting for Jacob's OK. That is the last page of this stage |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
@@ -216,7 +216,7 @@ Found and fixed on the way: at small laptop widths the shade stopped short of th
 
 The same site as before, now built by Astro. Same pages, same words, same look, on purpose, so old and new could be compared piece by piece. The new look goes on in stage 4, page by page.
 
-What is where: see `readme.md`. Everything in `src/old/` and `public/css/main.css` belongs to the old look and goes away during stage 4.
+What is where: see `readme.md`. The old look is gone from this branch since the end of stage 4. The `jekyll-final` tag has all of it.
 
 Packages, both pinned: `astro` 7.5.3 builds the site. `@astrojs/markdown-satteri` 0.5.1 is the Markdown reader Astro already uses, listed so the old posts can be read as plain Markdown. The feed and the sitemap are two small files of our own. The official sitemap package can't make `/sitemap.xml`.
 
@@ -264,7 +264,6 @@ Checked: 14 widths from 320 to 2560, both themes, 4 kinds of page. No sideways s
 - The two fonts are fetched early, so the words are laid out once and not twice.
 - The email links on every page sit inside one pair of Cloudflare `email_off` marks, in `Base.astro`.
 - "9 years" is worked out from September 2017 on every build, so it goes up by itself, but only when the site is built again.
-- The ship drawings no page uses right now are kept in `src/old/pieces` for the 404 page.
 
 Lighthouse, three runs, from this PC: 100 for all four scores on a phone and a computer, every time. Main content at 1.1 s on a phone, was 4.3 s. First visit, zipped: 131 to 160 KB on a phone and 173 to 229 KB on a computer, light to dark. It was 396 KB on a phone.
 
@@ -328,6 +327,22 @@ For stage 7: two 2016 posts have a search description of only 12 letters, "Site 
 
 Not checked: a real phone, Safari, Firefox.
 
+### 404
+
+`src/pages/404.astro`. The visitor looks down the same endless spiral as on Sale Manager, from another side. The six little ships from the old site fly down the lane between its arms and shrink until they are gone, the lost droid first.
+
+- The words are the old ones, with "Work" and "Blog" as links beside the button. Nothing new to check.
+- The ships move only while the dragon does. The pause button stops both. With reduced motion, or without JavaScript, they hang still in the lane.
+- No script was added. The ships are CSS only.
+- With the last page rebuilt, the old look is gone: its stylesheet, its script, the Google fonts, `Old.astro` and three resized portraits only it used. The site now loads nothing from Google.
+- A button with links beside it, `.go`, is shared by home, about and the 404 now, in `look.css`. The gap on the about page went from 26 to 22 pixels to match home.
+
+Lighthouse from this PC: 100 for all four scores, phone and computer. Main content at 0.9 s on a phone. First visit, zipped: 160 KB on a phone in dark and 169 KB on a computer in light, were 307 to 394 KB.
+
+Checked: opened at an address that doesn't exist, the way visitors get there. Text contrast on the real pixels with everything moving, 8 sizes from 320 to 1920 in both themes. The path of the ships, over the whole trip at 10 sizes: clear of the words, the menu and the buttons on all but the smallest phone. At 320 by 568 they pass behind the headline, dimmed by the shade, and it still reads well (12 or better, 3 is needed). Pause button, theme switch, keyboard, reduced motion, no JavaScript, links, page changes. Home and about again, because shared styles moved. All 15 posts and the feed have the same words as before.
+
+Not checked: a real phone, Safari, Firefox.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
@@ -339,4 +354,4 @@ Not checked: a real phone, Safari, Firefox.
 
 ## Waiting on Jacob
 
-1. OK on the blog, then the 404 page is next.
+1. OK on the 404 page, then stage 5, the text, is next.

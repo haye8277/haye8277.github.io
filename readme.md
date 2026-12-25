@@ -18,13 +18,13 @@ A push to `master` builds, tests and publishes the site. If a test fails, nothin
 
 - `src/content/posts/` one Markdown file per blog post. The file name sets the date and the address
 - `src/pages/` one file per page, plus the feed and the sitemap
-- `src/layouts/` `Base.astro` is on every page, `Page.astro` adds the new look, `Old.astro` the old one
+- `src/layouts/` `Base.astro` is the frame of every page, `Page.astro` puts the dragon behind it
 - `src/projects.js` the list of projects
 - `src/components/` the header, the footer and other parts
-- `src/styles/` `site.css` has the fonts and colours, `look.css` the rest of the new look
+- `src/styles/` `site.css` has the fonts and colours, `look.css` the type, spacing, dragon and small movements
 - `src/scripts/` the moving dragon
 - `src/img/` the dragon pictures and the portrait
-- `src/old/` what's left of the old look. It goes away page by page
+- `src/pieces/` the monogram and the little ships on the 404 page
 - `public/` files that go out exactly as they are
 - `tests/addresses.mjs` the address test
 - `DESIGN.md`, `PROGRESS.md`, `URLS.md`, `BASELINE.md` working notes. None of them are published
