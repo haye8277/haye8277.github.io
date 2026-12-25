@@ -7,7 +7,7 @@ Read this first when picking the work up again. This repository is public, so no
 | Stage | State |
 |---|---|
 | 1. Audit | Done |
-| 2. Design | Rounds one and two shown. Jacob asked to keep working on the background, so round three is four backgrounds (G, H, I, J) on one home page, waiting for his pick. Then write `DESIGN.md` |
+| 2. Design | Rounds one to three shown, none picked. Round four is three computed fractals (K, L, M) in four colours on a new home page, waiting for his pick. Then the project page in that look, then `DESIGN.md` |
 | 3. Move to Astro | Not started |
 | 4. Build | Not started |
 | 5. Text | Not started |
@@ -147,7 +147,7 @@ Looked at on 375 and 1440: home, about, projects, blog and the newest post in bo
 
 ## Stage 2: the directions
 
-Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html` for round three, `round-two.html` for round two).
+Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html` for round four, `round-three.html` and `round-two.html` for the earlier ones).
 
 ### Round one, turned down
 
@@ -165,7 +165,7 @@ What Jacob asked for instead: more of him in it. Intelligent, hardworking, alway
 
 Checked: 24 views, no sideways scrolling, text contrast passes in both themes, theme switches and links work, body text is 18 px on phones and 20 px on computers, and every claim in the draft text comes from the live site or from Jacob.
 
-### Round three, backgrounds only, waiting for a pick
+### Round three, backgrounds only, not picked
 
 One home page, four backgrounds, with a bar at the bottom to swap them. Each is an SVG file drawn by a script, in a wide and a tall shape and in both themes. It stays still behind the page while solid slabs scroll over it.
 
@@ -178,6 +178,26 @@ One home page, four backgrounds, with a bar at the bottom to swap them. Each is 
 
 Checked: 16 combinations of background, size and theme. No sideways scrolling, also at 320, 768 and 1920. Worst text contrast 6.2 to 1, measured on the pixels behind each line of text, where 4.5 is the rule. The turning is tied to scrolling, needs no JavaScript and switches off with reduced motion. First visit on a phone is 140 to 155 KB.
 
+Jacob's verdict: the right direction but still not right. J was closest. Too literal, too flat, wrong colours. The mood is a mix of cinematic space, old magic and sleek technical, and he likes fractals. The photo, the layout and the headline needed work too.
+
+### Round four, waiting for a pick
+
+One new home page. The background is a real fractal, worked out by a script and lit by a warm light and a cool light, so it has depth. No swords, ships or sabers drawn anywhere: Jacob asked for the lightsaber to go. A bar at the bottom swaps scene and colour. It is for the preview only.
+
+| Scene | Idea | Headline | First visit, phone / computer |
+|---|---|---|---|
+| K. Spiral | A Mandelbrot spiral. On a computer, scrolling dives nine times deeper into it | The closer you look, the more there is. | 186 / 675 KB |
+| L. Dragon | A Julia set that curls like engraved scales | It looks like magic. It's mostly homework. | 182 / 247 KB |
+| M. Hall | A 3D fractal hall with one light at the far end. Bright stone in the light theme | Ideas are the easy part. I do the rest. | 133 / 176 KB |
+
+Colours: teal, gold, violet and ruby. Any scene works in any colour. Orange is out.
+
+Also new: the portrait is lit to match the scene, colour and edge light only, with nothing about his face changed. Soft shade behind text instead of solid slabs. The numbers shrink from left to right the way a fractal does.
+
+Checked: 48 combinations of scene, colour, size and theme. No sideways scrolling, also at 320, 768, 900, 1920 and 2560. All text passes the WCAG AA contrast rule, measured on the pixels behind each line. Buttons, theme switch and scroll motion work, and motion stops with reduced motion. Not tried on a real phone. The spiral is heavy on computers, so its two deeper layers should load after the page in the real build.
+
+The tools that make the pictures are in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`, outside this repository.
+
 ## Decisions so far
 
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
@@ -187,4 +207,4 @@ Checked: 16 combinations of background, size and theme. No sideways scrolling, a
 
 ## Waiting on Jacob
 
-1. Which background to build on.
+1. Which scene, colour and headline to build on.
