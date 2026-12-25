@@ -3,6 +3,7 @@
 import Page from './Page.astro';
 import Hero from '../components/Hero.astro';
 import Close from '../components/Close.astro';
+import Next from '../components/Next.astro';
 import { projects } from '../projects.js';
 
 const { slug, spot, description, post } = Astro.props;
@@ -25,8 +26,8 @@ const own = projects.filter(p => !p.address.includes('#')), at = own.findIndex(p
   </div></div></section>
   <div class="see"></div>
 
-  <section class="next fade side pad"><div class="wrap"><div class="col">
-    <a href={next.address}><span>Next project</span><b>{next.name}</b><span>{next.line}</span></a>
+  <section class="fade side pad"><div class="wrap"><div class="col">
+    <Next label="Next project" name={next.name} line={next.line} address={next.address} />
   </div></div></section>
 
   <Close />
@@ -38,12 +39,5 @@ const own = projects.filter(p => !p.address.includes('#')), at = own.findIndex(p
   .story li { padding: 16px 0; }
   .story .more { margin-top: 40px; }
   .story .more a { display: inline-block; padding: 10px 0; font-weight: 600; }
-  .next a { display: block; text-decoration: none; }
-  .next b { display: block; margin: 6px 0 8px; font: 700 40px/1.05 Head, system-ui, sans-serif; letter-spacing: -.02em; color: var(--hot); }
-  .next a:hover b { text-decoration: underline; }
-  @media (min-width: 900px) { .story > .wrap > .col > div + div { margin-top: 150px; } .next b { font-size: 64px; } }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .next b { transition: translate .45s var(--ease); }
-    .next a:hover b { translate: 12px; }
-  }
+  @media (min-width: 900px) { .story > .wrap > .col > div + div { margin-top: 150px; } }
 </style>

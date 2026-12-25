@@ -1,7 +1,9 @@
 ---
-// the first screen of a page: words at the bottom left, and the button that lets the dragon rest
+// the first screen of a page: words at the bottom left, and the button that lets the dragon rest.
+// short is for blog posts: smaller words, and the text starts on the first screen
+const { short } = Astro.props;
 ---
-<section class="hero">
+<section class:list={['hero', { short }]}>
   <div class="wrap"><slot /></div>
   <button class="rest" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Let the dragon rest</span></button>
 </section>
@@ -9,8 +11,10 @@
 <style is:global>
   .hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; padding: clamp(200px, 36svh, 320px) 0 56px; }
   .hero .wrap { position: relative; }
-  .hero .wrap::before { content: ""; position: absolute; z-index: -1; inset: -130px -100vw -80px; background: color-mix(in srgb, var(--ink) 90%, #0000); -webkit-mask-image: linear-gradient(180deg, #0000, #000 130px); mask-image: linear-gradient(180deg, #0000, #000 130px); }
+  .hero .wrap::before { content: ""; position: absolute; z-index: -1; inset: -130px -100vw -200px; background: color-mix(in srgb, var(--ink) 90%, #0000); -webkit-mask-image: linear-gradient(180deg, #0000, #000 130px calc(100% - 150px), #0000); mask-image: linear-gradient(180deg, #0000, #000 130px calc(100% - 150px), #0000); }
   .hero h1 { font-size: clamp(36px, 11.6vw, 52px); line-height: 1.02; margin-bottom: 20px; }
+  .hero.short { min-height: 86svh; }
+  .hero.short h1 { font-size: clamp(34px, 10.6vw, 46px); line-height: 1.05; }
   .back { display: inline-block; padding: 12px 0; font-weight: 600; }
   /* a round icon over the art on phones, with words on wide screens. dragon.js shows it once something moves */
   .rest { position: absolute; z-index: 6; top: 78px; right: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 82%, #0000); color: var(--strong); font: 600 17px/1.2 Read, system-ui, sans-serif; cursor: pointer; }
@@ -19,15 +23,18 @@
   .rest i { width: 14px; height: 16px; border: solid currentColor; border-width: 0 4px; }
   .rest[aria-pressed="true"] i { width: 0; height: 0; margin-left: 3px; border-width: 8px 0 8px 14px; border-color: #0000 #0000 #0000 currentColor; }
 
-  @media (min-width: 600px) and (max-width: 899.98px) { .hero h1 { font-size: 76px; } }
+  @media (min-width: 600px) and (max-width: 899.98px) { .hero h1 { font-size: 76px; } .hero.short h1 { font-size: 60px; } }
   @media (min-width: 900px) {
     .hero { padding: 120px 0 104px; }
     .hero .wrap::before { display: none; }
     /* the headline grows on big screens, so its shade does too */
-    .hero::before { --hm: calc(var(--mid) + clamp(0px, (100vw - 1440px) * .2, 96px)); content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 80%, #0000) 0 calc(var(--hm) - 190px), color-mix(in srgb, var(--ink) 60%, #0000) calc(var(--hm) - 20px), color-mix(in srgb, var(--ink) 24%, #0000) calc(var(--hm) + 130px), #0000 calc(var(--hm) + 270px)); }
+    .hero::before { --hm: calc(var(--mid) + clamp(0px, (100vw - 1440px) * .2, 96px)); content: ""; position: absolute; z-index: -1; inset: 0 0 -200px; -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), #0000); mask-image: linear-gradient(#000 calc(100% - 220px), #0000); background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 80%, #0000) 0 calc(var(--hm) - 190px), color-mix(in srgb, var(--ink) 60%, #0000) calc(var(--hm) - 20px), color-mix(in srgb, var(--ink) 24%, #0000) calc(var(--hm) + 130px), #0000 calc(var(--hm) + 270px)); }
     .hero .lead { max-width: 27em; }
     .hero h1 { max-width: 8.6em; font-size: clamp(70px, 6.4vw, 104px); line-height: .98; margin-bottom: 30px; }
+    .hero.short { min-height: 80svh; padding-bottom: 64px; }
+    .hero.short h1 { max-width: 10em; font-size: clamp(54px, 5vw, 80px); line-height: 1.02; }
     .rest { top: auto; right: max(16px, calc(50vw - 620px)); bottom: 46px; width: auto; height: 48px; padding: 0 20px; border-radius: 0; }
+    .hero.short .rest { bottom: calc(46px - 20svh); } /* a short hero ends higher, the button still goes in the corner */
     .rest span { position: static; width: auto; height: auto; clip-path: none; }
     .rest:hover span { text-decoration: underline 2px; text-underline-offset: 4px; }
   }
@@ -39,5 +46,5 @@
     .rest:active { scale: .95; }
     @starting-style { .rest { opacity: 0; } }
   }
-  @media print { .hero { min-height: 0; padding: 24px 0; } .rest { display: none; } }
+  @media print { .hero, .hero.short { min-height: 0; padding: 24px 0; } .rest { display: none; } }
 </style>

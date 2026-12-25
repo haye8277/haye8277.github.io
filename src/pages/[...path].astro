@@ -1,7 +1,11 @@
 ---
 // every blog post, at the address it has always had
 import { render } from 'astro:content';
-import Old from '../layouts/Old.astro';
+import Page from '../layouts/Page.astro';
+import Hero from '../components/Hero.astro';
+import Portrait from '../components/Portrait.astro';
+import Next from '../components/Next.astro';
+import Close from '../components/Close.astro';
 import { site } from '../site.js';
 import { posts, isoDate, longDate, letters } from '../posts.js';
 
@@ -13,41 +17,56 @@ export const getStaticPaths = () => posts.map((post, i) => ({
 const { post, older, newer } = Astro.props;
 const { Content } = await render(post.entry);
 ---
-<Old path={post.address} title={post.title} description={letters(post.excerpt, 160)} post={post}>
-<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+<Page path={post.address} spot="blog" title={post.title} description={letters(post.excerpt, 160)} post={post}>
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <Hero short>
+      <a class="back" href="/blog/">All posts</a>
+      <h1 itemprop="name headline">{post.title}</h1>
+      <div class="by">
+        <span class="face"><Portrait name="me-small" width="224" height="224" alt="" lazy /></span>
+        <p><b itemprop="author">{site.title}</b><br><time datetime={isoDate(post.date)} itemprop="datePublished">{longDate(post.date)}</time>, {post.minutes}&nbsp;min&nbsp;read</p>
+      </div>
+    </Hero>
 
-  <header class="post-header">
-    <a class="back-link hero-in" style="--d: 0" href="/blog/">&larr; All posts</a>
-    <h1 class="post-title hero-in" style="--d: 1" itemprop="name headline">{post.title}</h1>
-    <p class="post-meta">
-      <time datetime={isoDate(post.date)} itemprop="datePublished">{longDate(post.date)}</time>
-      <span class="meta-dot" aria-hidden="true"></span>
-      <span>{post.minutes} min read</span>
-      <meta itemprop="author" content={site.title}>
-    </p>
-  </header>
+    <section class="fade side"><div class="wrap"><div class="col words" itemprop="articleBody">
+      <Content />
+    </div></div></section>
+  </article>
+  <div class="see"></div>
 
-  <div class="post-content" itemprop="articleBody">
-    <Content />
-  </div>
+  <section class="fade side pad"><div class="wrap"><div class="col">
+    {newer && <Next small label="Newer post" name={newer.title} line={longDate(newer.date)} address={newer.address} />}
+    {older && <Next small label="Older post" name={older.title} line={longDate(older.date)} address={older.address} />}
+  </div></div></section>
 
-  <footer class="post-footer">
-    <div class="post-signoff">
-      <img src="/assets/img/profile.jpg" alt="" width="52" height="52">
-      <p><strong>Jacob Hayes</strong><br>Marketing, operations and product. <a href={site.mailto}>Get in touch</a></p>
-    </div>
+  <Close />
+</Page>
 
-    <nav class="post-nav" aria-label="More posts">
-      {older ? <a class="post-nav-card" href={older.address}>
-        <span class="post-nav-label">&larr; Older</span>
-        <span class="post-nav-title">{older.title}</span>
-      </a> : <span></span>}
-      {newer && <a class="post-nav-card post-nav-next" href={newer.address}>
-        <span class="post-nav-label">Newer &rarr;</span>
-        <span class="post-nav-title">{newer.title}</span>
-      </a>}
-    </nav>
-  </footer>
+<style is:global>
+  .by { display: flex; align-items: center; gap: 16px; }
+  .by .face { width: 56px; height: 56px; }
+  .by b { color: var(--strong); }
 
-</article>
-</Old>
+  /* the words of a post, straight from its Markdown file. They start on the first screen, so their shade starts higher up */
+  article .fade::before { top: -200px; }
+  .words { padding: 60px 0 130px; overflow-wrap: anywhere; }
+  .words > * + * { margin-top: 1.1em; }
+  .words :is(h2, h3, h4) { margin: 1.7em 0 .5em; line-height: 1.15; }
+  .words > :first-child { margin-top: 0; }
+  .words h2 { font-size: 32px; }
+  .words h3 { font-size: 25px; }
+  .words h4 { font: 700 21px/1.3 Head, system-ui, sans-serif; color: var(--strong); }
+  .words ul { padding-left: 1.2em; list-style: disc; }
+  .words li + li, .words li ul { margin-top: .5em; }
+  .words li::marker { color: var(--hot); }
+  .words strong { color: var(--strong); }
+  .words pre, .words code { font: inherit; white-space: pre-wrap; }
+  @media (min-width: 900px) {
+    .by .face { width: 68px; height: 68px; }
+    .words { padding: 80px 0 190px; }
+    .words h2 { font-size: 40px; }
+    .words h3 { font-size: 30px; }
+    .words h4 { font-size: 24px; }
+  }
+  @media print { article section { break-inside: auto; } .words { padding: 0 0 40px; } }
+</style>

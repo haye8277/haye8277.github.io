@@ -8,7 +8,7 @@ function dragon(scene, button) {
   const root = document.documentElement, still = scene.firstElementChild;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 600px)'), night = matchMedia('(prefers-color-scheme: dark)');
   // shown is the picture the page asked for, drawn is the one the worker has ready
-  let canvas, worker, shown = '', drawn = '', off = false, resting = false;
+  let canvas, worker, shown = '', drawn = '', off = false, resting = false, reading = false;
   try { resting = localStorage.getItem('jh-rest') === '1'; } catch { /* private window */ }
 
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : night.matches;
@@ -45,7 +45,7 @@ function dragon(scene, button) {
     }
     if (calm.matches) canvas?.classList.remove('on');
     else if (drawn === shown && !resting) canvas.classList.add('on');
-    worker?.postMessage({ awake: !resting && !calm.matches && !document.hidden });
+    worker?.postMessage({ awake: !resting && !reading && !calm.matches && !document.hidden });
     label();
   }
 
@@ -57,6 +57,8 @@ function dragon(scene, button) {
   for (const media of [calm, wide, night]) media.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
   new MutationObserver(update).observe(root, { attributeFilter: ['data-theme'] });
+  // on a blog post it holds still once the first screen is gone, so nothing moves beside the words
+  if ('read' in scene.dataset) new IntersectionObserver(([first]) => { reading = !first.isIntersecting; if (shown) update(); }, { rootMargin: '20% 0px 0px' }).observe(button.parentElement);
   // it leans a little toward the mouse
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') worker?.postMessage({ aim: [(e.clientX / innerWidth - .5) * .045, (e.clientY / innerHeight - .5) * .045] }); }, { passive: true });
   // wait until the page is done, so the first view is never slower

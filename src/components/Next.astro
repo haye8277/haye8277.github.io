@@ -1,0 +1,18 @@
+---
+// one link in large type: the next project, or the post before or after. small is for long names
+const { label, name, line, address, small } = Astro.props;
+---
+<a class:list={['next', { small }]} href={address}><span>{label}</span><b>{name}</b><span>{line}</span></a>
+
+<style>
+  .next { display: block; text-decoration: none; }
+  b { display: block; margin: 6px 0 8px; font: 700 40px/1.05 Head, system-ui, sans-serif; letter-spacing: -.02em; color: var(--hot); text-wrap: balance; }
+  .small b { font-size: 32px; }
+  .small + .small { margin-top: 44px; }
+  .next:hover b { text-decoration: underline; }
+  @media (min-width: 900px) { b { font-size: 64px; } .small b { font-size: 46px; } .small + .small { margin-top: 64px; } }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    b { transition: translate .45s var(--ease); }
+    .next:hover b { translate: 12px; }
+  }
+</style>

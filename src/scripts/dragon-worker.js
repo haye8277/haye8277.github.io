@@ -7,6 +7,8 @@ const views = {
   'home-tall': [0, 0, 1.55, 1862 / 860, .5, .27, .9],
   'about-wide': [0, 0, 2.5, .625, .66, .42, -.5],
   'about-tall': [0, 0, 1.45, 1862 / 860, .5, .27, -.6],
+  'blog-wide': [1.1, -.08, 1.5, .625, .73, .48, 1.85],
+  'blog-tall': [1.1, -.08, .85, 1862 / 860, .62, .22, 1.95],
   'work-wide': [1.1497276, -.0971335, .5, .625, .68, .5, 2.6],
   'work-tall': [1.1497276, -.0971335, .36, 1862 / 860, .62, .24, 2.6],
   'review-wide': [.1876044, .233734, 1, .625, .68, .5, 3.6],
@@ -81,7 +83,7 @@ void main() {
     z = C.xy + mul(z - C.xy, cexp(vec2(-.13 * n * n, .05 * n * n * n)));
     vec2 sway = vec2(sin(z.y * 2.6 + T * .9), cos(z.x * 2.1 - T * .7)) * min(.034, C.z * min(.022, .018 * V.x)) * K.z * e.x * e.y;
     float much = K.z;
-    if (C.z < 1.2) { // the frame cuts through a close up, so it calms down toward the edges. The big fan turns to and fro
+    if (C.x > 0.) { // everything but home and about. The frame cuts through a close up, so it calms down toward the edges. The big fan turns to and fro
       vec2 q = min(uv, 1. - uv), d = z - fan;
       much *= smoothstep(0., .22, min(q.x, q.y));
       z = fan + mul(d, cexp(vec2(0, .4 * much * sin(T * .55) * (1. - smoothstep(0., .42, length(d))))));

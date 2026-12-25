@@ -1,55 +1,55 @@
 ---
-import Old from '../../layouts/Old.astro';
-import Piece from '../../components/Piece.astro';
-import { posts, longDate, shortDate, yearOf, words } from '../../posts.js';
+import Page from '../../layouts/Page.astro';
+import Hero from '../../components/Hero.astro';
+import Rows from '../../components/Rows.astro';
+import Close from '../../components/Close.astro';
+import { posts, longDate, yearOf, sentences } from '../../posts.js';
 
-const [latest, ...rest] = posts;
-// when the newest post is about a project, the big card borrows that project's picture
-const [tile, visual] = {
-  'sale-manager': ['tint-peach', 'visual-sale'],
-  'analytics-tool': ['tint-sky', 'visual-analytics'],
-  'getting-reviews-where-they-belong': ['tint-lilac', 'visual-reviews'],
-  'lights-that-follow-the-screen': ['project-visual-tv', 'visual-tv'],
-  'a-game-just-for-fun': ['project-visual-space', 'visual-game'],
-  'first-build-of-the-game': ['project-visual-space', 'visual-game'],
-}[latest.slug] ?? [];
 const years = [...new Set(posts.map(p => yearOf(p.date)))];
+const rows = year => posts.filter(p => yearOf(p.date) === year).map(p => ({ name: p.title, line: longDate(p.date), address: p.address, text: sentences(p.excerpt, 30) }));
 ---
-<Old path="/blog/" title="Blog" description="Project updates and notes from Jacob Hayes, newest first, going back to 2016.">
-<section class="page-hero">
-  <p class="eyebrow hero-in" style="--d: 0">Blog</p>
-  <h1 class="page-title hero-in" style="--d: 1">Notes &amp; <em>updates</em>.</h1>
-  <p class="hero-tagline hero-in" style="--d: 2">Project updates and things worth writing down. Newest first.</p>
-</section>
+<Page path="/blog/" spot="blog" title="Blog" description="Project updates and notes from Jacob Hayes, newest first, going back to 2016.">
+  <Hero>
+    <h1>The tale so far.</h1>
+    <p class="lead">Project updates and things worth writing down. Newest first, all the way down to the tip of the tail in 2016.</p>
+    <a class="btn" href={posts[0].address}>Read the newest</a>
+  </Hero>
+  <div class="see"></div>
 
-<a class:list={['featured-post', 'spot', { 'has-visual': tile }]} href={latest.address}>
-  <span class="note note-featured" aria-hidden="true">fresh off the press</span>
-  <div class="featured-meta">
-    <span class="section-index">Latest post</span>
-    <span class="featured-date">{longDate(latest.date)} &middot; {latest.minutes} min read</span>
-  </div>
-  <h2>{latest.title}</h2>
-  <p>{words(latest.excerpt, 40)}</p>
-  <span class="btn btn-primary">Read it <span class="btn-arrow" aria-hidden="true">&rarr;</span></span>
-  {tile && <div class={`project-visual featured-visual ${tile}`} aria-hidden="true"><Piece name={visual} /></div>}
-  <span class="droid-patrol" aria-hidden="true"><span class="droid-turn"><Piece name="ship-droid" /></span></span>
-</a>
+  {years.map((year, i) => (<>
+    <section class:list={['fade side pad', year > 2016 ? 'tail' : 'tip']}><div class="wrap"><div class="col">
+      <h2>{year}</h2>
+      {year === 2016 && <p class="lead">The early days. Then life got busy for nine years.</p>}
+      <Rows items={rows(year)} detail={year > 2016} />
+    </div></div></section>
+    {i < years.length - 1 && <div class="see"></div>}
+  </>))}
 
-{years.map(year => (
-<section class:list={['year-group', { 'is-archive': year < 2020 }]}>
-  <h2 class="year-label">{year}{year < 2020 && <Fragment> <span class="year-note">Archive</span> <span class="note-inline" aria-hidden="true">the early days</span></Fragment>}</h2>
-  <div class="blog-list">
-    {rest.filter(p => yearOf(p.date) === year).map(post => (
-    <a class="blog-row" href={post.address}>
-      <span class="blog-row-date">{shortDate(post.date)}</span>
-      <span class="blog-row-body">
-        <span class="blog-row-title">{post.title}</span>
-        {year >= 2020 && <span class="blog-row-excerpt">{words(post.excerpt, 26)}</span>}
-      </span>
-      <span class="blog-row-arrow" aria-hidden="true">&rarr;</span>
-    </a>
-    ))}
-  </div>
-</section>
-))}
-</Old>
+  <Close />
+</Page>
+
+<style is:global>
+  .hero .btn { margin-top: 26px; }
+  /* the newest title is the biggest and each one after it is smaller, the way the tail gets thinner */
+  .tail li { --name: 27px; --tone: var(--strong); }
+  .tail li:nth-child(1) { --name: min(13.4vw, 60px); --tone: var(--hot); }
+  .tail li:nth-child(2) { --name: min(11.4vw, 52px); }
+  .tail li:nth-child(3) { --name: min(10vw, 45px); }
+  .tail li:nth-child(4) { --name: 34px; }
+  .tail li:nth-child(5) { --name: 30px; }
+  .tip li { --name: 23px; --room: 12px; }
+  .tip li:nth-child(n+4) { --name: 20px; }
+  .tip li:nth-child(n+7) { --name: 18px; }
+  .tip span { font-size: 17px; }
+  @media (min-width: 900px) {
+    .tail li { --name: 34px; }
+    .tail li:nth-child(1) { --name: 84px; }
+    .tail li:nth-child(2) { --name: 70px; }
+    .tail li:nth-child(3) { --name: 58px; }
+    .tail li:nth-child(4) { --name: 48px; }
+    .tail li:nth-child(5) { --name: 42px; }
+    .tip li { --name: 28px; }
+    .tip li:nth-child(n+4) { --name: 24px; }
+    .tip li:nth-child(n+7) { --name: 20px; }
+  }
+</style>

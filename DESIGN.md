@@ -89,7 +89,8 @@ Every page looks at a different spot in the same dragon, so moving through the s
 | Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.17 |
 | Review | Review Sharer | 0.1876044120088252, 0.23373404008687548 | 1.0 / 0.5 |
 | Analytics | Analytics Tool | 0.9890589952476226, -0.37984660127727377 | 0.62 / 0.24 |
-| Spare | Blog | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
+| Blog | Blog list and every post | 1.1, -0.08, the tail | 1.5 / 0.85 |
+| Spare | 404, maybe | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
 
 A new spot needs a line in `views` at the top of `dragon-worker.js` too: centre, width of view, shape, where the centre sits on the screen, and the turn.
 
@@ -97,7 +98,7 @@ The number behind all of them is c = -0.79 + 0.15i. Keep it. Changing it makes a
 
 - Wide file 2240 by 1400, tall file 860 by 1862, AVIF. Phones get the tall one. Tablets get the wide one, framed at the top. A visitor only downloads the one they need.
 - Dark is lit by a warm light from one side and a cool light from the other. Light is teal enamel on paper. They are two separate pictures, not one picture with a filter.
-- Pages with a lot of reading, such as blog posts, show the dragon at the top only and then plain page colour.
+- On blog posts the dragon holds still once the first screen is gone, so nothing moves beside the words. The first idea was plain page colour under the text. The posts are short, so the usual shade does the job.
 - To make or change one, use the scripts in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`: `frac.mjs` works it out, `final_spots.py` colours one spot and saves it as AVIF and WebP, `final_teal.py` does the same for home and Sale Manager, `face_teal.py` lights the portrait.
 
 ### The shade
@@ -106,6 +107,7 @@ Text never gets a box. It gets a soft patch of the page colour that fades out be
 
 - Phone: the whole width, 90% strong, fading over 120 px above and below.
 - Computer, text on the left: 92% strong behind the column, gone about 300 px past its edge.
+- The first screen's shade fades out below it. It used to stop at a hard line, which showed wherever the picture behind it was bright.
 - The shade is measured from where the text column ends, `--mid`, not from the middle of the window. Using the middle failed the contrast rule on small laptops.
 - Computer, full width text such as the numbers: 89%, so the dragon is a ghost behind them.
 
@@ -117,6 +119,7 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 |---|---|
 | Home | Swims. Every spiral coils and uncoils, up to about 70 degrees at its heart, once every 8 seconds. The body sways about 16 pixels on a laptop, and the whole dragon slowly leans in and rolls. A glint of light passes over the scales |
 | About | Swims like home, closer to its heart: one big spiral on each side of the portrait |
+| Blog | Swims like home. On a post it stops when the first screen is scrolled away, and goes on again at the top |
 | Projects list, Review Sharer, Analytics Tool | Swim like home. These are close ups cut off by the frame, so the movement calms down toward the edges. The big fan on Review Sharer also turns to and fro, up to about 23 degrees |
 | Sale Manager | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
 | With a mouse | The dragon leans a little toward the pointer |
@@ -163,16 +166,18 @@ Rules:
 | Hero | Headline, small round portrait beside one sentence, button and written address | Fills the first screen, text at the bottom left. The button must be on the first screen at 375 by 667 |
 | Project hero | "All projects" link, name, one line | Same shape, no portrait |
 | Portrait hero | The portrait large in front of the dragon, headline, one short paragraph, button and LinkedIn | About page only. On a phone the portrait fills whatever the words leave over. The button must be on the first screen at 375 by 667 |
+| Post hero | "All posts" link, title, small round portrait beside name, date and reading time | `Hero short`. 80 to 86% of the screen, so the first words show below it |
 | Service list | Name in teal, one short paragraph | Three rows with a rule on top |
 | Numbers | Four facts, each smaller than the last | The shrinking copies the fractal. One row from 1180 px, two by two from 900, stacked below that. The first is teal |
+| Tail | The posts of recent years, newest first, each title smaller than the last: 84 px down to 34 on a computer, 50 to 27 on a phone | Blog list only. The newest is teal. 2016 carries on from 28 down to 20, names and dates only |
 | Climb | Six steps from front lines to leadership, each bigger than the last | About page only. The numbers on home shrink, these grow, the way a spiral opens up. The last is teal |
 | Stories | Three short true stories under the numbers | Three columns on a computer |
-| Project list | Name and one line, the whole row is the link | A list on purpose, not cards. On the projects page the names are bigger and in teal, with one or two sentences more |
+| Rows | Projects and posts: name and one line, the whole row is the link | A list on purpose, not cards. On the projects page the names are bigger and in teal, with one or two sentences more |
 | Portrait | Cut out, standing in front of the dragon, sweater fading at the edge | Light and dark versions |
 | Three steps | Sale Manager: $40, $32, $40. Analytics Tool: $200, $600, $3 | `Steps.astro`. One of the three is the point, big and teal. Four letters or fewer fit. Made up amounts say "Example" under them |
 | Echo | Review Sharer: the same review three times, smaller each time | Lives in that page. Every strong project gets one figure that explains it, drawn in type and rules |
 | Story parts | What was wrong, What I did, The result | Same three headings on every project page |
-| Next project | One link in large type | |
+| Next | One link in large type: the next project, or the newer and older post | `Next.astro`. `small` for post titles, 46 px on a computer and 32 on a phone |
 | Close | "Tell me what's stuck.", two sentences, the address in large type | On every page except the 404 |
 | Pause button | "Let the dragon rest" | In the hero. A round icon over the art on phones and tablets, with words at the bottom right on computers. Hidden when nothing moves |
 | Footer | Copyright and links | Fades up from the page colour, no hard edge |
@@ -184,13 +189,13 @@ Buttons are square, 54 px tall on a phone and 60 on a computer. Links in text ar
 The brief asks to keep both. They are lighter in this look than on the old site, so they need a home on purpose:
 
 - The JH monogram stays as drawn, in the header of every page. It is the main hand drawn piece.
-- The small jokes run beside the headline: "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one.
+- The small jokes run beside the headline: "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one. The blog is "The tale so far", beside the tail.
 - The 404 page keeps its joke and the little ships, drawn in one line weight in `--hot`.
 - The droid jokes move into the text in stage 5.
 
 ## Pages still to design in stage 4
 
-Blog list, blog post and 404. They use the parts above. A new part needs a line in this file.
+The 404. It uses the parts above. A new part needs a line in this file.
 
 ## Rules the build must meet
 

@@ -1,5 +1,6 @@
 ---
-// rows of projects, the whole row is the link. With detail the names are bigger and each has a sentence more
+// rows of projects or posts, the whole row is the link. With detail the names are bigger and each has a sentence more.
+// a page can set --name, the size of a name, --tone, its colour, and --room, the space above and below a row
 const { items, detail } = Astro.props, Name = detail ? 'h3' : 'b';
 ---
 <ul class:list={['made', 'lines', { detail }]}>
@@ -9,19 +10,19 @@ const { items, detail } = Astro.props, Name = detail ? 'h3' : 'b';
 <style>
   .made { margin-top: 24px; }
   .made li { border: 0; }
-  .made a { display: block; padding: 18px 0; border-top: 2px solid #0000; text-decoration: none; background: linear-gradient(var(--hot) 0 0) 0 0 / 0 2px no-repeat border-box; }
-  .made .name { display: block; font: 700 25px/1.2 Head, system-ui, sans-serif; color: var(--strong); margin-bottom: 3px; }
+  .made a { display: block; padding: var(--room, 18px) 0; border-top: 2px solid #0000; text-decoration: none; background: linear-gradient(var(--hot) 0 0) 0 0 / 0 2px no-repeat border-box; }
+  .made .name { display: block; font: 700 var(--name, 25px)/1.2 Head, system-ui, sans-serif; color: var(--strong); margin-bottom: 3px; }
   .made a:hover .name { color: var(--hot); text-decoration: underline; }
   .detail a { padding: 26px 0 30px; }
-  .detail .name { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; color: var(--hot); margin-bottom: 8px; }
+  .detail .name { font-size: var(--name, 40px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; color: var(--tone, var(--hot)); margin-bottom: 8px; }
   .detail span { display: block; font-weight: 700; color: var(--strong); }
   .detail .text { margin-top: 8px; font-weight: 400; color: var(--text); }
   @media (min-width: 900px) {
     .made { margin-top: 36px; }
-    .made a { padding: 22px 0; }
-    .made .name { font-size: 34px; }
+    .made a { padding: var(--room, 22px) 0; }
+    .made .name { font-size: var(--name, 34px); }
     .detail a { padding: 34px 0 40px; }
-    .detail .name { font-size: 60px; }
+    .detail .name { font-size: var(--name, 60px); }
   }
   @media screen and (prefers-reduced-motion: no-preference) {
     .made a { transition: background-size .55s var(--ease); }

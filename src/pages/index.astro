@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import Hero from '../components/Hero.astro';
 import Portrait from '../components/Portrait.astro';
 import Close from '../components/Close.astro';
-import ProjectList from '../components/ProjectList.astro';
+import Rows from '../components/Rows.astro';
 import { site, years } from '../site.js';
 import { projects } from '../projects.js';
 
@@ -56,7 +56,7 @@ const stories = [
 
   <section class="fade side pad"><div class="wrap"><div class="col">
     <h2>Closer still. Things I've built.</h2>
-    <ProjectList items={projects} />
+    <Rows items={projects} />
   </div></div></section>
 
   <section class="me fade side"><div class="wrap">
@@ -74,8 +74,7 @@ const stories = [
 
 <style>
   .by { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; }
-  .face { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 75% 25%, color-mix(in srgb, var(--hot) 75%, var(--ink)), color-mix(in srgb, var(--hot) 22%, var(--ink)) 80%); box-shadow: 0 0 0 3px var(--hot); }
-  .face :global(img) { width: 100%; height: 100%; }
+  .face { width: 76px; height: 76px; }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 26px; }
   .address { padding: 12px 0; font-weight: 600; }
 

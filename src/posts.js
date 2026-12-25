@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-export { isoDate, feedDate, longDate, shortDate, yearOf } from './dates.js';
+export { isoDate, feedDate, longDate, yearOf } from './dates.js';
 
 const plain = html => html.replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 
@@ -23,5 +23,13 @@ export const addressOf = slug => {
   return post.address;
 };
 
-export const words = (text, count) => { const all = text.split(/\s+/); return all.length > count ? all.slice(0, count).join(' ') + '...' : all.join(' '); };
+// as many whole sentences from the start as fit in count words, always at least one
+export const sentences = (text, count) => {
+  let all = '';
+  for (const next of text.match(/.+?(?:[.!?](?=\s|$)|$)\s*/gs)) {
+    if (all && (all + next).trim().split(/\s+/).length > count) break;
+    all += next;
+  }
+  return all.trim();
+};
 export const letters = (text, count) => { const line = text.replace(/\n/g, ''); return line.length > count ? line.slice(0, count - 3) + '...' : line; };

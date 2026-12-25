@@ -9,7 +9,7 @@ Read this first when picking the work up again. This repository is public, so no
 | 1. Audit | Done |
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
-| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done on 2026-12-25, waiting for Jacob's OK. Then blog, 404. Stop after each |
+| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done on 2026-12-25, waiting for Jacob's OK. Then the 404. Stop after each |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
@@ -304,7 +304,27 @@ Lighthouse from this PC: 100 for all four scores, phone and computer. Main conte
 
 Checked: text contrast on the real pixels with the dragon moving, 8 sizes from 320 to 1920 in both themes. The moving dragon sits on the still one at 8 sizes. Pause button, theme switch swapping the portrait, keyboard, reduced motion, no JavaScript, page changes. Home still matches its mock up, and the blog, a post and the 404 page look the same as before.
 
-Going from here to a blog post skips the page animation sometimes. The old post page still waits for Google's fonts. It goes away when posts are rebuilt.
+Going from here to a blog post used to skip the page animation. Fixed by the new post page.
+
+Not checked: a real phone, Safari, Firefox.
+
+### Blog
+
+`src/pages/blog/index.astro` is the list and `src/pages/[...path].astro` is every post. Both sit beside the dragon's tail. In the list the newest title is the biggest and each one after it is smaller, down to 2016 at the tip, with an empty stretch where the nine quiet years were.
+
+- New words, for Jacob to check: "The tale so far.", the sentence under it, "Read the newest" and "The early days. Then life got busy for nine years."
+- The words of all 15 posts and the feed are exactly as before, compared by script with the build from before stage 4.
+- The list shows whole sentences now. It used to cut off in the middle of one.
+- On a post the dragon holds still beside the words.
+- Shared parts: `ProjectList.astro` is now `Rows.astro`, and `Next.astro` came out of `Project.astro`.
+- Fixed on every rebuilt page: the shade under the first screen ended in a hard line.
+- The five drawings of the old project cards are gone. They are in the `jekyll-final` tag.
+
+Lighthouse from this PC: 100 for all four scores on the list and the newest post, phone and computer. Main content at 1.1 s on a phone, was 1.8 s and 1.7 s. First visit, zipped: 114 and 120 KB on a phone, were 324 and 323 KB.
+
+Checked: text contrast on the real pixels with the dragon moving, 7 sizes from 320 to 1920 in both themes, plus home, about and Sale Manager again after the shade changed. The moving dragon sits on the still one at 6 sizes. Pause button, keyboard, reduced motion, no JavaScript, page changes, printing. Home still matches its mock up and the 404 page is the same as before.
+
+For stage 7: two 2016 posts have a search description of only 12 letters, "Site Updates", as they always did.
 
 Not checked: a real phone, Safari, Firefox.
 
@@ -319,4 +339,4 @@ Not checked: a real phone, Safari, Firefox.
 
 ## Waiting on Jacob
 
-1. OK on the about page, then the blog is next.
+1. OK on the blog, then the 404 page is next.

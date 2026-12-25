@@ -20,7 +20,7 @@ const styles = `:root{${list(p => `url(${p.webp})`)}}` +
     {all.map(p => <link rel="preload" as="image" type="image/avif" href={p.avif} media={`(${p.shape === 'wide' ? 'min' : 'max'}-width: ${p.shape === 'wide' ? '600px' : '599.98px'}) and (prefers-color-scheme: ${p.theme})`} fetchpriority="high">)}
     <slot name="head" />
   </Fragment>
-  <div slot="scene" class="scene" data-spot={spot} aria-hidden="true"><i></i></div>
+  <div slot="scene" class="scene" data-spot={spot} data-read={page.post && ''} aria-hidden="true"><i></i></div>
   <slot />
 </Base>
 <script>import '../scripts/dragon.js';</script>

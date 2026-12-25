@@ -1,7 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Hero from '../../components/Hero.astro';
-import ProjectList from '../../components/ProjectList.astro';
+import Rows from '../../components/Rows.astro';
 import Close from '../../components/Close.astro';
 import { site } from '../../site.js';
 import { addressOf } from '../../posts.js';
@@ -22,7 +22,7 @@ const links = {
 
   <section class="fade side pad"><div class="wrap"><div class="col">
     <h2>Built for work</h2>
-    <ProjectList items={forWork} detail />
+    <Rows items={forWork} detail />
   </div></div></section>
   <div class="see"></div>
 

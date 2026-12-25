@@ -11,5 +11,4 @@ export const fromToronto = date => date.getTime() % 86400000 ? date : new Date(d
 export const isoDate = date => local(date).toISOString().slice(0, 19) + offset(date); // 2026-11-07T00:00:00-05:00
 export const feedDate = date => local(date).toUTCString().replace('GMT', offset(date).replace(':', '')); // Sat, 07 Nov 2026 00:00:00 -0500
 export const longDate = date => date.toLocaleDateString('en-US', { timeZone: zone, year: 'numeric', month: 'long', day: 'numeric' });
-export const shortDate = (date, year) => date.toLocaleDateString('en-US', { timeZone: zone, month: 'short', day: 'numeric', year: year ? 'numeric' : undefined });
 export const yearOf = date => local(date).getUTCFullYear();
