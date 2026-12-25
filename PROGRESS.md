@@ -7,7 +7,7 @@ Read this first when picking the work up again. This repository is public, so no
 | Stage | State |
 |---|---|
 | 1. Audit | Done |
-| 2. Design | Three directions shown, waiting for Jacob's pick. Then write `DESIGN.md` |
+| 2. Design | Round one turned down. Round two (D, E, F) shown, waiting for Jacob's pick. Then write `DESIGN.md` |
 | 3. Move to Astro | Not started |
 | 4. Build | Not started |
 | 5. Text | Not started |
@@ -145,17 +145,25 @@ Looked at on 375 and 1440: home, about, projects, blog and the newest post in bo
 - Versions seen on 2026-12-24: Astro 7.5.3 (needs Node 22.23.4 or newer, this PC has 24.14.0), `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8, `withastro/action` 6.1.4, `actions/checkout` 7.0.1, `actions/deploy-pages` 5.0.1.
 - ESET on this PC unpacks web traffic, so weights measured here read high. Compare like with like.
 
-## Stage 2: the three directions
+## Stage 2: the directions
 
 Working mock ups, each with a home page and a project page, in both themes. They live outside this repository in `C:\Users\Jacob\Documents\GitHub\personal site\directions` (open `index.html`).
 
-| Direction | Idea | First visit weight |
-|---|---|---|
-| A. The Ship's Manual | The home page is one hand drawn rocket. Planning on the bridge, ecommerce in the cargo bay, marketing in the engine room | 266 KB |
-| B. The Receipts | The home page is a till receipt with proof itemised and notes in pen | 87 KB |
-| C. The First Conversation | The site is the first chat with a visitor, set in one stretchy typeface | 270 KB |
+### Round one, turned down
 
-Checked: 24 views, no sideways scrolling, text contrast passes in both themes, theme switches and links work. Fonts can still be trimmed.
+A. The Ship's Manual, B. The Receipts, C. The First Conversation. Don't bring these back. The joke came first and Jacob came second.
+
+What Jacob asked for instead: more of him in it. Intelligent, hardworking, always learning, committed, with proven skills. Sci fi and fantasy: swords, lightsabers, spaceships, magic. Still professional. A very distinct background with abstract graphic patterning. Stand out. Text that is easy to read.
+
+### Round two, waiting for a pick
+
+| Direction | Idea | First visit weight on a phone |
+|---|---|---|
+| D. Folded Steel | Forged blade pattern behind everything, one glowing saber, solid panels for text. The blade turns red in the dark theme | 198 KB |
+| E. The Working | Magic circles that double as orbits and compasses, on strong ultramarine. "It looks like magic. It's mostly homework." | 143 KB |
+| F. The Tapestry | A wall of geometric tiles: swords, sabers, ships, moons, planets. Each project gets its own mix. Text only on plain colour | 137 KB |
+
+Checked: 24 views, no sideways scrolling, text contrast passes in both themes, theme switches and links work, body text is 18 px on phones and 20 px on computers, and every claim in the draft text comes from the live site or from Jacob.
 
 ## Decisions so far
 
