@@ -116,7 +116,7 @@ Not checked: Cloudflare settings, the LinkedIn profile, and a real phone in the 
 
 ## Audit of the pages
 
-Looked at in light and dark, at 375 and 1440: home, about, projects, blog, the newest post, four 2016 posts, another 2026 post and the 404 page. No sideways scrolling and no script errors anywhere.
+Looked at on 375 and 1440: home, about, projects, blog and the newest post in both themes, and four 2016 posts, one more 2026 post and the 404 page in light. No sideways scrolling and no script errors anywhere.
 
 **Keep:** the JH monogram, the portrait, the handwriting, the little ships and the droid jokes, the 404 joke, both themes and the switch, one file per post, the honest tone.
 
