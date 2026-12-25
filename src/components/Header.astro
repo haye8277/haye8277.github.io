@@ -1,0 +1,90 @@
+---
+import monogram from '../pieces/monogram.svg?raw';
+import { site } from '../site.js';
+
+// path is the page's own address, inBlog is true on a blog post
+const { path, inBlog } = Astro.props;
+const menu = [['/projects/', 'Work'], ['/about/', 'About'], ['/blog/', 'Blog']];
+const current = address => address === path ? 'page' : address === '/blog/' && inBlog ? 'true' : undefined;
+---
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Jacob Hayes, home"><Fragment set:html={monogram} /><span>Jacob Hayes</span></a>
+    <nav aria-label="Main">
+      {menu.map(([address, name]) => <a href={address} aria-current={current(address)}>{name}</a>)}
+      <!--email_off--><a href={site.mailto}>Email</a><!--/email_off-->
+    </nav>
+    <button class="theme" type="button" aria-label="Change theme"></button>
+  </div>
+</header>
+
+<style>
+  .top { position: absolute; z-index: 5; inset: 0 0 auto; color: var(--strong); font: 600 17px/1.6 Read, system-ui, sans-serif; }
+  /* a soft shade of the page colour, so the menu can sit on the dragon */
+  .top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -46px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 86%, #0000) 40%, #0000); pointer-events: none; }
+  .wrap { display: flex; align-items: center; gap: 2px; min-height: 66px; }
+  a { color: inherit; text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; font-weight: 700; font-size: 20px; }
+  .brand :global(svg) { flex: none; width: 30px; height: 40px; fill: currentColor; }
+  .brand span { display: none; }
+  nav { display: flex; }
+  nav a { padding: 12px 9px; text-underline-offset: 4px; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline 3px; }
+  .theme { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .theme::before { content: ""; width: 21px; height: 21px; border: 3px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, #0000 50%); }
+
+  @media (max-width: 359px) { nav a { padding-inline: 5px; } }
+  @media (min-width: 700px) { .brand span { display: block; } }
+  @media (min-width: 900px) {
+    .top { font-size: 19px; }
+    .wrap { gap: 8px; min-height: 88px; }
+    .brand { font-size: 23px; }
+    .brand :global(svg) { width: 40px; height: 52px; }
+    nav a { padding: 12px 16px; }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* the monogram signs itself when someone arrives, not again on every page */
+    :global(:root:not([data-inside])) .brand :global(svg) { animation: sign 1.1s .15s cubic-bezier(.5, 0, .3, 1) both; }
+    .brand :global(svg) { transition: rotate .5s var(--ease), scale .5s var(--ease); }
+    .brand:hover :global(svg) { rotate: -7deg; scale: 1.1; }
+    @keyframes sign { from { clip-path: inset(-10% 100% -10% -10%); } to { clip-path: inset(-10%); } }
+    .theme::before { transition: rotate .7s var(--ease), scale .3s var(--ease); }
+    .theme:hover::before { scale: 1.18; }
+    .theme:active { scale: .95; }
+    :global(:root[data-theme="dark"]) .theme::before { rotate: 180deg; }
+    @media (prefers-color-scheme: dark) { :global(:root:not([data-theme])) .theme::before { rotate: 180deg; } }
+    /* the underline grows from the middle. High contrast mode keeps the plain one */
+    @media (forced-colors: none) {
+      nav a { background: linear-gradient(currentColor 0 0) 50% 100% / 0 3px no-repeat content-box; transition: background-size .35s var(--ease); }
+      nav a:hover, nav a[aria-current] { text-decoration: none; background-size: 100% 3px; }
+    }
+  }
+  /* the switch needs JavaScript, so without it there is no switch */
+  @media (scripting: none) { .theme { display: none; } }
+  @media print { .top { position: static; } nav, .theme, .top::before { display: none; } }
+</style>
+
+<script>
+  const root = document.documentElement, button = document.querySelector('.theme'), system = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+  const tell = () => {
+    button.setAttribute('aria-label', dark() ? 'Light theme' : 'Dark theme');
+    const colour = getComputedStyle(root).getPropertyValue('--ink');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => { meta.content = colour; }); // the phone's own bars match
+  };
+  tell();
+  system.addEventListener('change', tell);
+  button.addEventListener('click', () => {
+    const set = () => {
+      root.dataset.theme = dark() ? 'light' : 'dark';
+      try { localStorage.setItem('jh-theme', root.dataset.theme); } catch { /* private window: the choice lasts for this page */ }
+      tell();
+    };
+    if (!document.startViewTransition || 'flip' in root.dataset || matchMedia('(prefers-reduced-motion: reduce)').matches) return set();
+    const box = button.getBoundingClientRect(), done = () => delete root.dataset.flip;
+    root.style.setProperty('--fx', box.x + box.width / 2 + 'px');
+    root.style.setProperty('--fy', box.y + box.height / 2 + 'px');
+    root.dataset.flip = '';
+    document.startViewTransition(set).finished.then(done, done);
+  });
+</script>

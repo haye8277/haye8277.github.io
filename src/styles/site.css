@@ -1,0 +1,31 @@
+/* What every page shares. The rules behind it are in DESIGN.md. Each component keeps its own styles */
+@font-face { font-family: Head; src: url(../fonts/rcbig.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Read; src: url(../fonts/rc.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root { color-scheme: light; --ink: #fbf9f3; --strong: #082c3b; --text: #2b4954; --hot: #0a6871; --line: #cbd8d3; --btn: #0a6871; --btn-t: #fff; --btn-h: #064550; --ease: cubic-bezier(.2, .8, .2, 1); }
+/* the same dark colours twice: once when picked with the switch, once when the system asks */
+:root[data-theme="dark"] { color-scheme: dark; --ink: #02070b; --strong: #fff; --text: #d0e2e3; --hot: #7fe3d8; --line: #17434d; --btn: #7fe3d8; --btn-t: #02161a; --btn-h: #c4f8f0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --ink: #02070b; --strong: #fff; --text: #d0e2e3; --hot: #7fe3d8; --line: #17434d; --btn: #7fe3d8; --btn-t: #02161a; --btn-h: #c4f8f0; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--ink); }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+.skip { position: absolute; z-index: 9; top: 12px; left: 16px; padding: 12px 20px; font: 700 18px/1.4 Read, system-ui, sans-serif; background: var(--btn); color: var(--btn-t); }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* the page changes, the header stays where it is */
+  @view-transition { navigation: auto; }
+  .top { view-transition-name: top; }
+  ::view-transition-group(top) { z-index: 2; }
+  /* the other theme opens in a circle from its switch, like an eye. Header.astro sets data-flip, --fx and --fy */
+  :root[data-flip] :is(*, *::before, *::after) { transition: none !important; }
+  :root[data-flip] .top { view-transition-name: none; }
+  :root[data-flip]::view-transition-old(root) { animation: none; }
+  :root[data-flip]::view-transition-new(root) { mix-blend-mode: normal; animation: open .9s cubic-bezier(.5, 0, .2, 1); }
+  @keyframes open { from { clip-path: circle(0 at var(--fx) var(--fy)); } to { clip-path: circle(150vmax at var(--fx) var(--fy)); } }
+}
+@media print { :root:root { --ink: #fff; --strong: #000; --text: #000; --hot: #000; } }

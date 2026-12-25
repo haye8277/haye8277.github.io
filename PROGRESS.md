@@ -7,9 +7,9 @@ Read this first when picking the work up again. This repository is public, so no
 | Stage | State |
 |---|---|
 | 1. Audit | Done |
-| 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. The headline is open again |
-| 3. Move to Astro | Done on 2026-12-25, waiting for Jacob's OK. See "Stage 3" below |
-| 4. Build | Next: header and footer, then home, projects, about, blog, 404. Stop after each |
+| 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
+| 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
+| 4. Build | Header and footer done on 2026-12-25, waiting for Jacob's OK. Then home, projects, about, blog, 404. Stop after each |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
@@ -238,10 +238,26 @@ Not checked: the workflow has never run on GitHub, because nothing is pushed. Th
 
 For launch day: GitHub Pages must be switched from "Deploy from a branch" to "GitHub Actions" before the merge reaches `master`. If the merge goes first, the old style build runs on the new files, and could put raw files and these notes on the site. The `github-pages` environment already allows `master` and nothing else.
 
+## Stage 4: the build
+
+### Header and footer
+
+On all 20 pages. `src/components/Header.astro` and `Footer.astro` keep their own styles and script. `src/styles/site.css` holds what every page shares: fonts, colours, page changes and the theme circle.
+
+- The fonts come from the site itself, `src/fonts`. Google's fonts are still loaded for the old page content only, and go with it.
+- The monogram drawing went from 22 KB to 7.6 KB, with the same shape.
+- The email links in the header and footer sit in Cloudflare's `email_off` marks, which is the fix for "Must fix 1". It can only be confirmed once the site is live.
+- The theme choice keeps its old name in the browser, `jh-theme`, so returning visitors keep theirs.
+- Left out on purpose: the reading progress bar, the "Back to top" button, the signature and the footer slogan.
+
+Until a page is rebuilt, its old content sits under the new header. The old stylesheet loads in a layer called `old`, so it always loses to the new styles. Its `--ink` and `--line` are now `--old-ink` and `--old-line`, because the new look uses those names.
+
+Checked: 14 widths from 320 to 2560, both themes, 4 kinds of page. No sideways scrolling, nothing overlaps, every link and button is at least 44 px tall. Keyboard order, focus rings, skip link, theme switch, reduced motion, high contrast mode, printing and no JavaScript all work. Found and fixed: the theme switch was squashed at 320.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
-- The look: Dragon, teal. Jacob turned down the headline "It looks like magic. It's mostly homework." Don't bring it back.
+- The look: Dragon, teal. The headline: "Every business has a dragon. Let's tame yours." Jacob turned down "It looks like magic. It's mostly homework.", so don't bring it back.
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.
 - New claim from Jacob: "millions of dollars earned from my work". Settle the exact wording in stage 5.
@@ -249,5 +265,4 @@ For launch day: GitHub Pages must be switched from "Deploy from a branch" to "Gi
 
 ## Waiting on Jacob
 
-1. A new headline.
-2. OK on stage 3, then stage 4 starts with the header and footer.
+1. OK on the header and footer, then the home page is next.

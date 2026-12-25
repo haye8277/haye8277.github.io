@@ -6,9 +6,9 @@ Working reference: `index.html`, `sale-manager.html`, `dragon.css` and `dragon.j
 
 ## The idea
 
-**Headline: open.** Jacob turned down "It looks like magic. It's mostly homework." The new one should be about as long, so it fits the same space.
+**Every business has a dragon. Let's tame yours.** Jacob picked it on 2026-12-25.
 
-The background is a real fractal, a Julia set, worked out by a script and lit like an object. From far away it looks like a dragon's scales. Up close it is the same small rule, repeated with patience. That is the point of the picture and of Jacob.
+The background is a real fractal, a Julia set, worked out by a script and lit like an object. From far away it looks like a dragon's scales. Up close it is the same small rule, repeated with patience. The dragon is the visitor's problem, and patience is how Jacob tames it.
 
 What someone should remember an hour later: the teal dragon, the headline, his face.
 
@@ -133,7 +133,7 @@ All CSS, except four short lines for the theme switch. One idea: lines draw them
 
 | Where | What it does |
 |---|---|
-| Arriving | The monogram signs itself. The headline, the sentence and the button settle up into place, one just after the other. Light runs over the button once |
+| Arriving | The monogram signs itself, once per visit and not again on every page. The headline, the sentence and the button settle up into place, one just after the other. Light runs over the button once |
 | Changing page | A dive. The old dragon grows and turns away, the new one is underneath, and the new words settle in. Every page needs its own `view-transition-name` on `main`, or the browser slides the old words to the wrong place |
 | Theme switch | The other theme opens in a circle from the switch, like an eye, and the switch turns over |
 | Scrolling down | Headings, words and rows settle up into place. The lines above rows draw themselves from the left. The sale price grows. The portrait comes closer |
@@ -185,7 +185,7 @@ About, blog list, blog post, 404 and the pages for the other strong projects. Th
 ## Rules the build must meet
 
 - WCAG 2.2 AA in both themes, measured on the real pixels behind the text and not only on the colour table.
-- A "Skip to the content" link as the first stop for keyboards. The mock ups don't have it yet.
+- A "Skip to the content" link as the first stop for keyboards.
 - A 3 px focus ring in `--hot`, 3 px away from the item.
 - Works at 320 px wide with no sideways scrolling, and at 200% zoom.
 - Printing hides the dragon and prints black on white. Nothing goes missing.

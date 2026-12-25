@@ -19,6 +19,9 @@ A push to `master` builds, tests and publishes the site. If a test fails, nothin
 - `src/content/posts/` one Markdown file per blog post. The file name sets the date and the address
 - `src/pages/` one file per page, plus the feed and the sitemap
 - `src/layouts/Page.astro` everything the pages share
+- `src/components/` the header, the footer and other parts
+- `src/styles/site.css` the fonts, colours and rules every page shares
+- `src/old/` what's left of the old look. It goes away page by page
 - `public/` files that go out exactly as they are
 - `tests/addresses.mjs` the address test
 - `DESIGN.md`, `PROGRESS.md`, `URLS.md`, `BASELINE.md` working notes. None of them are published
@@ -29,5 +32,7 @@ A push to `master` builds, tests and publishes the site. If a test fails, nothin
 - `@astrojs/markdown-satteri` is the Markdown reader Astro already uses. It's listed so its settings can be changed
 
 `overrides` in `package.json` moves three packages inside an unused SVG tool to versions without known problems.
+
+The fonts are Radio Canada and Radio Canada Big, free under the SIL Open Font License.
 
 The last Jekyll version is the tag `jekyll-final`.
