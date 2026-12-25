@@ -208,11 +208,13 @@ Checked: both pages in both themes at 375, 768, 900, 1024, 1200 and 1440, and ea
 
 Then Jacob asked for movement in the background. The home dragon breathes and its spirals coil. The project page winds into its spiral forever. It uses one small script, bends the picture already on the page, and has a pause button that is remembered. The phone picture for the project page was made again, closer in, so the winding never reaches the edge of the part that repeats. First visit is now 188 and 256 KB for home, 193 and 270 KB for the project. Checked while moving at 320, 375, 768, 900, 1024, 1200, 1440, 1920 and 2560: contrast, no sideways scrolling, pause by keyboard, reduced motion, no JavaScript, no graphics chip, a slow device. Two clips are in `directions/img`, `dragon-moving-computer.mp4` and `dragon-moving-phone.mp4`.
 
+Jacob then asked for more movement, and for subtle animations and transitions so the site feels more lively. The home dragon now moves about seven times as much and the project spiral about three and a half times. New: the monogram signs itself, words settle and lines draw while scrolling, the theme opens from its switch, changing page dives into the dragon, and links, rows and buttons answer the pointer. The rules are in `DESIGN.md` under Motion. Fixed on the way: mirrored shapes at the edge of the phone project page, torn bits at the bottom left of the wide one, words sliding to the wrong place during a page change, and the button's light being too bright in the light theme. All checks pass at 320, 375, 768, 900, 1024, 1200, 1440, 1920 and 2560. Not tried: a real phone, Safari and Firefox.
+
 Found and fixed on the way: at small laptop widths the shade stopped short of the text and failed contrast, the portrait shrank to a stamp, and a 12 degree turn showed a bare corner on ultrawide screens.
 
 ## Decisions so far
 
-- The background moves, with a pause button. The words don't.
+- The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
 - The look: Dragon, teal, "It looks like magic. It's mostly homework."
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.

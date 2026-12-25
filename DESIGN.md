@@ -106,15 +106,16 @@ Text never gets a box. It gets a soft patch of the page colour that fades out be
 
 ## Motion
 
-The dragon is alive. Jacob asked for this on 2026-12-25. The words never move.
+The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, and for small animations across the site. Two layers: the dragon, and the small movements.
 
 | Where | What it does |
 |---|---|
-| Home | Breathes. Every spiral coils and uncoils, up to about 35 degrees at its heart, once every 12 to 13 seconds. The body sways a few pixels. A soft glint of light passes over the scales |
-| Projects | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, 9 seconds long, with no visible seam |
+| Home | Swims. Every spiral coils and uncoils, up to about 70 degrees at its heart, once every 8 seconds. The body sways about 16 pixels on a laptop, and the whole dragon slowly leans in and rolls. A glint of light passes over the scales |
+| Projects | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
+| With a mouse | The dragon leans a little toward the pointer |
 | Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, projects turn right. 8 is the limit, at 12 a bare corner shows on ultrawide screens |
 
-How it works: `dragon.js`, about 4 KB zipped, bends the picture that is already on the page, using the graphics chip. Nothing extra is downloaded and no video is used. The scroll part is CSS only.
+How it works: `dragon.js`, about 4.5 KB zipped, bends the picture that is already on the page, using the graphics chip. Nothing extra is downloaded and no video is used. The scroll part is CSS only.
 
 Rules:
 
@@ -122,9 +123,30 @@ Rules:
 - **There is always a pause button**, "Let the dragon rest" and "Wake the dragon". WCAG asks for one on anything that moves by itself for more than five seconds. The choice is remembered on every page.
 - It never starts for people who prefer reduced motion or save data.
 - 30 pictures a second at most. If a device can't keep up it lowers the detail, and if that isn't enough it goes back to the still picture.
-- Measured on an older Intel graphics chip, UHD 630: 3 to 10 thousandths of a second per picture, out of 33 available.
-- A picture used for the endless winding must fit inside .26 of the spiral's centre. Past that the pattern stops repeating and it tears.
-- Nothing else moves. Text does not fade in, slide in or wait.
+- Measured on an older Intel graphics chip, UHD 630: 4 to 12 thousandths of a second per picture, out of 33 available.
+- The endless winding only repeats within .26 of the spiral's centre. Past that it tears, so anything further out melts into the page colour. On the wide project picture that is the strip behind the words.
+- The flexing stays inside the largest circle that fits the picture, so it never drags an edge into view.
+
+### Small movements
+
+All CSS, except four short lines for the theme switch. One idea: lines draw themselves, light passes over things, and the site moves like the dragon does.
+
+| Where | What it does |
+|---|---|
+| Arriving | The monogram signs itself. The headline, the sentence and the button settle up into place, one just after the other. Light runs over the button once |
+| Changing page | A dive. The old dragon grows and turns away, the new one is underneath, and the new words settle in. Every page needs its own `view-transition-name` on `main`, or the browser slides the old words to the wrong place |
+| Theme switch | The other theme opens in a circle from the switch, like an eye, and the switch turns over |
+| Scrolling down | Headings, words and rows settle up into place. The lines above rows draw themselves from the left. The sale price grows. The portrait comes closer |
+| Pointing | A teal line runs along a project row and its name steps right. Underlines grow in the menu and drop lower on links. The portrait's ring widens. The monogram tips. Light runs over the button |
+| Pressing | Buttons sink a little |
+
+Rules:
+
+- **Words are never hidden or faded while someone waits for them.** They only move. The one fade is the half second of changing page.
+- Nothing small plays on a loop. It answers an arrival, a scroll, a pointer or a press, and it is over in about a second. Only the dragon keeps going, and it has the pause button.
+- Only movement, size and line length change, so nothing pushes the page around. Measured layout shift is 0.0001.
+- The light over the button is fainter in the light theme, so the white label stays above 4.5 to 1.
+- Reduced motion switches off every one of these. Browsers that don't know scroll or page animations just show the finished page.
 
 ## Components
 
@@ -167,6 +189,6 @@ About, blog list, blog post, 404 and the pages for the other strong projects. Th
 - A 3 px focus ring in `--hot`, 3 px away from the item.
 - Works at 320 px wide with no sideways scrolling, and at 200% zoom.
 - Printing hides the dragon and prints black on white. Nothing goes missing.
-- First visit budget: 200 KB on a phone and 300 KB on a computer. The mock ups are at 188 and 256 for home, 193 and 270 for the project, movement included.
+- First visit budget: 200 KB on a phone and 300 KB on a computer. The mock ups are at 195 and 264 for home, 201 and 278 for the project, movement included. That counts the text files unzipped. Zipped, as GitHub Pages sends them, it is about 157 and 226, 164 and 241.
 - The dragon loads early on the home page because it is the biggest thing on the screen. The large portrait loads only when needed, and only in the theme being used.
 - AVIF first, with a WebP copy for older browsers. If neither loads, the page colour is already right and all text can still be read.
