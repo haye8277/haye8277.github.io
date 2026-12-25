@@ -1,5 +1,5 @@
 // Wakes the dragon. The still picture is already on the page. This redraws the same picture on the graphics chip and
-// bends it, so nothing extra is downloaded. Home: every spiral coils and uncoils. Projects: the picture winds into its
+// bends it, so nothing extra is downloaded. Every spiral coils and uncoils. Sale Manager: the picture winds into its
 // spiral forever, because a fractal spiral repeats itself after a 16 degree turn and an 11% zoom.
 // It never starts for people who prefer less motion or save data, it stops in a hidden tab, and the button puts it to
 // rest. If anything fails, the still picture stays. The drawing itself is in dragon-worker.js
@@ -41,7 +41,7 @@ function dragon(scene, button) {
       if (!worker) start();
       canvas.classList.remove('on');
       const urls = [...getComputedStyle(still).backgroundImage.matchAll(/url\("?(.*?)"?\)/g)].map(m => m[1]);
-      worker.postMessage({ key, view, dive: scene.dataset.spot !== 'home', dark: dark(), urls });
+      worker.postMessage({ key, view, dive: scene.dataset.spot === 'sale', dark: dark(), urls });
     }
     if (calm.matches) canvas?.classList.remove('on');
     else if (drawn === shown && !resting) canvas.classList.add('on');

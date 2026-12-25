@@ -84,16 +84,20 @@ Every page looks at a different spot in the same dragon, so moving through the s
 | Spot | Page | Centre | Width of view, wide / tall |
 |---|---|---|---|
 | Home | Home | 0, 0 | 3.0 / 1.55 |
+| Work | Projects list | 1.1497276064084585, -0.09713345687415374 | 0.5 / 0.36 |
 | Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.17 |
-| Spare | A second project | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
-| Spare | About or blog | 0.1876044120088252, 0.23373404008687548 | about 0.62 |
+| Review | Review Sharer | 0.1876044120088252, 0.23373404008687548 | 1.0 / 0.5 |
+| Analytics | Analytics Tool | 0.9890589952476226, -0.37984660127727377 | 0.62 / 0.24 |
+| Spare | About or blog | -0.5157087535796083, 0.06850879574368296 | about 0.62 |
+
+A new spot needs a line in `views` at the top of `dragon-worker.js` too: centre, width of view, shape, where the centre sits on the screen, and the turn.
 
 The number behind all of them is c = -0.79 + 0.15i. Keep it. Changing it makes a different animal.
 
 - Wide file 2240 by 1400, tall file 860 by 1862, AVIF. Phones get the tall one. Tablets get the wide one, framed at the top. A visitor only downloads the one they need.
 - Dark is lit by a warm light from one side and a cool light from the other. Light is teal enamel on paper. They are two separate pictures, not one picture with a filter.
 - Pages with a lot of reading, such as blog posts, show the dragon at the top only and then plain page colour.
-- To make or change one, use the scripts in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`: `frac.mjs` works it out, `final_teal.py` colours and saves it, `face_teal.py` lights the portrait.
+- To make or change one, use the scripts in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`: `frac.mjs` works it out, `final_spots.py` colours one spot and saves it as AVIF and WebP, `final_teal.py` does the same for home and Sale Manager, `face_teal.py` lights the portrait.
 
 ### The shade
 
@@ -111,9 +115,10 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 | Where | What it does |
 |---|---|
 | Home | Swims. Every spiral coils and uncoils, up to about 70 degrees at its heart, once every 8 seconds. The body sways about 16 pixels on a laptop, and the whole dragon slowly leans in and rolls. A glint of light passes over the scales |
-| Projects | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
+| Projects list, Review Sharer, Analytics Tool | Swim like home. These are close ups cut off by the frame, so the movement calms down toward the edges. The big fan on Review Sharer also turns to and fro, up to about 23 degrees |
+| Sale Manager | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
 | With a mouse | The dragon leans a little toward the pointer |
-| Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, projects turn right. 8 is the limit, at 12 a bare corner shows on ultrawide screens |
+| Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, every other page turns right. 8 is the limit, at 12 a bare corner shows on ultrawide screens |
 
 How it works: `dragon-worker.js` bends the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. The scroll part is CSS only.
 
@@ -158,9 +163,10 @@ Rules:
 | Service list | Name in teal, one short paragraph | Three rows with a rule on top |
 | Numbers | Four facts, each smaller than the last | The shrinking copies the fractal. One row from 1180 px, two by two from 900, stacked below that. The first is teal |
 | Stories | Three short true stories under the numbers | Three columns on a computer |
-| Project list | Name and one line, the whole row is the link | A list on purpose, not cards |
+| Project list | Name and one line, the whole row is the link | A list on purpose, not cards. On the projects page the names are bigger and in teal, with one or two sentences more |
 | Portrait | Cut out, standing in front of the dragon, sweater fading at the edge | Light and dark versions |
-| Price figure | $40, $32, $40 | Only for Sale Manager. Every strong project gets one figure that explains it, drawn in type and rules |
+| Three steps | Sale Manager: $40, $32, $40. Analytics Tool: $200, $600, $3 | `Steps.astro`. One of the three is the point, big and teal. Four letters or fewer fit. Made up amounts say "Example" under them |
+| Echo | Review Sharer: the same review three times, smaller each time | Lives in that page. Every strong project gets one figure that explains it, drawn in type and rules |
 | Story parts | What was wrong, What I did, The result | Same three headings on every project page |
 | Next project | One link in large type | |
 | Close | "Tell me what's stuck.", two sentences, the address in large type | On every page except the 404 |
@@ -180,7 +186,7 @@ The brief asks to keep both. They are lighter in this look than on the old site,
 
 ## Pages still to design in stage 4
 
-About, blog list, blog post, 404 and the pages for the other strong projects. They use the parts above. A new part needs a line in this file.
+About, blog list, blog post and 404. They use the parts above. A new part needs a line in this file.
 
 ## Rules the build must meet
 

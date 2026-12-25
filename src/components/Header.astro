@@ -5,7 +5,7 @@ import { site } from '../site.js';
 // path is the page's own address, inBlog is true on a blog post
 const { path, inBlog } = Astro.props;
 const menu = [['/projects/', 'Work'], ['/about/', 'About'], ['/blog/', 'Blog']];
-const current = address => address === path ? 'page' : address === '/blog/' && inBlog ? 'true' : undefined;
+const current = address => address === path ? 'page' : path.startsWith(address) || address === '/blog/' && inBlog ? 'true' : undefined;
 ---
 <header class="top">
   <div class="wrap">

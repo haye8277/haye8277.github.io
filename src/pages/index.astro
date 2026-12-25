@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import Hero from '../components/Hero.astro';
 import Portrait from '../components/Portrait.astro';
 import Close from '../components/Close.astro';
+import ProjectList from '../components/ProjectList.astro';
 import { site, years } from '../site.js';
 import { projects } from '../projects.js';
 
@@ -55,9 +56,7 @@ const stories = [
 
   <section class="fade side pad"><div class="wrap"><div class="col">
     <h2>Closer still. Things I've built.</h2>
-    <ul class="made lines">
-      {projects.map(({ slug, name, line }) => <li><a href={`/projects/#${slug}`}><b>{name}</b><span>{line}</span></a></li>)}
-    </ul>
+    <ProjectList items={projects} />
   </div></div></section>
 
   <section class="me fade side"><div class="wrap">
@@ -80,9 +79,6 @@ const stories = [
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 26px; }
   .address { padding: 12px 0; font-weight: 600; }
 
-  .do, .made { margin-top: 24px; }
-  .do li { padding: 24px 0; }
-
   /* each number is smaller than the last, the way a fractal shrinks */
   .n { margin-top: 26px; }
   .n li { padding: 12px 0; }
@@ -99,11 +95,6 @@ const stories = [
   :is(.n, .tell) li:nth-child(3) { --rise: 106px; }
   .n li:nth-child(4) { --rise: 134px; }
 
-  .made li { border: 0; }
-  .made a { display: block; padding: 18px 0; border-top: 2px solid #0000; text-decoration: none; background: linear-gradient(var(--hot) 0 0) 0 0 / 0 2px no-repeat border-box; }
-  .made b { display: block; font: 700 25px/1.2 Head, system-ui, sans-serif; color: var(--strong); margin-bottom: 3px; }
-  .made a:hover b { color: var(--hot); text-decoration: underline; }
-
   .pic { display: flex; align-items: flex-end; justify-content: center; height: 118vw; max-height: 560px; }
   .pic :global(img) { width: min(100vw, 480px); max-width: none; height: auto; }
   .t { position: relative; padding: 30px 0 110px; }
@@ -112,8 +103,6 @@ const stories = [
   @media (min-width: 900px) {
     .by { grid-template-columns: 104px minmax(0, 27em); gap: 24px; }
     .face { width: 104px; height: 104px; }
-    .do, .made { margin-top: 36px; }
-    .do li { padding: 32px 0; }
     .proof { padding: 260px 0; }
     .proof::before { --edge: 170px; background: color-mix(in srgb, var(--ink) 89%, #0000); }
     .n { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 34px; margin-top: 54px; }
@@ -125,8 +114,6 @@ const stories = [
     .n span { margin-top: 14px; white-space: nowrap; }
     .tell { grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 90px; }
     .tell li { padding-top: 26px; }
-    .made a { padding: 22px 0; }
-    .made b { font-size: 34px; }
     .me .wrap { display: grid; grid-template-columns: minmax(0, 590px) minmax(47%, 1fr); column-gap: 10px; align-items: end; min-height: 860px; }
     .t { order: -1; padding: 160px 0 190px; }
     .t::before { display: none; }
@@ -142,11 +129,7 @@ const stories = [
     .by:hover .face :global(img) { scale: 1.07; }
     .address { transition: text-underline-offset .25s var(--ease), color .25s; }
     .address:hover { text-underline-offset: 8px; color: var(--hot); }
-    .made a { transition: background-size .55s var(--ease); }
-    .made a:hover, .made a:focus-visible { background-size: 100% 2px; }
-    .made b { transition: translate .45s var(--ease), color .25s; }
-    .made a:hover b { translate: 12px; }
-  }
+        }
   @supports (animation-timeline: view()) { @media screen and (prefers-reduced-motion: no-preference) {
     .pic :global(img) { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; transform-origin: 50% 100%; }
     @keyframes near { from { scale: .9; animation-timing-function: ease-out; } }

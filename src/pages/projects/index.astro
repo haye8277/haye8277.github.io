@@ -1,162 +1,41 @@
 ---
-import Old from '../../layouts/Old.astro';
-import Piece from '../../components/Piece.astro';
+import Page from '../../layouts/Page.astro';
+import Hero from '../../components/Hero.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import Close from '../../components/Close.astro';
 import { site } from '../../site.js';
 import { addressOf } from '../../posts.js';
+import { projects } from '../../projects.js';
+
+const forWork = projects.filter(p => !p.address.includes('#')), forFun = projects.filter(p => p.address.includes('#'));
+const links = {
+  'hue-tv-sync': [addressOf('lights-that-follow-the-screen'), 'Read how it works'],
+  'knee-jar': [site.soundcloud, 'Listen on SoundCloud'],
+  'the-game': [addressOf('first-build-of-the-game'), 'Read about the first build'],
+};
 ---
-<Old path="/projects/" title="Projects" description="Tools built from real problems: a store-wide sale manager, an analytics tool, review sharing across stores, smart lights that follow the TV, plus music and a game made just for fun.">
-<section class="page-hero page-hero-noted">
-  <span class="note note-page" aria-hidden="true">all built after hours</span>
-  <!-- Every so often a dogfight zips across the top of the page -->
-  <div class="flyby-lane" aria-hidden="true">
-    <div class="flyby">
-      <span class="flyby-tie"><Piece name="ship-tie" /></span>
-      <span class="flyby-bolt"></span>
-      <span class="flyby-xwing"><Piece name="ship-xwing" /></span>
-    </div>
-  </div>
-  <p class="eyebrow hero-in" style="--d: 0">Projects</p>
-  <h1 class="page-title hero-in" style="--d: 1">Tools built from <em>real</em> problems.</h1>
-  <p class="hero-tagline hero-in" style="--d: 2">Most of these started as "there has to be an easier way" at work. Built in evenings, with modern tools that make a one-person team a lot faster.</p>
-</section>
+<Page path="/projects/" spot="work" title="Projects" description="Tools Jacob Hayes built from real problems: store wide sales, reviews shared across stores and better numbers. Plus lights that follow the TV, music and a game.">
+  <Hero>
+    <h1>Tools built from real problems.</h1>
+    <p class="lead">Most of these started as “there has to be an easier way” at work. I built them in the evenings.</p>
+  </Hero>
 
-<nav class="project-index" aria-label="Projects on this page">
-  <a class="is-live" href="#sale-manager">Sale Manager</a>
-  <a class="is-growing" href="#analytics-tool">Analytics Tool</a>
-  <a class="is-live" href="#review-sharer">Review Sharer</a>
-  <a href="#hue-tv-sync">Hue TV Sync</a>
-  <a href="#knee-jar">Knee Jar</a>
-  <a href="#the-game">The game</a>
-</nav>
+  <section class="fade side pad"><div class="wrap"><div class="col">
+    <h2>Built for work</h2>
+    <ProjectList items={forWork} detail />
+  </div></div></section>
+  <div class="see"></div>
 
-<div class="project-list">
+  <section class="fade side pad"><div class="wrap"><div class="col">
+    <h2>Built for fun</h2>
+    <ul class="do lines">
+      {forFun.map(({ slug, name, text }) => <li id={slug}><h3 class="big">{name}</h3><p>{text}</p><a class="go" href={links[slug][0]}>{links[slug][1]}</a></li>)}
+    </ul>
+  </div></div></section>
 
-  <article class="project-card spot" id="sale-manager">
-    <div class="project-meta">
-      <span class="status-tag status-live">In daily use</span>
-      <div class="project-visual tint-peach" aria-hidden="true">
-        <Piece name="visual-sale" />
-      </div>
-    </div>
-    <div class="project-body">
-      <h2>Sale Manager <span class="note-side" aria-hidden="true">the one that started it all</span></h2>
-      <p class="project-lede">Scheduled, store-wide discounts that show on the product, not just in the cart.</p>
-      <p>Most ecommerce platforms come with promotions built in, like buy one get one or spend-and-save offers. Those only kick in at the cart, once something's added or a condition is met. What they don't do well is a proper store-wide sale: set a specific discount across hundreds of products, show it right on the product page, and have it start and stop on schedule. That's what this does.</p>
-      <ul class="project-points" role="list">
-        <li>Percentage off, an amount off, or a set sale price</li>
-        <li>Applied in bulk, including straight from a CSV file</li>
-        <li>Shown on the product itself, not hidden until checkout</li>
-        <li>Scheduled to start and end automatically</li>
-      </ul>
-      <a class="text-link" href={addressOf('sale-manager')}>Read the write-up <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </article>
+  <Close />
+</Page>
 
-  <article class="project-card spot" id="analytics-tool">
-    <div class="project-meta">
-      <span class="status-tag status-growing">In development</span>
-      <div class="project-visual tint-sky" aria-hidden="true">
-        <Piece name="visual-analytics" />
-      </div>
-    </div>
-    <div class="project-body">
-      <h2>Analytics Tool</h2>
-      <p class="project-lede">Getting more out of the data a business already has.</p>
-      <p>Platforms give you their own reports, but they only go so deep. This tool brings the data together so it can be reviewed properly: compared across a range of factors, used to track real return on investment, and dug into in ways the standard dashboards just don't offer.</p>
-      <ul class="project-points" role="list">
-        <li>Compare performance across lots of different factors</li>
-        <li>Track ROI on campaigns and spend</li>
-        <li>Deeper analysis than the built-in platform reports</li>
-        <li>Store, web and social data side by side</li>
-      </ul>
-      <a class="text-link" href={addressOf('analytics-tool')}>Read the write-up <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </article>
-
-  <article class="project-card spot" id="review-sharer">
-    <div class="project-meta">
-      <span class="status-tag status-live">Just launched</span>
-      <div class="project-visual tint-lilac" aria-hidden="true">
-        <Piece name="visual-reviews" />
-      </div>
-    </div>
-    <div class="project-body">
-      <h2>Review Sharer <span class="note-side" aria-hidden="true">no more copy and paste</span></h2>
-      <p class="project-lede">The same reviews on every store, without copying them over by hand.</p>
-      <p>When the same products sell on more than one online store, each review stays stuck on the site it was written on. This app matches up the same products across the stores, even when each one sets them up differently and gives them its own product IDs. It then gathers every review in one place and works out what each store is missing. Before anything gets added, it checks for copies that are already there, tidies up the reviewer's name, and holds back anything that needs a second look.</p>
-      <ul class="project-points" role="list">
-        <li>Matches products across different setups and product IDs</li>
-        <li>Spots reviews already copied over, even with small edits</li>
-        <li>Sanitizes names, holding inappropriate ones back to check</li>
-        <li>Tries a single review first, and can undo anything it adds</li>
-      </ul>
-      <a class="text-link" href={addressOf('getting-reviews-where-they-belong')}>Read the write-up <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </article>
-
-  <article class="project-card spot" id="hue-tv-sync">
-    <div class="project-meta">
-      <span class="status-tag">Weekend build</span>
-      <div class="project-visual project-visual-tv" aria-hidden="true">
-        <Piece name="visual-tv" />
-      </div>
-    </div>
-    <div class="project-body">
-      <h2>Hue TV Sync <span class="note-side" aria-hidden="true">movie nights, upgraded</span></h2>
-      <p class="project-lede">Smart lights that follow what's on screen.</p>
-      <p>A very simple app for a more cinematic night in. It records a tiny copy of the TV screen and sends the colours to the Philips Hue lights around it, so the room reacts to whatever's playing.</p>
-      <ul class="project-points" role="list">
-        <li>Uses screen recording to read the picture</li>
-        <li>Works with the Hue lighting ecosystem</li>
-        <li>Updates the lights many times a second</li>
-        <li>One button: on or off</li>
-      </ul>
-      <a class="text-link" href={addressOf('lights-that-follow-the-screen')}>Read the write-up <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </article>
-
-  <article class="project-card spot" id="knee-jar">
-    <div class="project-meta">
-      <span class="status-tag">Side project</span>
-      <div class="project-visual tint-lilac" aria-hidden="true">
-        <Piece name="visual-music" />
-      </div>
-    </div>
-    <div class="project-body">
-      <h2>Knee Jar</h2>
-      <p class="project-lede">Experimental electronic music.</p>
-      <p>Dark, ambient and hard to categorize. No formal training and no rules, just whatever sounds good.</p>
-      <a class="text-link" href="https://soundcloud.com/knee-jar" target="_blank" rel="noopener">Listen on SoundCloud <span aria-hidden="true">&#8599;</span></a>
-    </div>
-  </article>
-
-  <article class="project-card spot" id="the-game">
-    <div class="project-meta">
-      <span class="status-tag">Passion project</span>
-      <div class="project-visual project-visual-space" aria-hidden="true">
-        <Piece name="visual-game" />
-      </div>
-    </div>
-    <div class="project-body">
-      <h2>A game, just for fun</h2>
-      <p class="project-lede">Big battles and strategy, built in Unity.</p>
-      <p>A third-person game with a heavy focus on large-scale battles and strategy. It's purely a passion project, something I chip away at for the fun of it. The first build is done, and it's now being playtested by a few friends.</p>
-      <a class="text-link" href={addressOf('first-build-of-the-game')}>Read the latest <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </article>
-
-</div>
-
-<section class="cta-block">
-  <div class="cta-text">
-    <span class="section-index">Consulting</span>
-    <h2>Need something similar?</h2>
-    <p>Happy to talk through how these work, or whether a similar approach could help your business.</p>
-  </div>
-  <div class="cta-action">
-    <Piece name="lets-talk" />
-    <a href={site.mailto} class="btn btn-light">Get in touch <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-    <a class="cta-alt" href={site.mailto}>{site.email}</a>
-  </div>
-</section>
-</Old>
+<style>
+  .go { display: inline-block; padding: 10px 0; margin-top: 4px; font-weight: 600; }
+</style>

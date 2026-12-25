@@ -1,0 +1,34 @@
+---
+// three amounts next to each other, one of them the point of it all. items: [amount, label, is it the big one]
+const { items, note } = Astro.props;
+---
+<figure>
+  <ol class="lines" style={`--columns:${items.map(i => i[2] ? '1.7fr' : '1fr').join(' ')}`}>
+    {items.map(([amount, label, on]) => <li class:list={{ on }}><b>{amount}</b><span>{label}</span></li>)}
+  </ol>
+  <figcaption class="rise">{note}</figcaption>
+</figure>
+
+<style>
+  li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 16px 0; }
+  b { font: 700 44px/1 Head, system-ui, sans-serif; letter-spacing: -.02em; color: var(--strong); }
+  span { text-align: right; }
+  .on { padding: 22px 0; border-top: 6px solid var(--hot); border-bottom: 6px solid var(--hot); background: none; }
+  .on b { font-size: 92px; color: var(--hot); }
+  .on + li { border-top: 0; background: none; }
+  figcaption { margin-top: 14px; }
+  li:nth-child(2) { --rise: 78px; }
+  li:nth-child(3) { --rise: 106px; }
+  @media (min-width: 600px) {
+    ol { display: grid; grid-template-columns: var(--columns); align-items: end; gap: 28px; }
+    li, .on { display: block; padding: 16px 0 0; border-bottom: 0; }
+    .on { padding-top: 28px; }
+    .on + li { border-top: 2px solid #0000; background: linear-gradient(var(--line) 0 0) 0 0 / 100% 2px no-repeat border-box; }
+    span { display: block; margin-top: 10px; text-align: left; }
+  }
+  @media (min-width: 900px) { ol { gap: 30px; } b { font-size: 56px; } .on b { font-size: 128px; } }
+  @supports (animation-timeline: view()) { @media screen and (prefers-reduced-motion: no-preference) {
+    .on b { display: inline-block; transform-origin: 0 100%; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry calc(100% + 240px); }
+    @keyframes grow { from { scale: .6; animation-timing-function: ease-out; } }
+  } }
+</style>

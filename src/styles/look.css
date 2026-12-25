@@ -15,6 +15,8 @@ p + p { margin-top: 1em; }
 .lead { font-size: 20px; line-height: 1.55; }
 .big { display: block; font-size: 34px; line-height: 1.08; color: var(--hot); margin-bottom: 8px; }
 ul, ol { list-style: none; padding: 0; }
+.do { margin-top: 24px; }
+.do li { padding: 24px 0; }
 img, svg { display: block; }
 picture { display: contents; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -57,6 +59,8 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
   .big { font-size: 50px; }
   .btn { font-size: 20px; min-height: 60px; padding: 12px 30px; }
   .pad { padding: 190px 0; }
+  .do { margin-top: 36px; }
+  .do li { padding: 32px 0; }
   .see { height: 60vh; }
   .col { width: 600px; }
   .scene i { background: var(--wide) 69% 50% / cover no-repeat; }
@@ -93,6 +97,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
 /* and on a computer the whole dragon grows and turns. 8 degrees is the limit, at 12 a bare corner shows on very wide screens */
 @supports (animation-timeline: scroll()) { @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .scene i { transform-origin: 69% 52%; animation: 1s linear both turn; animation-timeline: scroll(root); will-change: transform; }
-  @keyframes turn { to { transform: scale(1.5) rotate(-8deg); } }
+  .scene:not([data-spot="home"]) i { --turn: 8deg; transform-origin: 70% 50%; }
+  @keyframes turn { to { transform: scale(1.5) rotate(var(--turn, -8deg)); } }
 } }
 @media print { .scene, .see, .fade::before { display: none; } .btn { border: 2px solid; color: #000; } .pad { padding: 24px 0; } section { break-inside: avoid; } }

@@ -1,0 +1,49 @@
+---
+import Project from '../../../layouts/Project.astro';
+import { addressOf } from '../../../posts.js';
+---
+<Project slug="review-sharer" spot="review" post={addressOf('getting-reviews-where-they-belong')} description="How Jacob Hayes built an app that shares every review with every store that sells the same product, with no copying by hand.">
+  <figure slot="figure">
+    <ol class="echo">
+      <li class="rise"><b>Love it.</b><span>Written on one store</span></li>
+      <li class="rise"><b>Love it.</b><span>Shared with the next</span></li>
+      <li class="rise"><b>Love it.</b><span>And the next</span></li>
+    </ol>
+    <figcaption class="rise">Same words, same date, on every store. Example review.</figcaption>
+  </figure>
+
+  <div>
+    <h2>What was wrong</h2>
+    <p>When you run a few online stores that sell a lot of the same products, the reviews end up scattered. Someone leaves a great one on one store, and shoppers on the others never see it.</p>
+    <p>The only way to share them was copying them over by hand, one at a time. That gets old quickly.</p>
+  </div>
+  <div>
+    <h2>What I did</h2>
+    <p>I built a small app that pulls every review into one place, works out what each store is missing, and adds it with the original date. Three parts took the most thought:</p>
+    <ul class="lines">
+      <li><h3 class="big">Same product</h3><p>It finds the same item on every store, even when each one sets it up differently and gives it a different ID</p></li>
+      <li><h3 class="big">No doubles</h3><p>It spots reviews that were already copied over by hand, even with small edits</p></li>
+      <li><h3 class="big">Tidy names</h3><p>A first name and a last initial, never an email address. Anything that looks off waits for me to check it</p></li>
+    </ul>
+    <p>It tries a single review first, and it can undo everything it adds.</p>
+  </div>
+  <div>
+    <h2>The result</h2>
+    <p>The same reviews on every store, and no more copying them over by hand. It came together a lot faster than I expected, too.</p>
+  </div>
+</Project>
+
+<style>
+  /* the same words again, smaller each time, the way a fractal repeats */
+  .echo { border-top: 6px solid var(--hot); padding-top: 22px; }
+  .echo li + li { margin-top: 20px; }
+  .echo b { display: block; font: 700 min(21vw, 92px)/1 Head, system-ui, sans-serif; letter-spacing: -.02em; color: var(--strong); }
+  .echo li:nth-child(1) b { color: var(--hot); }
+  .echo li:nth-child(2) b { font-size: min(14.5vw, 64px); }
+  .echo li:nth-child(3) b { font-size: min(10vw, 44px); }
+  .echo span { display: block; margin-top: 6px; }
+  .echo li:nth-child(2) { --rise: 78px; }
+  .echo li:nth-child(3) { --rise: 106px; }
+  figcaption { margin-top: 26px; }
+  @media (min-width: 900px) { .echo b { font-size: 128px; } .echo li:nth-child(2) b { font-size: 88px; } .echo li:nth-child(3) b { font-size: 60px; } }
+</style>

@@ -9,7 +9,7 @@ Read this first when picking the work up again. This repository is public, so no
 | 1. Audit | Done |
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
-| 4. Build | Header and footer done and approved. Home done on 2026-12-25, waiting for Jacob's OK. Then projects, about, blog, 404. Stop after each |
+| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done on 2026-12-25, waiting for Jacob's OK. Then about, blog, 404. Stop after each |
 | 5. Text | Not started |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
@@ -264,7 +264,6 @@ Checked: 14 widths from 320 to 2560, both themes, 4 kinds of page. No sideways s
 - The two fonts are fetched early, so the words are laid out once and not twice.
 - The email links on every page sit inside one pair of Cloudflare `email_off` marks, in `Base.astro`.
 - "9 years" is worked out from September 2017 on every build, so it goes up by itself, but only when the site is built again.
-- Project links go to `/projects/#name` until the project pages exist. The list is in `src/projects.js`.
 - The ship drawings no page uses right now are kept in `src/old/pieces` for the 404 page.
 
 Lighthouse, three runs, from this PC: 100 for all four scores on a phone and a computer, every time. Main content at 1.1 s on a phone, was 4.3 s. First visit, zipped: 131 to 160 KB on a phone and 173 to 229 KB on a computer, light to dark. It was 396 KB on a phone.
@@ -272,6 +271,23 @@ Lighthouse, three runs, from this PC: 100 for all four scores on a phone and a c
 Checked: text contrast on the real pixels with the dragon moving, 8 sizes from 320 to 1920 in both themes. No sideways scrolling. Pause button and its memory, theme switch, keyboard order, reduced motion, data saver, no graphics chip, losing the chip, an older browser, no JavaScript, WebP when AVIF fails, printing. The other pages look exactly as they did before, 20 views.
 
 For stage 7: the content policy must allow the worker (`worker-src 'self'`) and the picture it reads (`connect-src 'self'`).
+
+Not checked: a real phone, Safari, Firefox.
+
+### Projects
+
+The list at `/projects/`, and a page each for Sale Manager, Review Sharer and Analytics Tool. Those three have a problem, work and a result to tell. Hue TV Sync, Knee Jar and the game stay on the list with a link to their post or to the music.
+
+- New addresses: `/projects/sale-manager/`, `/projects/review-sharer/`, `/projects/analytics-tool/`. They are in the sitemap and in `URLS.md`. The old `/projects/#name` addresses still land on the right project.
+- `src/projects.js` is the one list of projects. Home, the projects page, the sitemap and the "Next project" links all read it. An address without a `#` means the project has its own page.
+- `src/layouts/Project.astro` is the shape of a project page. To add one: a line in `projects.js`, a page in `src/pages/projects/`, four dragon pictures and a line in `views` in `dragon-worker.js`.
+- Sale Manager matches the approved mock up at 375, 768 and 1440 in both themes. The one difference is a link to the post, added on purpose.
+- The amounts in the figures are examples and say so on the page. Every other claim comes from the old projects page or Jacob's posts.
+- During a page change, about 0.75 s, the browser ignores clicks. That is how page animations work, and it can't be switched off.
+
+Lighthouse from this PC: 100 for all four scores on all four pages, phone and computer. Main content at 1.1 s on a phone, was 1.8 s. First visit, zipped, on a phone in the dark theme: 123 to 178 KB, was 350 KB.
+
+Checked: text contrast on the real pixels with the dragon moving, 7 sizes from 320 to 1920 in both themes. The moving dragon sits on the still one at 8 sizes. Pause button, keyboard, reduced motion, no JavaScript, page changes, every project link. Home still matches its mock up and the other old pages look the same as before.
 
 Not checked: a real phone, Safari, Firefox.
 
@@ -286,4 +302,4 @@ Not checked: a real phone, Safari, Firefox.
 
 ## Waiting on Jacob
 
-1. OK on the home page, then the projects pages are next.
+1. OK on the projects pages, then the about page is next.

@@ -5,16 +5,23 @@
 const views = {
   'home-wide': [0, 0, 3, .625, .66, .5, .5],
   'home-tall': [0, 0, 1.55, 1862 / 860, .5, .27, .9],
+  'work-wide': [1.1497276, -.0971335, .5, .625, .68, .5, 2.6],
+  'work-tall': [1.1497276, -.0971335, .36, 1862 / 860, .62, .24, 2.6],
+  'review-wide': [.1876044, .233734, 1, .625, .68, .5, 3.6],
+  'review-tall': [.1876044, .233734, .5, 1862 / 860, .55, .25, 3.6],
+  'analytics-wide': [.989059, -.3798466, .62, .625, .68, .5, .8],
+  'analytics-tall': [.989059, -.3798466, .24, 1862 / 860, .52, .24, .8],
   'sale-wide': [.51739125852947, -.0752201787923045, .62, .625, .7, .5, .5],
   'sale-tall': [.51739125852947, -.0752201787923045, .17, 1862 / 860, .55, .3, .5],
 };
 
 // C and V are the view above. K: dive or coil, dark or light, strength. M: lean toward the mouse. T: seconds
-// c is the number behind the dragon, al the heart of its spirals, lm one full repeat of the spiral
+// c is the number behind the dragon, al the heart of its spirals, lm one full repeat of the spiral, fan the heart of
+// the big fan on the Review Sharer page
 const maths = `#version 300 es
 precision highp float; precision highp int;
 uniform vec3 C; uniform vec4 V; uniform vec3 K; uniform vec2 M; uniform float T;
-const vec2 c = vec2(-.79, .15), al = vec2(-.5224386604934, .0733540337482), lm = vec2(.1073216, -.2789902), bb = vec2(-.4520249, -.0968734);
+const vec2 c = vec2(-.79, .15), al = vec2(-.5224386604934, .0733540337482), lm = vec2(.1073216, -.2789902), bb = vec2(-.4520249, -.0968734), fan = vec2(.1876044, .233734);
 vec2 mul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
 vec2 cexp(vec2 a) { return exp(a.x) * vec2(cos(a.y), sin(a.y)); }
 vec2 root(vec2 z) { float r = length(z); vec2 q = sqrt(max(vec2(r + z.x, r - z.x) * .5, 0.)); return vec2(q.x, z.y < 0. ? -q.y : q.y); }
@@ -47,13 +54,13 @@ void main() {
 const paint = `${maths}
 uniform sampler2D I; in vec2 uv, A, B; out vec4 o;
 float within(vec2 u) { u = min(u, 1. - u); return .002 + smoothstep(0., .06, min(u.x, u.y)); }
-vec2 coil(vec2 z0) {
+vec2 coil(vec2 z0, float much) {
   vec2 z = z0, H[6];
   for (int k = 0; k < 6; k++) {
     vec2 d = z - al; float r = length(d);
     if (r < .27) {
       float l = .5 * log((r * r + 1e-5) / .0729) * smoothstep(.27, .15, r);
-      z = al + mul(d, cexp(vec2(.09, .42) * l * K.z * sin(T * .8 - float(k) * .9)));
+      z = al + mul(d, cexp(vec2(.09, .42) * l * much * sin(T * .8 - float(k) * .9)));
       for (int j = k - 1; j >= 0; j--) { vec2 q = root(z - c); z = dot(q, H[j]) < 0. ? -q : q; }
       return z;
     }
@@ -70,8 +77,14 @@ void main() {
   } else {
     float n = sin(T * .21);
     z = C.xy + mul(z - C.xy, cexp(vec2(-.13 * n * n, .05 * n * n * n)));
-    vec2 sway = vec2(sin(z.y * 2.6 + T * .9), cos(z.x * 2.1 - T * .7)) * .034 * K.z * e.x * e.y;
-    p = textureGrad(I, toUV(coil(z + sway)), dFdx(uv), dFdy(uv)).rgb;
+    vec2 sway = vec2(sin(z.y * 2.6 + T * .9), cos(z.x * 2.1 - T * .7)) * min(.034, C.z * min(.022, .018 * V.x)) * K.z * e.x * e.y;
+    float much = K.z;
+    if (C.z < 1.2) { // the frame cuts through a close up, so it calms down toward the edges. The big fan turns to and fro
+      vec2 q = min(uv, 1. - uv), d = z - fan;
+      much *= smoothstep(0., .22, min(q.x, q.y));
+      z = fan + mul(d, cexp(vec2(0, .4 * much * sin(T * .55) * (1. - smoothstep(0., .42, length(d))))));
+    }
+    p = textureGrad(I, toUV(coil(z + sway, much)), dFdx(uv), dFdy(uv)).rgb;
   }
   float g = pow(.5 + .5 * sin(dot(z - C.xy, vec2(.8, -.6)) * 5. / C.z - T * .9), 8.) * K.z, b = dot(p, vec3(.3, .55, .15));
   o = vec4(K.y > .5 ? p * (1. + .6 * g * b) : mix(p, vec3(1., .97, .87), .3 * g * (1. - b)), 1);

@@ -27,6 +27,9 @@ Addresses are case sensitive, and one contains a semicolon. Both are correct and
 | `/update/2016/07/13/site-update.html` | 200 | no, the feed holds the newest 10 |
 | `/site/update/2016/06/26/new-domain-is-live.html` | 200 | no, the feed holds the newest 10 |
 | `/day/1/2016/06/23/welcome-to-jekyll.html` | 200 | no, the feed holds the newest 10 |
+| `/projects/sale-manager/` | 200 | new in the redesign |
+| `/projects/review-sharer/` | 200 | new in the redesign |
+| `/projects/analytics-tool/` | 200 | new in the redesign |
 
 ## 2. Files other services rely on
 

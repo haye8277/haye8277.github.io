@@ -1,0 +1,27 @@
+---
+import Project from '../../../layouts/Project.astro';
+import Steps from '../../../components/Steps.astro';
+import { addressOf } from '../../../posts.js';
+---
+<Project slug="analytics-tool" spot="analytics" post={addressOf('analytics-tool')} description="How Jacob Hayes is building a tool that puts store, web and social numbers side by side, to see what's working and what it returns.">
+  <Steps slot="figure" items={[['$200', 'Spent on a campaign'], ['$600', 'Sold because of it'], ['$3', 'Back for every dollar', true]]} note="Two numbers from two places, and the one that matters. Example amounts." />
+
+  <div>
+    <h2>What was wrong</h2>
+    <p>Every platform gives you its own reports, but they only go so deep. Sales live on the store, visits are in Google Analytics, and social media has its own dashboards.</p>
+    <p>None of them really let you dig in.</p>
+  </div>
+  <div>
+    <h2>What I did</h2>
+    <p>I'm building a tool that brings it all together. It's less about collecting new data and more about getting full value out of what's already there. It lets me:</p>
+    <ul class="lines">
+      <li><h3 class="big">Compare</h3><p>Performance across a whole range of factors, side by side</p></li>
+      <li><h3 class="big">Track</h3><p>The real return on campaigns and spend</p></li>
+      <li><h3 class="big">Dig</h3><p>Deeper than the built in reports allow</p></li>
+    </ul>
+  </div>
+  <div>
+    <h2>The result</h2>
+    <p>It's still growing, but it has already changed how I look at the numbers week to week. Lining things up side by side makes it a lot easier to see what's actually working, and make better calls because of it.</p>
+  </div>
+</Project>
