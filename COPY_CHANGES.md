@@ -23,8 +23,9 @@ Taken out: slogans, stubs like "X. It does Y.", office words, sentences without 
 | Business planning | I turn a good idea into a plan people can actually follow, then help see it through to the end. | Some of my favourite work happens between a good idea and a finished result. I help you turn it into a plan people can get behind, then see it through to the end. | Your own line from the old about page. It was missing on the new site. |
 | Ecommerce management | Products, prices, sales and reviews. I've run it for years, and when the right tool doesn't exist, I build it. | Products, prices, sales, reviews, all of it. I've been doing this since 2017, and when the right tool doesn't exist I usually end up building it. | A date says more than "for years". |
 | Heading | Look closer. It holds up. | Look a little closer | The boast is gone. The numbers under it do that job. |
-| Followers | followers, all organic | followers grown for the brands I manage. No bots, promise. | It never said whose followers. Your old "no bots, promise" note is back. |
-| Views | views a month, from zero | views a month across their channels, up from zero | Same reason. |
+| Millions | of dollars earned from my work | of dollars in sales for the brands I manage | It could be read as money you made. You confirmed it means sales. |
+| Followers | followers, all organic | followers, all organic. No bots, promise. | Your old "no bots, promise" note is back. |
+| Views | views a month, from zero | views a month across their channels, up from zero | It never said whose views. |
 | A product launch | I took a product from early idea to launch, then presented it to roughly 1,000 people. Some left the event to go buy one. | I worked with a design team to take a product from early idea to launch, then presented it to around 1,000 people at a convention. Some of them left the event to go buy one, which is pretty much the best review you can get. | The design team gets its credit again, as on the old site. The last bit is a new joke, so check it. |
 | Three brands at once | I managed all three from day one, with organic content and community instead of paid shortcuts. | I managed all three from day one and grew them with organic content and community. No paid shortcuts. | Says what came of it. |
 | Heading | A hard situation | A rough PR situation | Plain words for what it was. |
@@ -117,7 +118,3 @@ The picture that shows when someone shares a link had the old look and "Marketin
 - On the about page: the headline, How I got here, "The message matters more than where you post it.", I had help, Right now and After hours. Nearly every word there was already yours.
 - On Sale Manager: the result, with "did I remember to turn that off?"
 - All 15 posts, word for word.
-
-## Only you can settle
-
-- "Millions of dollars earned from my work" is still in your own words. A visitor could read it as money you made. If it means sales for the brands you manage, "of dollars in sales for the brands I manage" says it better.

@@ -10,8 +10,8 @@ Read this first when picking the work up again. This repository is public, so no
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
 | 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done and approved. 404 done and approved. Stage finished on 2026-12-25 |
-| 5. Text | Done on 2026-12-25, waiting for Jacob's OK. See `COPY_CHANGES.md` |
-| 6. New post and project | Not started, needs an interview |
+| 5. Text | Done and approved on 2026-12-25. See `COPY_CHANGES.md` |
+| 6. New post and project | Interview questions sent on 2026-12-25, waiting for his answers |
 | 7. Review and test | Not started |
 | 8. Launch plan | Not started |
 
@@ -345,7 +345,7 @@ Not checked: a real phone, Safari, Firefox.
 
 ## Stage 5: the text
 
-`COPY_CHANGES.md` has every line before and after, why it changed, what was left alone, and how Jacob sounds. 48 lines changed. The voice comes from the old about page and the seven posts from 2026.
+`COPY_CHANGES.md` has every line before and after, why it changed, what was left alone, and how Jacob sounds. 49 lines changed. The voice comes from the old about page and the seven posts from 2026.
 
 - Several lines went back to his own words from the old site, such as "Some of my favourite work happens between a good idea and a finished result."
 - Points made twice are cut: the nine years, the evenings, the front lines story, "side by side", "copied by hand".
@@ -363,10 +363,9 @@ Not checked: a real phone, Safari, Firefox. How LinkedIn or Facebook show the ne
 - The look: Dragon, teal. The headline: "Every business has a dragon. Let's tame yours." Jacob turned down "It looks like magic. It's mostly homework.", so don't bring it back.
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.
-- New claim from Jacob: "millions of dollars earned from my work". It is on the home page in his words. A clearer wording waits for him, see below.
+- Millions of dollars in sales for the brands he manages. He confirmed on 2026-12-25 that this is what "earned from my work" meant.
 - Cloudflare's visitor statistics stay, so the content policy in stage 7 must allow them.
 
 ## Waiting on Jacob
 
-1. OK on the new text in `COPY_CHANGES.md`. Then stage 6, the BigCommerce post, starts with an interview.
-2. What "millions of dollars earned from my work" means: sales for the brands he manages, or something else.
+1. His answers to the stage 6 interview, the six questions in the brief. The post and the project entry are written from those and stay drafts until he says both themes are live.
