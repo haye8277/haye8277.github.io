@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { rows } from './urls.mjs';
 
 const root = path.resolve('dist'), problems = [], bad = text => problems.push(text);
 const isFile = file => fs.existsSync(file) && fs.statSync(file).isFile();
@@ -19,8 +20,6 @@ function ask(address) {
 }
 
 // 1. every row in URLS.md
-const notes = fs.readFileSync('URLS.md', 'utf8').split(/^## /m), section = n => notes.find(s => s.startsWith(`${n}. `));
-const rows = n => [...section(n).matchAll(/^\| `(\/[^`]*)` \| ([^|]+) \| ?([^|\n]*)/gm)].map(m => [m[1], m[2].trim(), m[3].trim()]);
 let count = 0;
 for (const n of [1, 2, 3, 5]) for (const [address, answer, extra] of rows(n)) {
   const wanted = n === 5 ? 404 : Number(answer), got = ask(address); count++;

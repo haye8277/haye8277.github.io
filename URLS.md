@@ -51,7 +51,7 @@ Addresses are case sensitive, and one contains a semicolon. Both are correct and
 
 ## 3. Other spellings that work today
 
-GitHub Pages does this by itself. Test them after launch, not only in the local preview.
+GitHub Pages does this by itself. `npm run live` tests them on the real site after a launch.
 
 | Address | Answer now | Goes to |
 |---|---|---|
@@ -90,11 +90,11 @@ Old or private addresses that answer 404 today. None of them should come back, a
 | `/readme.md` | 404 |
 | `/_config.yml` | 404 |
 | `/.gitignore` | 404 |
-| `/BASELINE.md` | not made yet, must be 404 |
-| `/URLS.md` | not made yet, must be 404 |
-| `/PROGRESS.md` | not made yet, must be 404 |
-| `/DESIGN.md` | not made yet, must be 404 |
-| `/COPY_CHANGES.md` | not made yet, must be 404 |
+| `/BASELINE.md` | must be 404 |
+| `/URLS.md` | must be 404 |
+| `/PROGRESS.md` | must be 404 |
+| `/DESIGN.md` | must be 404 |
+| `/COPY_CHANGES.md` | must be 404 |
 
 ## 6. Files free to change
 

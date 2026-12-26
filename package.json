@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node tests/addresses.mjs"
+    "test": "node tests/addresses.mjs",
+    "live": "node tests/live.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.1",

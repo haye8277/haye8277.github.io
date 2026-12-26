@@ -10,13 +10,16 @@ npm run dev      work on the site, with changes showing as you save
 npm run build    make the finished site in dist/
 npm test         check every address in URLS.md against dist/
 npm run preview  look at the finished site
+npm run live     check every address on www.kneejar.com, after a launch
 ```
+
+If PowerShell says running scripts is disabled, type `npm.cmd` instead of `npm`.
 
 A push to `master` builds, tests and publishes the site. If a test fails, nothing is published.
 
 ## Where things are
 
-- `src/content/posts/` one Markdown file per blog post. The file name sets the date and the address
+- `src/content/posts/` one Markdown file per blog post. The file name sets the address, the `date` line sets the date people see
 - `src/pages/` one file per page, plus the feed and the sitemap
 - `src/layouts/` `Base.astro` is the frame of every page, `Page.astro` puts the dragon behind it
 - `src/projects.js` the list of projects
@@ -26,7 +29,7 @@ A push to `master` builds, tests and publishes the site. If a test fails, nothin
 - `src/img/` the dragon pictures and the portrait
 - `src/pieces/` the monogram and the little ships on the 404 page
 - `public/` files that go out exactly as they are
-- `tests/addresses.mjs` the address test
+- `tests/` the address test for the build, and the one for the live site
 - `DESIGN.md`, `PROGRESS.md`, `URLS.md`, `BASELINE.md` working notes. None of them are published
 
 ## Packages
