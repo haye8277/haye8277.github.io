@@ -10,12 +10,12 @@ import meLight from '../../img/me-light.avif?url';
 
 const climb = ['Front lines', 'Sales', 'Customer care', 'Creative', 'Technical', 'Leadership'];
 const steps = [
-  ['Understand the business', 'Start with what it actually needs and what success looks like, before reaching for any tool.'],
-  ['Turn the idea into a plan', 'Work with leadership to shape it into something a team can actually run with.'],
-  ['See it through', "Keep people aligned and the work moving until it's live, working and measured."],
+  ['Understand the business', 'The business always comes first. I look at what it actually needs and what success looks like before reaching for any tool.'],
+  ['Turn the idea into a plan', 'I work with the owner or the leadership team to shape it into something people can actually run with.'],
+  ['See it through', "I keep everyone in the loop and the work moving until it's live and we can see that it's working."],
 ];
 ---
-<Page path="/about/" spot="about" title="About" description="Jacob Hayes worked up from the front lines through sales, customer care, creative and technical work into leadership. The business always comes first.">
+<Page path="/about/" spot="about" title="About" description="Jacob Hayes went from the front lines to leading marketing, teams and products. How he got there, how he works and what he makes after hours.">
   {/* the portrait is on the first screen, so fetch it early, but only the one for this theme */}
   <Fragment slot="head">{[[meDark, 'dark'], [meLight, 'light']].map(([file, theme]) => <link rel="preload" as="image" type="image/avif" href={file} media={`(prefers-color-scheme: ${theme})`}>)}</Fragment>
 
@@ -23,7 +23,7 @@ const steps = [
     <div class="pic"><Portrait name="me" width="760" height="856" alt="Jacob Hayes in a knit sweater, smiling" lazy /></div>
     <Hero>
       <h1>I'm the guy who figures out what's wrong.</h1>
-      <p class="lead">The business always comes first. Sometimes the fix is marketing, sometimes a better process, and sometimes a little tool I build myself.</p>
+      <p class="lead">In pretty much every job I've had. Sometimes the fix is marketing, sometimes a better process, and sometimes a little tool I build myself.</p>
       <div class="go"><a class="btn" href={site.mailto}>Email me</a><a href={site.linkedin}>LinkedIn</a></div>
     </Hero>
   </div>

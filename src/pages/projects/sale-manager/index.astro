@@ -4,22 +4,22 @@ import Steps from '../../../components/Steps.astro';
 import { addressOf } from '../../../posts.js';
 ---
 <Project slug="sale-manager" spot="sale" post={addressOf('sale-manager')} description="How Jacob Hayes built a tool that starts and stops store wide sales on its own, with the discount showing on every product page.">
-  <Steps slot="figure" items={[['$40', 'Before'], ['$32', 'The sale is on', true], ['$40', 'After']]} note="It starts by itself and it ends by itself. Example prices." />
+  <Steps slot="figure" items={[['$40', 'Before'], ['$32', 'The sale is on', true], ['$40', 'After']]} note="The app changes the price and puts it back on time. Example prices." />
 
   <div>
     <h2>What was wrong</h2>
-    <p>Most ecommerce platforms only run promotions at the cart. A proper store wide sale, with the discount showing on every product page, is up to you.</p>
-    <p>For a long time that meant a spreadsheet, a lot of clicking, and an alarm on my phone to switch everything back.</p>
+    <p>Most ecommerce platforms come with their own promotions, but they only kick in at the cart. What they don't handle well is a proper store wide sale, with the discount showing right on the product page.</p>
+    <p>For a long time, running one meant a spreadsheet, a lot of clicking, and an alarm on my phone to switch everything back.</p>
   </div>
   <div>
     <h2>What I did</h2>
-    <p>I built a tool to do it for me. Every sale gets a start and an end, and the prices go back when it's over. I can set:</p>
+    <p>So I built a tool to do it for me. Every sale gets a start and end time, and the app puts the prices back when it's over. I can set:</p>
     <ul class="lines">
-      <li><h3 class="big">20% off</h3><p>A percentage, across a whole collection</p></li>
-      <li><h3 class="big">$10 off</h3><p>A set amount, on each product</p></li>
-      <li><h3 class="big">One price</h3><p>A sale price of its own for each product</p></li>
+      <li><h3 class="big">20% off</h3><p>A percentage off everything in a collection</p></li>
+      <li><h3 class="big">$10 off</h3><p>A set amount off each product</p></li>
+      <li><h3 class="big">One price</h3><p>A specific sale price for each product</p></li>
     </ul>
-    <p>It all works in bulk, straight from a CSV file, so hundreds of products are as easy as one.</p>
+    <p>It all works in bulk, even straight from a CSV file, so a sale on hundreds of products is as easy as one.</p>
   </div>
   <div>
     <h2>The result</h2>

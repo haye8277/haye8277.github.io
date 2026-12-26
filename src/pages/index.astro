@@ -8,23 +8,23 @@ import { site, years } from '../site.js';
 import { projects } from '../projects.js';
 
 const services = [
-  ['Marketing', "The message matters more than where you post it. I work out what's worth saying, then help you say it clearly."],
-  ['Business planning', 'I turn a good idea into a plan people can actually follow, then help see it through to the end.'],
-  ['Ecommerce management', "Products, prices, sales and reviews. I've run it for years, and when the right tool doesn't exist, I build it."],
+  ['Marketing', 'I figure out what you should be saying and who needs to hear it, then help you get it out the door.'],
+  ['Business planning', 'Some of my favourite work happens between a good idea and a finished result. I help you turn it into a plan people can get behind, then see it through to the end.'],
+  ['Ecommerce management', "Products, prices, sales, reviews, all of it. I've been doing this since 2017, and when the right tool doesn't exist I usually end up building it."],
 ];
 const facts = [
   ['Millions', 'of dollars earned from my work'],
-  ['100K+', 'followers, all organic'],
-  ['1M+', 'views a month, from zero'],
+  ['100K+', 'followers grown for the brands I manage. No bots, promise.'],
+  ['1M+', 'views a month across their channels, up from zero'],
   [`${years} years`, 'with the same brands'],
 ];
 const stories = [
-  ['A product launch', 'I took a product from early idea to launch, then presented it to roughly 1,000 people. Some left the event to go buy one.'],
-  ['Three brands at once', 'I managed all three from day one, with organic content and community instead of paid shortcuts.'],
-  ['A hard situation', 'I was part of the team that got a brand through a rough PR patch. It came out with a wider reach than before.'],
+  ['A product launch', 'I worked with a design team to take a product from early idea to launch, then presented it to around 1,000 people at a convention. Some of them left the event to go buy one, which is pretty much the best review you can get.'],
+  ['Three brands at once', 'I managed all three from day one and grew them with organic content and community. No paid shortcuts.'],
+  ['A rough PR situation', 'I was part of the team that got a brand through it with honest, direct communication. It came out reaching more people than before.'],
 ];
 ---
-<Page path="/" spot="home" description="Jacob Hayes helps small businesses with marketing, business planning and ecommerce management.">
+<Page path="/" spot="home" description={site.description}>
   <Hero>
     <h1>Every business has a dragon. Let's tame yours.</h1>
     <div class="by">
@@ -44,7 +44,7 @@ const stories = [
   <div class="see"></div>
 
   <section class="proof fade pad"><div class="wrap">
-    <h2>Look closer. It holds up.</h2>
+    <h2>Look a little closer</h2>
     <ul class="n">
       {facts.map(([number, text]) => <li class="rise"><b>{number}</b><span>{text}</span></li>)}
     </ul>
@@ -55,7 +55,7 @@ const stories = [
   <div class="see"></div>
 
   <section class="fade side pad"><div class="wrap"><div class="col">
-    <h2>Closer still. Things I've built.</h2>
+    <h2>Closer still: things I've built</h2>
     <Rows items={projects} />
   </div></div></section>
 
@@ -63,9 +63,9 @@ const stories = [
     <div class="pic"><Portrait name="me" width="760" height="856" alt="Jacob Hayes in a knit sweater, smiling" lazy /></div>
     <div class="t">
       <h2>Up close, it's just me.</h2>
-      <p class="lead">I started on the front lines and worked my way up through sales, customer care, creative and technical work into leadership. Every step taught me something I still use.</p>
-      <p class="rise">I've been with the same brands for {['nine', 'ten', 'eleven', 'twelve'][years - 9] ?? years} years. Most of my tools were built in the evenings, after a full day of work. And I'm still learning, because honestly, that's the fun part.</p>
-      <p class="rise">After hours it's sci fi, fantasy and a strategy game I'm building with big battles in it. I also make dark, experimental music as Knee Jar.</p>
+      <p class="lead">I got here the long way: front lines, sales, customer care, creative, technical, then leadership.</p>
+      <p class="rise">I built most of my tools in the evenings, after a full day of work. I'm still learning as I go, and honestly, that's the fun part.</p>
+      <p class="rise">The rest of the time it's sci fi, fantasy, a strategy game I'm building, and dark, experimental music I make as Knee Jar.</p>
     </div>
   </div></section>
 
@@ -79,7 +79,7 @@ const stories = [
   /* each number is smaller than the last, the way a fractal shrinks */
   .n { margin-top: 26px; }
   .n li { padding: 12px 0; }
-  .n b { display: block; font-family: Head, system-ui, sans-serif; letter-spacing: -.02em; line-height: .96; color: var(--strong); }
+  .n b { display: block; white-space: nowrap; font-family: Head, system-ui, sans-serif; letter-spacing: -.02em; line-height: .96; color: var(--strong); }
   .n li:nth-child(1) b { font-size: min(23vw, 92px); color: var(--hot); }
   .n li:nth-child(2) b { font-size: min(18.2vw, 72px); }
   .n li:nth-child(3) b { font-size: min(14.4vw, 56px); }
@@ -102,13 +102,14 @@ const stories = [
     .face { width: 104px; height: 104px; }
     .proof { padding: 260px 0; }
     .proof::before { --edge: 170px; background: color-mix(in srgb, var(--ink) 89%, #0000); }
-    .n { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 34px; margin-top: 54px; }
+    .n { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 34px; margin-top: 54px; }
     .n li { padding: 0; }
     .n li:nth-child(1) b { font-size: min(8.7vw, 126px); }
     .n li:nth-child(2) b { font-size: min(5.7vw, 82px); }
     .n li:nth-child(3) b { font-size: min(4vw, 58px); }
     .n li:nth-child(4) b { font-size: min(3.1vw, 44px); }
-    .n span { margin-top: 14px; white-space: nowrap; }
+    .n span { max-width: 11em; margin-top: 14px; text-wrap: balance; }
+    .n li:nth-child(1) span { max-width: none; }
     .tell { grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 90px; }
     .tell li { padding-top: 26px; }
     .me .wrap { display: grid; grid-template-columns: minmax(0, 590px) minmax(47%, 1fr); column-gap: 10px; align-items: end; min-height: 860px; }
@@ -117,7 +118,7 @@ const stories = [
     .pic { height: 860px; max-height: none; justify-content: flex-start; }
     .pic :global(img) { width: 720px; margin-left: -20px; }
   }
-  @media (min-width: 1180px) { .n { display: flex; justify-content: space-between; } }
+  @media (min-width: 1180px) { .n { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 
   @media screen and (prefers-reduced-motion: no-preference) {
     .face { transition: box-shadow .4s var(--ease); }

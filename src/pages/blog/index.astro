@@ -11,7 +11,7 @@ const rows = year => posts.filter(p => yearOf(p.date) === year).map(p => ({ name
 <Page path="/blog/" spot="blog" title="Blog" description="Project updates and notes from Jacob Hayes, newest first, going back to 2016.">
   <Hero>
     <h1>The tale so far.</h1>
-    <p class="lead">Project updates and things worth writing down. Newest first, all the way down to the tip of the tail in 2016.</p>
+    <p class="lead">Project updates and whatever else seemed worth writing down. Newest first, all the way down to the tip of the tail in 2016.</p>
     <a class="btn" href={posts[0].address}>Read the newest</a>
   </Hero>
   <div class="see"></div>
@@ -19,7 +19,7 @@ const rows = year => posts.filter(p => yearOf(p.date) === year).map(p => ({ name
   {years.map((year, i) => (<>
     <section class:list={['fade side pad', year > 2016 ? 'tail' : 'tip']}><div class="wrap"><div class="col">
       <h2>{year}</h2>
-      {year === 2016 && <p class="lead">The early days. Then life got busy for nine years.</p>}
+      {year === 2016 && <p class="lead">The early days, before life got busy for nine years.</p>}
       <Rows items={rows(year)} detail={year > 2016} />
     </div></div></section>
     {i < years.length - 1 && <div class="see"></div>}

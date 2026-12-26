@@ -3,7 +3,7 @@ export const site = {
   url: 'https://www.kneejar.com',
   title: 'Jacob Hayes',
   tagline: 'Marketing, business planning and ecommerce',
-  description: 'Marketing, operations and product, with a business-first approach to problem solving. Nearly a decade with small businesses, plus a few tools and side projects built along the way.',
+  description: "Jacob Hayes helps small businesses with marketing, business planning and ecommerce management. When the right tool doesn't exist, he builds it.",
   email: 'jacob@kneejar.com',
   mailto: 'mailto:jacob@kneejar.com',
   github: 'https://github.com/haye8277',

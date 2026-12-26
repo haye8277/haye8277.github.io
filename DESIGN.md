@@ -191,9 +191,10 @@ Buttons are square, 54 px tall on a phone and 60 on a computer. Links in text ar
 The brief asks to keep both. They are lighter in this look than on the old site, so they need a home on purpose:
 
 - The JH monogram stays as drawn, in the header of every page. It is the main hand drawn piece.
-- The small jokes run beside the headline: "Look closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one. The blog is "The tale so far", beside the tail.
+- The small jokes run beside the headline: "Look a little closer", "Closer still" and "Up close, it's just me" running down the page. The pause button is a small one. The blog is "The tale so far", beside the tail.
 - The 404 page keeps its joke, "This isn't the page you're looking for.", and the little ships, drawn in one line weight in `--hot` over a thick outline in the page colour, so they can be seen on the scales. The lost droid leads the way.
-- The droid jokes move into the text in stage 5.
+- "No bots, promise" sits under the followers, and the lost droid has the 404.
+- How the text sounds is in `COPY_CHANGES.md`, under "How you sound".
 
 ## New pages and parts
 

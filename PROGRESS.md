@@ -9,8 +9,8 @@ Read this first when picking the work up again. This repository is public, so no
 | 1. Audit | Done |
 | 2. Design | Done and approved on 2026-12-25: the Dragon in teal. Everything about the look is in `DESIGN.md`. |
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
-| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done and approved. 404 done on 2026-12-25, waiting for Jacob's OK. That is the last page of this stage |
-| 5. Text | Not started |
+| 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done and approved. 404 done and approved. Stage finished on 2026-12-25 |
+| 5. Text | Done on 2026-12-25, waiting for Jacob's OK. See `COPY_CHANGES.md` |
 | 6. New post and project | Not started, needs an interview |
 | 7. Review and test | Not started |
 | 8. Launch plan | Not started |
@@ -343,15 +343,30 @@ Checked: opened at an address that doesn't exist, the way visitors get there. Te
 
 Not checked: a real phone, Safari, Firefox.
 
+## Stage 5: the text
+
+`COPY_CHANGES.md` has every line before and after, why it changed, what was left alone, and how Jacob sounds. 48 lines changed. The voice comes from the old about page and the seven posts from 2026.
+
+- Several lines went back to his own words from the old site, such as "Some of my favourite work happens between a good idea and a finished result."
+- Points made twice are cut: the nine years, the evenings, the front lines story, "side by side", "copied by hand".
+- New and worth his check: "which is pretty much the best review you can get", at the end of the product launch.
+- The picture in link previews still had the old look and "Marketing, operations and product". It has the dragon and today's services now, at the same address. `card.mjs` in the fractal-tools folder draws it.
+- The numbers on home got longer captions, so they wrap now, and all four numbers stand on one line.
+
+Checked: no dashes, American spelling or banned words outside the posts. All 15 posts and the feed entries word for word the same. Text contrast on all 8 kinds of page in both themes, home at 6 sizes. The numbers row at 12 widths. The email button is on the first screen at 375 by 667 on home and about. Behaviour of the home page. Lighthouse 100 for all four scores on home, phone and computer, and on about on a phone.
+
+Not checked: a real phone, Safari, Firefox. How LinkedIn or Facebook show the new preview picture, because the site has to be live for that.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
 - The look: Dragon, teal. The headline: "Every business has a dragon. Let's tame yours." Jacob turned down "It looks like magic. It's mostly homework.", so don't bring it back.
 - Services, in Jacob's words: marketing, business planning and ecommerce management.
 - Confirmed true: nine years with the same brands, and other small businesses besides. 100K+ followers, 1M+ monthly views, roughly 1,000 attendees.
-- New claim from Jacob: "millions of dollars earned from my work". Settle the exact wording in stage 5.
+- New claim from Jacob: "millions of dollars earned from my work". It is on the home page in his words. A clearer wording waits for him, see below.
 - Cloudflare's visitor statistics stay, so the content policy in stage 7 must allow them.
 
 ## Waiting on Jacob
 
-1. OK on the 404 page, then stage 5, the text, is next.
+1. OK on the new text in `COPY_CHANGES.md`. Then stage 6, the BigCommerce post, starts with an interview.
+2. What "millions of dollars earned from my work" means: sales for the brands he manages, or something else.
