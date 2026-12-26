@@ -43,6 +43,7 @@ for (const file of [...files].filter(f => f.endsWith('.html'))) {
   if (!policy.startsWith("default-src 'none'")) bad(`${file} has no content policy`);
   for (const [, tag, about, text] of whole.matchAll(/<(script|style)([^>]*)>([\s\S]*?)<\/\1>/g)) if (text && !about.includes('ld+json') && !policy.includes(createHash('sha256').update(text).digest('base64'))) bad(`${file} has a ${tag} its content policy blocks: ${text.trim().slice(0, 60)}`);
   if (/<[^>]*\s(style|on\w+)="/.test(whole)) bad(`${file} has a style or on... attribute, which its content policy blocks`);
+  try { JSON.parse(whole.match(/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch { bad(`${file} has no structured data that can be read`); }
   const html = whole.replace(/<script[\s\S]*?<\/script>/g, ''), own = file.replace(/index\.html$/, ''), first = re => html.match(re)?.[1];
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) bad(`${own} doesn't have exactly one h1`);
   if (!first(/<title>([^<]+)<\/title>/)) bad(`${own} has no title`);

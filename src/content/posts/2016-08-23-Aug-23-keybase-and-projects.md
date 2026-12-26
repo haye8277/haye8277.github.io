@@ -30,4 +30,4 @@ Currently 1 video has been created, currently working to get a design for the vi
 
 #### Website
 Website is designed and currently waiting to fill content in, site is designed for bloging and logging videos.
-To view the webpage [click here](https://jordansite.github.io/jekyll-vlog) or check out the github page [Here!](https://github.com/jordansite/jekyll-vlog)
+To view the webpage [click here](https://github.com/jordansite/jekyll-vlog) or check out the github page [Here!](https://github.com/jordansite/jekyll-vlog)

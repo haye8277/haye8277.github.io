@@ -11,8 +11,8 @@ Read this first when picking the work up again. This repository is public, so no
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
 | 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done and approved. 404 done and approved. Stage finished on 2026-12-25 |
 | 5. Text | Done and approved on 2026-12-25. See `COPY_CHANGES.md` |
-| 6. New post and project | Written on 2026-12-25 as drafts, waiting for Jacob's OK |
-| 7. Review and test | Not started |
+| 6. New post and project | Done and approved on 2026-12-26. Both are out of draft, and go online with the launch |
+| 7. Review and test | Done on 2026-12-26, waiting for Jacob's OK. See "Stage 7" below |
 | 8. Launch plan | Not started |
 
 - Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
@@ -279,7 +279,7 @@ The list at `/projects/`, and a page each for Sale Manager, Review Sharer and An
 
 - New addresses: `/projects/sale-manager/`, `/projects/review-sharer/`, `/projects/analytics-tool/`. They are in the sitemap and in `URLS.md`. The old `/projects/#name` addresses still land on the right project.
 - `src/projects.js` is the one list of projects. Home, the projects page, the sitemap and the "Next project" links all read it. An address without a `#` means the project has its own page.
-- `src/layouts/Project.astro` is the shape of a project page. To add one: a line in `projects.js`, a page in `src/pages/projects/`, four dragon pictures and a line in `views` in `dragon-worker.js`.
+- `src/layouts/Project.astro` is the shape of a project page. To add one: a line in `projects.js`, a page in `src/pages/projects/`, four dragon pictures and a line in `views` in `dragon-worker.js`, the point it grows from.
 - Sale Manager matches the approved mock up at 375, 768 and 1440 in both themes. The one difference is a link to the post, added on purpose.
 - The amounts in the figures are examples and say so on the page. Every other claim comes from the old projects page or Jacob's posts.
 - During a page change, about 0.75 s, the browser ignores clicks. That is how page animations work, and it can't be switched off.
@@ -323,8 +323,6 @@ Lighthouse from this PC: 100 for all four scores on the list and the newest post
 
 Checked: text contrast on the real pixels with the dragon moving, 7 sizes from 320 to 1920 in both themes, plus home, about and Sale Manager again after the shade changed. The moving dragon sits on the still one at 6 sizes. Pause button, keyboard, reduced motion, no JavaScript, page changes, printing. Home still matches its mock up and the 404 page is the same as before.
 
-For stage 7: two 2016 posts have a search description of only 12 letters, "Site Updates", as they always did.
-
 Not checked: a real phone, Safari, Firefox.
 
 ### 404
@@ -359,7 +357,7 @@ Not checked: a real phone, Safari, Firefox. How LinkedIn or Facebook show the ne
 
 ## Stage 6: the post and the project
 
-Post: `src/content/posts/2026-12-25-two-themes-built-from-scratch.md`. Project: the first entry in `src/projects.js`, with its page in `src/pages/projects/[storeThemes]/`.
+Post: `src/content/posts/2026-12-26-two-themes-built-from-scratch.md`. Project: the first entry in `src/projects.js`, with its page in `src/pages/projects/store-themes/`.
 
 What Jacob said in the interview, and all the text may claim:
 
@@ -370,16 +368,49 @@ What Jacob said in the interview, and all the text may claim:
 - Both live since December 2026. Faster, easier to update, better on phones. No numbers given.
 - The post may say BigCommerce. The project page doesn't. No screenshots. Tools are left out.
 
-**Drafts.** `draft: true` in a post or a project shows it in `npm run dev` and keeps it out of the published site. To publish these two:
+**Launch day:** the file name of the post is its address, and the date in it should be the day it goes out. The post also says "this December". If the launch slips to January, change that line, the date and the file name, and the address in `URLS.md`.
 
-1. Set the date in the post, and in its file name, to the day it goes out. The file name is the address.
-2. Delete `draft: true` in the post and in `src/projects.js`.
-3. Add both addresses to table 1 in `URLS.md`. The feed holds 10 posts, so the oldest one marked `yes` there becomes empty.
-4. Rename the folder `[storeThemes]` to `store-themes` and delete its `getStaticPaths` lines.
+**Drafts.** `draft: true` in a post or a project shows it in `npm run dev` and keeps it out of the published site. Nothing is a draft right now.
 
-Until then the eight `dragon-stores` pictures are in the published files, but nothing links to them.
+## Stage 7: review and test
 
-**The dragon stopped bending** on the same day, because Jacob said it looked warped. See Motion in `DESIGN.md`.
+**The dragon, one more pass.** Jacob asked for it to look amazing. New light from the heart of the spiral, no more grey noise, and new movement: home flies six times closer into the spiral and back, Sale Manager, Review Sharer and the 404 fall forever. Only growing and turning, no bending. How it works is in `DESIGN.md`.
+
+Skills: gstack-review and ponytail-review were used. `dogfood` isn't installed, so the walk through the site was done by hand, as a small business owner looking for help.
+
+Found and fixed:
+
+- The ships on the 404 circled the old centre of the spiral. They follow the new one.
+- Changing the theme halfway through a trip made the dragon jump. It starts again from the still picture.
+- Search descriptions were cut in the middle of a word, and two 2016 posts shared a 12 letter one. They end on a whole word now, and every page has its own.
+- Posts had no picture or author address in their facts for search engines. Every page now has one block of facts that can be read, and `npm test` checks it.
+- The 404 page tells search engines not to list it.
+- A link in two 2016 posts led to a dead page on someone else's site. It goes to that project's GitHub page now. No words changed.
+- Home downloaded the small portrait in both themes. Now only the one it shows.
+- The link preview picture has the new dragon.
+
+**Content policy.** Every page says what it may load: its own files and Cloudflare's statistics script, nothing else. Astro writes it from the settings in `astro.config.mjs`. `npm test` fails if a page has a script, a style or an attribute that the policy would block. A new outside service needs a line there first.
+
+Results, all from this PC:
+
+| What | Target | Now |
+|---|---|---|
+| Lighthouse, 10 pages on a phone, 6 on a computer | Nothing below `BASELINE.md` | 100 for all four scores |
+| Main content shown (LCP) on a phone | Under 2 s | 0.9 to 1.7 s, was up to 4.3 s |
+| A tap showing on screen (INP), processor slowed 4 times | Under 200 ms | 104 ms at worst |
+| Layout jump (CLS) | Under 0.1 | 0 |
+| First visit to home on a phone | | 123 KB light, 142 KB dark, was 396 KB. The closer dragon adds 72 to 97 KB on a phone afterwards |
+| Text contrast on the moving dragon, 48 combinations of page, size and theme | 4.5, or 3 for large text | 5.0 at worst |
+| WCAG 2.2 AA rules (axe), 10 pages, both themes, 2 sizes | None broken | None broken |
+| Addresses | All of `URLS.md` | All 58, plus 697 links and files |
+| Packages | No known problems | None, `npm audit` |
+| Secrets or private files, in the files and the history | None | None found |
+
+Also checked: every link and button by keyboard with a visible ring, no sideways scrolling at 320 pixels, wide text spacing, reduced motion, high contrast mode, the policy on 25 pages in a real browser, all outside links. LinkedIn refuses automatic visits, so that one was not confirmed.
+
+Known and left alone: on a 320 by 568 screen the 404's ships pass behind the headline, dimmed. Run Lighthouse by itself: next to other work the blog dropped to 75, alone it was 100 three times out of three.
+
+Not checked: a real phone, Safari, Firefox, a real screen reader. How LinkedIn or Facebook show the preview picture, because the site has to be live for that.
 
 ## Decisions so far
 
@@ -392,4 +423,5 @@ Until then the eight `dragon-stores` pictures are in the published files, but no
 
 ## Waiting on Jacob
 
-1. OK on the Store Themes post and project, and on the new movement of the dragon. Then stage 7, review and test.
+1. OK on stage 7. Then stage 8, the launch plan.
+2. The settings only he can change. He has the list.

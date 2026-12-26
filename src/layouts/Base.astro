@@ -12,10 +12,12 @@ import readFont from '../fonts/rc.woff2?url';
 const { path, title, description, post } = Astro.props;
 const pageTitle = title ? `${title} | ${site.title}` : `${site.title} | ${site.tagline}`;
 const address = site.url + encodeURI(path), image = site.url + site.image;
+// what the page is about, for search engines: Jacob, or on a blog post the post
 const person = {
-  '@context': 'https://schema.org', '@type': 'Person', name: site.title, url: `${site.url}/`, image: `${site.url}/assets/img/portrait.jpg`,
+  '@type': 'Person', name: site.title, url: `${site.url}/`, image: `${site.url}/assets/img/portrait.jpg`,
   description: site.description, sameAs: [site.linkedin, site.github, site.soundcloud],
 };
+const facts = post ? { '@type': 'BlogPosting', headline: title, description, datePublished: isoDate(post.date), url: address, mainEntityOfPage: address, image, inLanguage: 'en-CA', author: person } : person;
 // before the page paints: the picked theme, and whether the visitor came from another page here
 const early = `(function (d) {
   if (document.referrer.indexOf(location.origin + '/') === 0) d.dataset.inside = '';
@@ -62,7 +64,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(early).digest(
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <link rel="alternate" type="application/rss+xml" title={site.title} href={`${site.url}/feed.xml`}>
-  {!post && <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />}
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...facts }).replace(/</g, '\\u003c')} />
   <slot name="head" />
 </head>
 <body>

@@ -8,6 +8,7 @@ const files = import.meta.glob('../pieces/ship-*.svg', { query: '?raw', import: 
 const ships = [['droid'], ['xwing', 'nose'], ['freighter', 'nose'], ['tie'], ['protocol'], ['station']].map(([name, way]) => ({ way, lines: files[`../pieces/ship-${name}.svg`].replace(/<\/?svg[^>]*>/g, '') }));
 ---
 <Page path="/404.html" spot="lost" title="Page not found" description="That page isn't here. Head back to the home page or the blog.">
+  <meta slot="head" name="robots" content="noindex">
   {/* each ship is drawn twice: a thick shape in the page colour, so it can be seen on the scales, and the lines on top */}
   <div slot="ships" class="ships">
     {ships.map(({ way, lines }) => <b><svg class={way} viewBox="-3 -3 38 38"><g set:html={lines} /><g set:html={lines} /></svg></b>)}

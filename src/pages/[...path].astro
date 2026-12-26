@@ -7,7 +7,7 @@ import Portrait from '../components/Portrait.astro';
 import Next from '../components/Next.astro';
 import Close from '../components/Close.astro';
 import { site } from '../site.js';
-import { posts, isoDate, longDate, letters } from '../posts.js';
+import { posts, isoDate, longDate } from '../posts.js';
 
 export const getStaticPaths = () => posts.map((post, i) => ({
   params: { path: post.address.replace(/^\/|\.html$/g, '') },
@@ -17,18 +17,18 @@ export const getStaticPaths = () => posts.map((post, i) => ({
 const { post, older, newer } = Astro.props;
 const { Content } = await render(post.entry);
 ---
-<Page path={post.address} spot="blog" title={post.title} description={letters(post.excerpt, 160)} post={post}>
-  <article itemscope itemtype="https://schema.org/BlogPosting">
+<Page path={post.address} spot="blog" title={post.title} description={post.description} post={post}>
+  <article>
     <Hero short>
       <a class="back" href="/blog/">All posts</a>
-      <h1 itemprop="name headline">{post.title}</h1>
+      <h1>{post.title}</h1>
       <div class="by">
         <span class="face"><Portrait name="me-small" width="224" height="224" alt="" lazy /></span>
-        <p><b itemprop="author">{site.title}</b><br><time datetime={isoDate(post.date)} itemprop="datePublished">{longDate(post.date)}</time>, {post.minutes}&nbsp;min&nbsp;read</p>
+        <p><b>{site.title}</b><br><time datetime={isoDate(post.date)}>{longDate(post.date)}</time>, {post.minutes}&nbsp;min&nbsp;read</p>
       </div>
     </Hero>
 
-    <section class="fade side"><div class="wrap"><div class="col words" itemprop="articleBody">
+    <section class="fade side"><div class="wrap"><div class="col words">
       <Content />
     </div></div></section>
   </article>

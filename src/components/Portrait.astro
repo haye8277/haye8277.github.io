@@ -1,5 +1,5 @@
 ---
-// Jacob, lit to match the dragon, in a day and a night version. Only the one being shown is downloaded when lazy
+// Jacob, lit to match the dragon, in a day and a night version. Lazy, so only the one being shown is downloaded
 const files = import.meta.glob('../img/me-*', { query: '?url', import: 'default', eager: true });
 const { name, width, height, alt, lazy } = Astro.props;
 const file = (theme, type) => files[`../img/${name}-${theme}.${type}`];

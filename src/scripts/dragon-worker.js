@@ -153,6 +153,7 @@ async function load({ key, view, dark, urls, near }) {
   gl.uniform4f(spot('A'), ...views[view], tall, +!!closer);
   gl.uniform3f(spot('L'), ...(falls[view.split('-')[0]] ?? [0, 0, 0]));
   set = { tall, width: img.width, T: spot('T'), K: spot('K'), M: spot('M'), dark: +dark };
+  clock = 0; // the still picture is what's on the page now, so start from it
   show();
   postMessage({ drawn: key });
   if (awake) wake();
