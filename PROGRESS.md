@@ -1,5 +1,7 @@
 # Progress: kneejar.com redesign, Jekyll to Astro
 
+**The new site is live since 2026-12-26.** All eight stages are done.
+
 Read this first when picking the work up again. This repository is public, so nothing private goes in here. Private points are raised with Jacob in chat.
 
 ## Where things stand
@@ -13,11 +15,11 @@ Read this first when picking the work up again. This repository is public, so no
 | 5. Text | Done and approved on 2026-12-25. See `COPY_CHANGES.md` |
 | 6. New post and project | Done and approved on 2026-12-26. Both are out of draft, and go online with the launch |
 | 7. Review and test | Done and approved on 2026-12-26. See "Stage 7" below |
-| 8. Launch plan | Written on 2026-12-26. Part 1, the dress rehearsal on GitHub, passed the same day. Not launched. See "Stage 8" below |
+| 8. Launch | Planned, rehearsed and launched on 2026-12-26, with Jacob's yes. See "Stage 8" below |
 
 - Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
-- Branch: `astro-redesign`. The tag `jekyll-final` marks the last Jekyll version. Both are on GitHub since 2026-12-26, with pull request 6 open. Don't merge it before the Pages source is changed. Nothing is published.
-- Live site: `master` at 4c21a99, identical on GitHub and on this PC.
+- Branch: `astro-redesign`. The tag `jekyll-final` marks the last Jekyll version. Both are on GitHub. Pull request 6 is merged. Work on `master` or a new branch from here on.
+- Live site: `master`, published by GitHub Actions. The Pages source is "GitHub Actions" since the launch.
 - Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), `DESIGN.md` (the look), this file. Later: `COPY_CHANGES.md`.
 
 ## Rules that never change
@@ -417,14 +419,16 @@ Not checked: a real phone, Safari, Firefox, a real screen reader. How LinkedIn o
 The plan with every step is `launch-plan.md` in `C:\Users\Jacob\Documents\GitHub\personal site\stage-8`, outside this repository. Each part needs Jacob's clear yes.
 
 1. **Dress rehearsal. Done on 2026-12-26.** The tag and the branch are pushed and the pull request is open. GitHub's own computer installed, built and tested the site in 12 seconds, with the same result as here: 58 addresses, 697 links and files, 129 files. The publish job was skipped, as it should be, and the live site didn't change.
-2. **Launch.** Pages source to "GitHub Actions" first. Then `git switch master`, `git merge --ff-only astro-redesign`, `git push origin master`. Then clear Cloudflare's cache and run `npm run live`.
+2. **Launch. Done on 2026-12-26 at 16:39, Toronto time.** Pages source to "GitHub Actions" first, then `git merge --ff-only astro-redesign` and a push to `master`. The old site stayed up during the switch. Build and publish took 36 seconds together.
 3. **Going back.** On `master`: `git restore --source=jekyll-final --staged --worktree .`, commit, push. Then Pages source to "Deploy from a branch", `master`, `/ (root)`. The code goes first and the setting second, the opposite of the launch.
 
 New: `npm run live` (`tests/live.mjs`) checks the real site after a launch: every row of `URLS.md`, the forms of the domain, the content policy, the email links, and every picture, font and style. It shares the address list with `npm test` through `tests/urls.mjs`. It passes on the new build behind a stand in for GitHub Pages, catches planted faults, and reports today's live site as the old one.
 
 Rehearsed on a throwaway copy without a link to GitHub: a clean install, the build, the merge, going back after a later change, and returning to the new site. Going back gives exactly the files of the tag. Also a launch on another day, which means changing the post's file name, its `date` line, the words "this December" and its row in `URLS.md`.
 
-Not checked: the publish job, the change of the Pages setting, and the new pages behind Cloudflare. GitHub's documentation doesn't say whether the old site stays up between changing the setting and publishing, so the plan does one right after the other.
+Checked on the live site right after: `npm run live`, all good, 63 addresses and 93 files. 10 pages in Chrome at 375 and 1440, no errors, nothing blocked that should run, Cloudflare's statistics run, the email links aren't scrambled, no sideways scrolling. Theme switch, pause button, page changes and going back work. Lighthouse 100 for all scores: home on a phone and a computer, Sale Manager on a phone. Main content at 1.1 s on a phone and 0.3 s on a computer.
+
+Not checked: a real phone, Safari, Firefox. Cloudflare may show the old link preview picture for up to 4 hours after the launch, unless its cache is cleared.
 
 ## Decisions so far
 
@@ -437,5 +441,5 @@ Not checked: the publish job, the change of the Pages setting, and the new pages
 
 ## Waiting on Jacob
 
-1. A launch day, and a yes for part 2 of the launch plan.
+1. A look at the site on a real phone.
 2. The settings only he can change. He has the list.
