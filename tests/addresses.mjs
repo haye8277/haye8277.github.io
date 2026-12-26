@@ -1,6 +1,7 @@
 // Checks the finished build in dist/ against URLS.md, the way GitHub Pages will answer. Run it after a build: npm test
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve('dist'), problems = [], bad = text => problems.push(text);
 const isFile = file => fs.existsSync(file) && fs.statSync(file).isFile();
@@ -34,10 +35,15 @@ const pick = (text, tag) => [...text.matchAll(new RegExp(`<${tag}[^>]*>${site}([
 same('sitemap.xml', pick(read('sitemap.xml'), 'loc'), rows(1).map(r => r[0]));
 same('feed.xml', pick(read('feed.xml'), 'guid'), rows(1).filter(r => r[2] === 'yes').map(r => r[0]));
 
-// 3. every page: one h1, a title, a description, a true canonical address, and no dead links inside the site
+// 3. every page: a content policy that allows its own scripts and styles, one h1, a title, a description, a true canonical
+// address, and no dead links inside the site
 let links = 0;
 for (const file of [...files].filter(f => f.endsWith('.html'))) {
-  const html = read(file).replace(/<script[\s\S]*?<\/script>/g, ''), own = file.replace(/index\.html$/, ''), first = re => html.match(re)?.[1];
+  const whole = read(file), policy = whole.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/)?.[1] ?? '';
+  if (!policy.startsWith("default-src 'none'")) bad(`${file} has no content policy`);
+  for (const [, tag, about, text] of whole.matchAll(/<(script|style)([^>]*)>([\s\S]*?)<\/\1>/g)) if (text && !about.includes('ld+json') && !policy.includes(createHash('sha256').update(text).digest('base64'))) bad(`${file} has a ${tag} its content policy blocks: ${text.trim().slice(0, 60)}`);
+  if (/<[^>]*\s(style|on\w+)="/.test(whole)) bad(`${file} has a style or on... attribute, which its content policy blocks`);
+  const html = whole.replace(/<script[\s\S]*?<\/script>/g, ''), own = file.replace(/index\.html$/, ''), first = re => html.match(re)?.[1];
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) bad(`${own} doesn't have exactly one h1`);
   if (!first(/<title>([^<]+)<\/title>/)) bad(`${own} has no title`);
   if (!first(/<meta name="description" content="([^"]+)"/)) bad(`${own} has no description`);

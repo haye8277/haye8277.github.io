@@ -84,23 +84,26 @@ Every page looks at a different spot in the same dragon, so moving through the s
 | Spot | Page | Centre | Width of view, wide / tall |
 |---|---|---|---|
 | Home | Home | 0, 0 | 3.0 / 1.55 |
+| Heart | Home, once it has flown in | 0.5224386604, -0.0733540337, the heart of the spiral, framed so it lies exactly over Home at three times the size | 1.0 / 0.517 |
 | About | About | 0, 0, turned the other way | 2.5 / 1.45 |
-| Work | Projects list | 1.1497276064084585, -0.09713345687415374 | 0.5 / 0.36 |
-| Sale | Sale Manager | 0.51739125852947, -0.0752201787923045 | 0.62 / 0.17 |
-| Review | Review Sharer | 0.1876044120088252, 0.23373404008687548 | 1.0 / 0.5 |
-| Analytics | Analytics Tool | 0.9890589952476226, -0.37984660127727377 | 0.62 / 0.24 |
+| Work | Projects list | 1.1497276064, -0.0971334569 | 0.5 / 0.36 |
+| Sale | Sale Manager | The heart, 44 repeats down on wide, 33 on tall | 0.0055 / 0.0049 |
+| Review | Review Sharer | 0.1875566076, 0.2400434825, the middle of a fan, 16 repeats down on wide, 14 on tall | 0.0062 / 0.0059 |
+| Analytics | Analytics Tool | 0.9890589952, -0.3798466013 | 0.62 / 0.24 |
 | Blog | Blog list and every post | 1.1, -0.08, the tail | 1.5 / 0.85 |
 | Stores | Store Themes | 0, 0, where the same spiral shows up twice, hooked together | 0.084 / 0.046 |
-| Lost | 404 | Same as Sale, turned further round | 0.42 / 0.2 |
+| Lost | 404 | The heart, 41 repeats down on wide, 34 on tall, turned further round | 0.0052 / 0.0052 |
 
-A new spot needs a line in `views` at the top of `dragon-worker.js` too: centre, width of view, shape, where the centre sits on the screen, and the turn.
+A new spot needs a line in `views` at the top of `dragon-worker.js` too: the point it grows from, across and down.
 
 The number behind all of them is c = -0.79 + 0.15i. Keep it. Changing it makes a different animal.
 
 - Wide file 2240 by 1400, tall file 860 by 1862, AVIF. Phones get the tall one. Tablets get the wide one, framed at the top. A visitor only downloads the one they need.
-- Dark is lit by a warm light from one side and a cool light from the other. Light is teal enamel on paper. They are two separate pictures, not one picture with a filter.
+- Dark is lit from the heart of the spiral, with a cool blue light behind it. Light is teal enamel on paper. They are two separate pictures, not one picture with a filter.
+- The light comes from the heart because a spiral repeats itself, and light from its heart repeats with it. That is what makes an endless fall possible without a seam.
+- Where the detail is finer than a pixel, the colours are averaged and sink into deep teal. Without that the dense parts turn into grey sand.
 - On blog posts the dragon holds still once the first screen is gone, so nothing moves beside the words. The first idea was plain page colour under the text. The posts are short, so the usual shade does the job.
-- To make or change one, use the scripts in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`: `frac.mjs` works it out, `final_spots.py` colours one spot and saves it as AVIF and WebP, `final_teal.py` does the same for home and Sale Manager, `face_teal.py` lights the portrait.
+- To make or change one, use the scripts in `C:\Users\Jacob\Documents\GitHub\personal site\fractal-tools`: `node frac.mjs jobs_spots.json` works out every spot, `spots.py wide sale dark,light` lights one and saves it as AVIF and WebP, `deep_jobs.py` works out the views for an endless fall, `rep.py` measures how exactly a picture repeats, `face_teal.py` lights the portrait. A very detailed spot is saved at quality 34 to 36 instead of 44, to stay under about 150 KB.
 
 ### The shade
 
@@ -118,24 +121,28 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 
 | Where | What it does |
 |---|---|
-| Most pages | A trip into the fractal. The whole dragon grows by up to 45% and turns 10 degrees, 5 on a phone, over 11 seconds, then unwinds. A glint of light passes over the scales. On a post it stops when the first screen is scrolled away |
-| Sale Manager | Winds into its spiral forever, at a steady rate. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam |
-| 404 | Winds into its spiral like Sale Manager. Six little ships fly down the dark lane between its arms, turning and shrinking at the rate the spiral does, so they never leave the lane. One trip takes 48 seconds |
+| Home | The big one. From the whole dragon, slowly down into the heart of its spiral until it fills the screen, six times closer, and back out again. 78 seconds there and back. Halfway in, a second picture takes over, so it stays sharp |
+| Sale Manager, 404 | Falls into the spiral forever, at a steady rate. This spiral is the same picture again after a 16 degree turn and an 11% zoom, so one still picture gives an endless fall, about 4.5 seconds long, with no seam |
+| Review Sharer | Falls into the middle of a fan with ten arms, forever. It repeats after a 31 degree turn and a 42% zoom, about 8 seconds |
+| The rest | Grows by up to 45% and turns 10 degrees, 5 on a phone, over 11 seconds, then unwinds |
+| All of them | A glint of light passes over the scales. On a post it stops when the first screen is scrolled away |
+| The ships on the 404 | Six little ships fly down the dark lane between the arms, turning and shrinking at the rate the spiral does, so they never leave the lane. One trip takes 48 seconds |
 | With a mouse | The dragon leans a little toward the pointer |
 | Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, every other page turns right. 8 is the limit, at 12 a bare corner shows on ultrawide screens. Not on the 404, which is one screen |
 
-How it works: `dragon-worker.js` redraws the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. The scroll part is CSS only.
+How it works: `dragon-worker.js` redraws the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. Only home fetches one more, about 100 KB, and only after the page has finished and the dragon is moving. The scroll part is CSS only.
 
 Rules:
 
-- **The dragon never bends.** It only grows, turns and slides. The first version twisted each spiral, swayed the body and flexed the arm. Jacob said on 2026-12-25 that it looked warped, so all of that is gone. Don't bring it back.
+- **The dragon never bends.** It only grows, turns and slides. The first version twisted each spiral, swayed the body and flexed the arm. Jacob said on 2026-12-25 that it looked warped, so all of that is gone. Don't bring it back. Measured on eight pages: after undoing the growth and the turn, every detail is within 0.2 of a pixel of where it should be.
 - The still picture comes first and is always underneath. The movement starts only after the page has finished loading.
 - **There is always a pause button**, "Let the dragon rest" and "Wake the dragon". WCAG asks for one on anything that moves by itself for more than five seconds. The choice is remembered on every page.
 - It never starts for people who prefer reduced motion or save data.
 - 30 pictures a second at most. If a device can't keep up it lowers the detail, and if that isn't enough it goes back to the still picture.
 - Measured on an older Intel graphics chip, UHD 630: 4 to 12 thousandths of a second per picture, out of 33 available.
-- The endless winding only repeats within .26 of the spiral's centre. Past that it tears, so anything further out melts into the page colour. On the wide project picture that is the strip behind the words.
-- More turn than 10 degrees, or 5 on a phone, brings the edge of the picture into view.
+- An endless fall has to start very deep, a view about .005 wide. Closer to the surface a spiral only nearly repeats itself, and the difference shows.
+- During a fall the turn would show a bare corner, so the corners are filled with the same view from a few repeats deeper.
+- On the pages that only grow, more turn than 10 degrees, or 5 on a phone, brings the edge of the picture into view.
 
 ### Small movements
 

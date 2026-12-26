@@ -2,10 +2,6 @@
 import Project from '../../../layouts/Project.astro';
 import Steps from '../../../components/Steps.astro';
 import { addressOf } from '../../../posts.js';
-import { projects } from '../../../projects.js';
-
-// the page only exists while the project is in the list, so a draft is never published
-export const getStaticPaths = () => projects.filter(p => p.slug === 'store-themes').map(p => ({ params: { storeThemes: p.slug } }));
 ---
 <Project slug="store-themes" spot="stores" post={addressOf('two-themes-built-from-scratch')} description="How Jacob Hayes redesigned two online stores, wrote a custom theme for each one from scratch, then tested and launched them.">
   <Steps slot="figure" items={[['0', 'Ready made'], ['2', 'Themes I wrote', true], ['Dec', 'Both went live']]} note="Two stores, and each one has a look of its own." />

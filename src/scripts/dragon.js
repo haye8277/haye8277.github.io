@@ -1,6 +1,7 @@
 // Wakes the dragon. The still picture is already on the page. This redraws the same picture on the graphics chip, so
-// nothing extra is downloaded. It grows and turns like a trip into the fractal, and never bends. Sale Manager and the
-// 404 wind into their spiral forever, because a fractal spiral repeats itself after a 16 degree turn and an 11% zoom.
+// nothing extra is downloaded, except on the home page, which flies into the heart of the dragon and back and needs a
+// closer picture for that. It only grows and turns, and never bends. Sale Manager, Review Sharer and the 404 fall into
+// their spiral forever, because a fractal repeats itself.
 // It never starts for people who prefer less motion or save data, it stops in a hidden tab, and the button puts it to
 // rest. If anything fails, the still picture stays. The drawing itself is in dragon-worker.js
 
@@ -35,13 +36,13 @@ function dragon(scene, button) {
   // called whenever anything changes: the theme, the screen, the button, the tab
   function update() {
     if (off) return;
-    const view = scene.dataset.spot + (wide.matches ? '-wide' : '-tall'), key = view + (dark() ? '-dark' : '-light');
+    const kind = (wide.matches ? 'wide' : 'tall') + (dark() ? '-dark' : '-light'), key = `${scene.dataset.spot}-${kind}`, view = key.replace(/-\w+$/, '');
     if (!calm.matches && key !== shown) {
       shown = key;
       if (!worker) start();
       canvas.classList.remove('on');
       const urls = [...getComputedStyle(still).backgroundImage.matchAll(/url\("?(.*?)"?\)/g)].map(m => m[1]);
-      worker.postMessage({ key, view, dive: ['sale', 'lost'].includes(scene.dataset.spot), dark: dark(), urls });
+      worker.postMessage({ key, view, dark: dark(), urls, near: JSON.parse(scene.dataset.near)[kind] ?? [] });
     }
     if (calm.matches) canvas?.classList.remove('on');
     else if (drawn === shown && !resting) canvas.classList.add('on');

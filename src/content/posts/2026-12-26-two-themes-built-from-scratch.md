@@ -1,7 +1,6 @@
 ---
 title: "Two New Themes, Built From Scratch"
-date: 2026-12-25
-draft: true
+date: 2026-12-26
 ---
 
 My last few work projects have all been tools that run in the background. This one is the part customers actually see: I redesigned two BigCommerce stores and wrote a custom theme for each of them. Both went live this December.

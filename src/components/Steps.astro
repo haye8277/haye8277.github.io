@@ -3,7 +3,7 @@
 const { items, note } = Astro.props;
 ---
 <figure>
-  <ol class="lines" style={`--columns:${items.map(i => i[2] ? '1.7fr' : '1fr').join(' ')}`}>
+  <ol class="lines">
     {items.map(([amount, label, on]) => <li class:list={{ on }}><b>{amount}</b><span>{label}</span></li>)}
   </ol>
   <figcaption class="rise">{note}</figcaption>
@@ -20,9 +20,9 @@ const { items, note } = Astro.props;
   li:nth-child(2) { --rise: 78px; }
   li:nth-child(3) { --rise: 106px; }
   @media (min-width: 600px) {
-    ol { display: grid; grid-template-columns: var(--columns); align-items: end; gap: 28px; }
-    li, .on { display: block; padding: 16px 0 0; border-bottom: 0; }
-    .on { padding-top: 28px; }
+    ol { display: flex; align-items: flex-end; gap: 28px; }
+    li, .on { display: block; flex: 1 1 0; padding: 16px 0 0; border-bottom: 0; }
+    .on { flex-grow: 1.7; padding-top: 28px; }
     .on + li { border-top: 2px solid #0000; background: linear-gradient(var(--line) 0 0) 0 0 / 100% 2px no-repeat border-box; }
     span { display: block; margin-top: 10px; text-align: left; }
   }

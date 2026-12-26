@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -15,18 +16,19 @@ const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.title, url: `${site.url}/`, image: `${site.url}/assets/img/portrait.jpg`,
   description: site.description, sameAs: [site.linkedin, site.github, site.soundcloud],
 };
+// before the page paints: the picked theme, and whether the visitor came from another page here
+const early = `(function (d) {
+  if (document.referrer.indexOf(location.origin + '/') === 0) d.dataset.inside = '';
+  try { var t = localStorage.getItem('jh-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+})(document.documentElement);`;
+// Astro only vouches for its own scripts and styles in the content policy, so vouch for this one here
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(early).digest('base64')}`);
 ---
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
   <meta charset="utf-8">
-  <script is:inline>
-    // before the page paints: the picked theme, and whether the visitor came from another page here
-    (function (d) {
-      if (document.referrer.indexOf(location.origin + '/') === 0) d.dataset.inside = '';
-      try { var t = localStorage.getItem('jh-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
-    })(document.documentElement);
-  </script>
+  <script is:inline set:html={early} />
   {/* fetched early, so the words are only laid out once */}
   {[readFont, headFont].map(font => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin>)}
   <meta name="viewport" content="width=device-width, initial-scale=1">

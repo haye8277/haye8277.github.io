@@ -2,7 +2,7 @@ import { ready } from './site.js';
 
 // every project, in the order they are shown. A project with a page of its own has an address ending in its name
 export const projects = [
-  { slug: 'store-themes', draft: true, name: 'Store Themes', line: 'Two online stores, redesigned from scratch', address: '/projects/store-themes/', text: "I redesigned two stores and wrote a custom theme for each one. They load faster, they work well on a phone, and they're a lot easier to update." },
+  { slug: 'store-themes', name: 'Store Themes', line: 'Two online stores, redesigned from scratch', address: '/projects/store-themes/', text: "I redesigned two stores and wrote a custom theme for each one. They load faster, they work well on a phone, and they're a lot easier to update." },
   { slug: 'sale-manager', name: 'Sale Manager', line: 'Store wide sales that start and stop on their own', address: '/projects/sale-manager/', text: "I can put hundreds of products on sale at once. The discount shows right on the product page, and the prices go back on their own when it's over. It's in daily use." },
   { slug: 'review-sharer', name: 'Review Sharer', line: 'One good review, shared with every store', address: '/projects/review-sharer/', text: 'When someone reviews a product on one store, the other stores that sell the same thing get that review too, and nobody has to copy it over.' },
   { slug: 'analytics-tool', name: 'Analytics Tool', line: 'More out of the numbers you already have', address: '/projects/analytics-tool/', text: "It puts store, web and social numbers side by side, so I don't have to jump between dashboards to see what's working. It's still growing." },

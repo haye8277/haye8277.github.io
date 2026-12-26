@@ -12,6 +12,7 @@ Addresses are case sensitive, and one contains a semicolon. Both are correct and
 | `/about/` | 200 | page |
 | `/projects/` | 200 | page |
 | `/blog/` | 200 | page |
+| `/2026/12/26/two-themes-built-from-scratch.html` | 200 | yes |
 | `/2026/11/07/getting-reviews-where-they-belong.html` | 200 | yes |
 | `/2026/10/28/first-build-of-the-game.html` | 200 | yes |
 | `/2026/10/25/lights-that-follow-the-screen.html` | 200 | yes |
@@ -21,12 +22,13 @@ Addresses are case sensitive, and one contains a semicolon. Both are correct and
 | `/2026/02/20/finding-time-to-update.html` | 200 | yes |
 | `/hosting/2016/09/17/Jekyll-And-Heroku.html` | 200 | yes |
 | `/site/update/2016/09/13/I-Have-Been-Busy.html` | 200 | yes |
-| `/site/update/2016/08/23/Aug-23-keybase-and-projects.html` | 200 | yes |
+| `/site/update/2016/08/23/Aug-23-keybase-and-projects.html` | 200 | no, the feed holds the newest 10 |
 | `/site/update/2016/08/09/Aug-9-Quick-update.html` | 200 | no, the feed holds the newest 10 |
 | `/site/update;/2016/07/17/weekend-update.html` | 200 | no, the feed holds the newest 10 |
 | `/update/2016/07/13/site-update.html` | 200 | no, the feed holds the newest 10 |
 | `/site/update/2016/06/26/new-domain-is-live.html` | 200 | no, the feed holds the newest 10 |
 | `/day/1/2016/06/23/welcome-to-jekyll.html` | 200 | no, the feed holds the newest 10 |
+| `/projects/store-themes/` | 200 | new in the redesign |
 | `/projects/sale-manager/` | 200 | new in the redesign |
 | `/projects/review-sharer/` | 200 | new in the redesign |
 | `/projects/analytics-tool/` | 200 | new in the redesign |

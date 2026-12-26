@@ -25,7 +25,7 @@ const ships = [['droid'], ['xwing', 'nose'], ['freighter', 'nose'], ['tie'], ['p
   /* The ships fly down the dark lane between the arms of the spiral. The lane shrinks to .082 of its size in 372 degrees,
      so a ship that turns and shrinks at that rate around the heart never leaves it. --far: where the lane starts */
   .ships { z-index: 1; --far: calc(var(--w) * .4); --ship: calc(var(--w) * .26); --from: 246deg; }
-  .ships b { position: absolute; left: 49.43%; top: 23.63%; animation: turn 48s linear var(--start) infinite paused, shrink 48s linear var(--start) infinite paused; }
+  .ships b { position: absolute; left: 52%; top: 24%; animation: turn 48s linear var(--start) infinite paused, shrink 48s linear var(--start) infinite paused; }
   /* they move only while the dragon does, so the same button stops both. Without it they hang still in the lane */
   :global(body:has(.rest[aria-pressed="false"]:not([hidden]))) .ships b { animation-play-state: running; }
   @keyframes turn { from { rotate: var(--from); } to { rotate: calc(var(--from) - 372.4deg); } }
@@ -41,7 +41,7 @@ const ships = [['droid'], ['xwing', 'nose'], ['freighter', 'nose'], ['tie'], ['p
   g:first-child { fill: var(--ink); stroke: var(--ink); stroke-width: 4.5; }
   @media (min-width: 600px) {
     .ships { --far: calc(var(--w) * .26); --ship: calc(var(--w) * .13); --from: 291deg; }
-    .ships b { left: 68.78%; top: 49.39%; }
+    .ships b { left: 70%; top: 50%; }
   }
   /* the page is one screen: the shade ends where the footer starts, and the dragon doesn't turn while scrolling */
   :global(main) { overflow: clip; }
