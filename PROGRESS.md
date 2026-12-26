@@ -13,10 +13,10 @@ Read this first when picking the work up again. This repository is public, so no
 | 5. Text | Done and approved on 2026-12-25. See `COPY_CHANGES.md` |
 | 6. New post and project | Done and approved on 2026-12-26. Both are out of draft, and go online with the launch |
 | 7. Review and test | Done and approved on 2026-12-26. See "Stage 7" below |
-| 8. Launch plan | Written on 2026-12-26. Not launched. See "Stage 8" below |
+| 8. Launch plan | Written on 2026-12-26. Part 1, the dress rehearsal on GitHub, passed the same day. Not launched. See "Stage 8" below |
 
 - Repository on this PC: `C:\Users\Jacob\haye8277.github.io`
-- Branch: `astro-redesign`, local only. The tag `jekyll-final` marks the last Jekyll version, also local only. Nothing has been pushed.
+- Branch: `astro-redesign`. The tag `jekyll-final` marks the last Jekyll version. Both are on GitHub since 2026-12-26, with pull request 6 open. Don't merge it before the Pages source is changed. Nothing is published.
 - Live site: `master` at 4c21a99, identical on GitHub and on this PC.
 - Notes files: `BASELINE.md` (scores and weight), `URLS.md` (every address), `DESIGN.md` (the look), this file. Later: `COPY_CHANGES.md`.
 
@@ -414,9 +414,9 @@ Not checked: a real phone, Safari, Firefox, a real screen reader. How LinkedIn o
 
 ## Stage 8: the launch plan
 
-The plan with every step is `launch-plan.md` in `C:\Users\Jacob\Documents\GitHub\personal site\stage-8`, outside this repository. Nothing in it has been done. Each part needs Jacob's clear yes.
+The plan with every step is `launch-plan.md` in `C:\Users\Jacob\Documents\GitHub\personal site\stage-8`, outside this repository. Each part needs Jacob's clear yes.
 
-1. **Dress rehearsal.** Push the tag `jekyll-final` and the branch, and open a pull request. GitHub builds and tests, and publishes nothing.
+1. **Dress rehearsal. Done on 2026-12-26.** The tag and the branch are pushed and the pull request is open. GitHub's own computer installed, built and tested the site in 12 seconds, with the same result as here: 58 addresses, 697 links and files, 129 files. The publish job was skipped, as it should be, and the live site didn't change.
 2. **Launch.** Pages source to "GitHub Actions" first. Then `git switch master`, `git merge --ff-only astro-redesign`, `git push origin master`. Then clear Cloudflare's cache and run `npm run live`.
 3. **Going back.** On `master`: `git restore --source=jekyll-final --staged --worktree .`, commit, push. Then Pages source to "Deploy from a branch", `master`, `/ (root)`. The code goes first and the setting second, the opposite of the launch.
 
@@ -424,7 +424,7 @@ New: `npm run live` (`tests/live.mjs`) checks the real site after a launch: ever
 
 Rehearsed on a throwaway copy without a link to GitHub: a clean install, the build, the merge, going back after a later change, and returning to the new site. Going back gives exactly the files of the tag. Also a launch on another day, which means changing the post's file name, its `date` line, the words "this December" and its row in `URLS.md`.
 
-Not checked: the build on GitHub's own computers, the change of the Pages setting, and the new pages behind Cloudflare. GitHub's documentation doesn't say whether the old site stays up between changing the setting and publishing, so the plan does one right after the other.
+Not checked: the publish job, the change of the Pages setting, and the new pages behind Cloudflare. GitHub's documentation doesn't say whether the old site stays up between changing the setting and publishing, so the plan does one right after the other.
 
 ## Decisions so far
 
@@ -437,5 +437,5 @@ Not checked: the build on GitHub's own computers, the change of the Pages settin
 
 ## Waiting on Jacob
 
-1. A yes for part 1 of the launch plan, the dress rehearsal, and a launch day.
+1. A launch day, and a yes for part 2 of the launch plan.
 2. The settings only he can change. He has the list.
