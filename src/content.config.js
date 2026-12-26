@@ -9,6 +9,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date().transform(fromToronto),
+    draft: z.boolean().default(false),
     categories: z.coerce.string().optional(),
     // only the 2016 posts have one. Everything else follows from the file name
     address: z.string().regex(/^\/.+\.html$/).optional(),

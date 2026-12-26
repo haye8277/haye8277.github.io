@@ -11,7 +11,7 @@ Read this first when picking the work up again. This repository is public, so no
 | 3. Move to Astro | Done and approved on 2026-12-25. See "Stage 3" below |
 | 4. Build | Header and footer done and approved. Home done and approved. Projects list and three project pages done and approved. About done and approved. Blog list and all 15 posts done and approved. 404 done and approved. Stage finished on 2026-12-25 |
 | 5. Text | Done and approved on 2026-12-25. See `COPY_CHANGES.md` |
-| 6. New post and project | Interview questions sent on 2026-12-25, waiting for his answers |
+| 6. New post and project | Written on 2026-12-25 as drafts, waiting for Jacob's OK |
 | 7. Review and test | Not started |
 | 8. Launch plan | Not started |
 
@@ -357,6 +357,30 @@ Checked: no dashes, American spelling or banned words outside the posts. All 15 
 
 Not checked: a real phone, Safari, Firefox. How LinkedIn or Facebook show the new preview picture, because the site has to be live for that.
 
+## Stage 6: the post and the project
+
+Post: `src/content/posts/2026-12-25-two-themes-built-from-scratch.md`. Project: the first entry in `src/projects.js`, with its page in `src/pages/projects/[storeThemes]/`.
+
+What Jacob said in the interview, and all the text may claim:
+
+- Old stores: dated, slow, bad on phones, hard to change.
+- Both themes written from nothing, partly at work and partly in the evenings.
+- Hardest: learning the theme system, and two stores at once.
+- Tested on real phones, and with speed and accessibility checks. They caught layouts that broke on phones and text without enough contrast.
+- Both live since December 2026. Faster, easier to update, better on phones. No numbers given.
+- The post may say BigCommerce. The project page doesn't. No screenshots. Tools are left out.
+
+**Drafts.** `draft: true` in a post or a project shows it in `npm run dev` and keeps it out of the published site. To publish these two:
+
+1. Set the date in the post, and in its file name, to the day it goes out. The file name is the address.
+2. Delete `draft: true` in the post and in `src/projects.js`.
+3. Add both addresses to table 1 in `URLS.md`. The feed holds 10 posts, so the oldest one marked `yes` there becomes empty.
+4. Rename the folder `[storeThemes]` to `store-themes` and delete its `getStaticPaths` lines.
+
+Until then the eight `dragon-stores` pictures are in the published files, but nothing links to them.
+
+**The dragon stopped bending** on the same day, because Jacob said it looked warped. See Motion in `DESIGN.md`.
+
 ## Decisions so far
 
 - The background moves a lot, with a pause button. Small animations across the site. Words settle into place but are never hidden or faded in.
@@ -368,4 +392,4 @@ Not checked: a real phone, Safari, Firefox. How LinkedIn or Facebook show the ne
 
 ## Waiting on Jacob
 
-1. His answers to the stage 6 interview, the six questions in the brief. The post and the project entry are written from those and stay drafts until he says both themes are live.
+1. OK on the Store Themes post and project, and on the new movement of the dragon. Then stage 7, review and test.

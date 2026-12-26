@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
+import { ready } from './site.js';
 export { isoDate, feedDate, longDate, yearOf } from './dates.js';
 
 const plain = html => html.replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 
 // newest first
-export const posts = (await getCollection('posts')).map(entry => {
+export const posts = (await getCollection('posts', entry => ready(entry.data))).map(entry => {
   const [, year, month, day, slug] = entry.id.match(/^(\d{4})-(\d\d)-(\d\d)-(.+)$/), html = entry.rendered.html.trim();
   return {
     entry, html, slug,

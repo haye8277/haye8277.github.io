@@ -15,26 +15,27 @@ const views = {
   'review-tall': [.1876044, .233734, .5, 1862 / 860, .55, .25, 3.6],
   'analytics-wide': [.989059, -.3798466, .62, .625, .68, .5, .8],
   'analytics-tall': [.989059, -.3798466, .24, 1862 / 860, .52, .24, .8],
+  'stores-wide': [0, 0, .084, .625, .7, .5, .85],
+  'stores-tall': [0, 0, .046, 1862 / 860, .5, .25, .5],
   'sale-wide': [.51739125852947, -.0752201787923045, .62, .625, .7, .5, .5],
   'sale-tall': [.51739125852947, -.0752201787923045, .17, 1862 / 860, .55, .3, .5],
   'lost-wide': [.51739125852947, -.0752201787923045, .42, .625, .7, .5, 3.8],
   'lost-tall': [.51739125852947, -.0752201787923045, .2, 1862 / 860, .52, .24, 3.8],
 };
 
-// C and V are the view above. K: dive or coil, dark or light, strength. M: lean toward the mouse. T: seconds
-// c is the number behind the dragon, al the heart of its spirals, lm one full repeat of the spiral, fan the heart of
-// the big fan on the Review Sharer page
+// Nothing here may bend the picture. It only ever grows, turns and slides, the way a real trip into the fractal looks
+// C and V are the view above. K: dive or not, dark or light, strength. M: lean toward the mouse. T: seconds
+// c is the number behind the dragon, al the heart of its spirals, lm one full repeat of the spiral
 const maths = `#version 300 es
 precision highp float; precision highp int;
 uniform vec3 C; uniform vec4 V; uniform vec3 K; uniform vec2 M; uniform float T;
-const vec2 c = vec2(-.79, .15), al = vec2(-.5224386604934, .0733540337482), lm = vec2(.1073216, -.2789902), bb = vec2(-.4520249, -.0968734), fan = vec2(.1876044, .233734);
+const vec2 c = vec2(-.79, .15), al = vec2(-.5224386604934, .0733540337482), lm = vec2(.1073216, -.2789902), bb = vec2(-.4520249, -.0968734);
 vec2 mul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
 vec2 cexp(vec2 a) { return exp(a.x) * vec2(cos(a.y), sin(a.y)); }
 vec2 root(vec2 z) { float r = length(z); vec2 q = sqrt(max(vec2(r + z.x, r - z.x) * .5, 0.)); return vec2(q.x, z.y < 0. ? -q.y : q.y); }
 vec2 toZ(vec2 p) { vec2 a = vec2((p.x - V.y) * C.z, (V.z - p.y) * V.x * C.z); float k = cos(V.w), s = sin(V.w); return C.xy + vec2(a.x * k - a.y * s, a.x * s + a.y * k); }
 vec2 toUV(vec2 z) { z -= C.xy; float k = cos(V.w), s = sin(V.w); vec2 a = vec2(z.x * k + z.y * s, z.y * k - z.x * s) / C.z; return vec2(a.x + V.y, V.z - a.y / V.x); }
-float wind() { return fract(T * .22 + .12 * sin(T * .7)); }
-vec2 lean(vec2 u) { vec2 e = smoothstep(0., .12, u) * smoothstep(0., .12, 1. - u); return u - M * e.x * e.y; }`;
+float wind() { return fract(T * .22); }`;
 
 // a grid of 40 by 40 squares. For the dive, each corner works out where it was one repeat ago
 const mesh = `${maths}
@@ -46,51 +47,29 @@ void main() {
   gl_Position = vec4(uv.x * 2. - 1., 1. - uv.y * 2., 0, 1);
   A = B = uv;
   if (K.x > .5) {
-    vec2 y = -toZ(lean(uv)); float s = wind(), R = C.z * (1. - V.y);
+    vec2 y = -toZ(uv - M); float s = wind();
     for (int i = 0; i < 16; i++) y = -root(y - c);
     y -= al;
-    y = mul(y, cexp(vec2(.03, .2) * .5 * min(0., log(dot(y, y) / (R * R) + .01)) * K.z * sin(T * .7)));
     A = flow(y, s - 1.); B = flow(y, s);
   }
 }`;
 
 // within: of the two copies in a dive, trust the one that is still inside the picture. A dive only repeats within .26 of
-// its centre, so anything further out melts into the page colour. coil: turns each spiral around its own heart.
-// g is the glint of light passing over the scales
+// its centre, so anything further out melts into the page colour. The rest grows by up to 45% and turns 10 degrees, 5
+// on a phone, over 11 seconds, and then unwinds. More turn than that shows the corners. g is the glint of light
 const paint = `${maths}
 uniform sampler2D I; in vec2 uv, A, B; out vec4 o;
 float within(vec2 u) { u = min(u, 1. - u); return .002 + smoothstep(0., .06, min(u.x, u.y)); }
-vec2 coil(vec2 z0, float much) {
-  vec2 z = z0, H[6];
-  for (int k = 0; k < 6; k++) {
-    vec2 d = z - al; float r = length(d);
-    if (r < .27) {
-      float l = .5 * log((r * r + 1e-5) / .0729) * smoothstep(.27, .15, r);
-      z = al + mul(d, cexp(vec2(.09, .42) * l * much * sin(T * .8 - float(k) * .9)));
-      for (int j = k - 1; j >= 0; j--) { vec2 q = root(z - c); z = dot(q, H[j]) < 0. ? -q : q; }
-      return z;
-    }
-    H[k] = z; z = mul(z, z) + c;
-  }
-  return z0;
-}
 void main() {
-  vec2 z = toZ(lean(uv)), e = smoothstep(0., .07, uv) * smoothstep(0., .07, 1. - uv); vec3 p;
+  vec2 z = toZ(uv - M); vec3 p;
   if (K.x > .5) {
     float s = wind(), a = s * within(A), b = (1. - s) * within(B);
     p = (texture(I, A).rgb * a + texture(I, B).rgb * b) / (a + b);
     p = mix(p, K.y > .5 ? vec3(.008, .03, .05) : vec3(.984, .976, .953), .94 * K.z * smoothstep(.25, .33, length(z - C.xy)));
   } else {
-    float n = sin(T * .21);
-    z = C.xy + mul(z - C.xy, cexp(vec2(-.13 * n * n, .05 * n * n * n)));
-    vec2 sway = vec2(sin(z.y * 2.6 + T * .9), cos(z.x * 2.1 - T * .7)) * min(.034, C.z * min(.022, .018 * V.x)) * K.z * e.x * e.y;
-    float much = K.z;
-    if (C.x > 0.) { // everything but home and about. The frame cuts through a close up, so it calms down toward the edges. The big fan turns to and fro
-      vec2 q = min(uv, 1. - uv), d = z - fan;
-      much *= smoothstep(0., .22, min(q.x, q.y));
-      z = fan + mul(d, cexp(vec2(0, .4 * much * sin(T * .55) * (1. - smoothstep(0., .42, length(d))))));
-    }
-    p = textureGrad(I, toUV(coil(z + sway, much)), dFdx(uv), dFdy(uv)).rgb;
+    float n = .5 - .5 * cos(T * .28);
+    z = C.xy + mul(z - C.xy, cexp(vec2(-.08 - .29 * n, (V.x > 1. ? .09 : .175) * n) * K.z));
+    p = texture(I, toUV(z)).rgb;
   }
   float g = pow(.5 + .5 * sin(dot(z - C.xy, vec2(.8, -.6)) * 5. / C.z - T * .9), 8.) * K.z, b = dot(p, vec3(.3, .55, .15));
   o = vec4(K.y > .5 ? p * (1. + .6 * g * b) : mix(p, vec3(1., .97, .87), .3 * g * (1. - b)), 1);
@@ -138,7 +117,8 @@ function show() {
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   gl.uniform1f(set.T, clock);
   gl.uniform2f(set.M, at[0], at[1]);
-  gl.uniform3f(set.K, set.dive, set.dark, Math.min(1, clock / 4)); // it wakes up slowly, over 4 seconds
+  const up = Math.min(1, clock / 4);
+  gl.uniform3f(set.K, set.dive, set.dark, up * up * (3 - 2 * up)); // it wakes up slowly, over 4 seconds
   gl.drawArrays(gl.TRIANGLES, 0, 9600);
 }
 

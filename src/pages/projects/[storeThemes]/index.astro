@@ -1,0 +1,31 @@
+---
+import Project from '../../../layouts/Project.astro';
+import Steps from '../../../components/Steps.astro';
+import { addressOf } from '../../../posts.js';
+import { projects } from '../../../projects.js';
+
+// the page only exists while the project is in the list, so a draft is never published
+export const getStaticPaths = () => projects.filter(p => p.slug === 'store-themes').map(p => ({ params: { storeThemes: p.slug } }));
+---
+<Project slug="store-themes" spot="stores" post={addressOf('two-themes-built-from-scratch')} description="How Jacob Hayes redesigned two online stores, wrote a custom theme for each one from scratch, then tested and launched them.">
+  <Steps slot="figure" items={[['0', 'Ready made'], ['2', 'Themes I wrote', true], ['Dec', 'Both went live']]} note="Two stores, and each one has a look of its own." />
+
+  <div>
+    <h2>What was wrong</h2>
+    <p>Both stores were showing their age. They looked dated, the pages were slow, and they weren't great to use on a phone.</p>
+    <p>They were hard to change, too. Even a small update could turn into a bunch of workarounds.</p>
+  </div>
+  <div>
+    <h2>What I did</h2>
+    <p>I redesigned both stores and wrote a theme for each one from scratch. That meant learning how the whole theme system fits together, and keeping two themes in step while each store got its own look. Before launch I checked them for:</p>
+    <ul class="lines">
+      <li><h3 class="big">Phones</h3><p>I went through both stores on real ones, and fixed the layouts that broke</p></li>
+      <li><h3 class="big">Speed</h3><p>Slow pages were one of the reasons to start over</p></li>
+      <li><h3 class="big">Easy reading</h3><p>Some of the text didn't have enough contrast, so I fixed that too</p></li>
+    </ul>
+  </div>
+  <div>
+    <h2>The result</h2>
+    <p>Both stores went live in December 2026. They load faster, they work well on a phone, and I can change things without fighting the theme first.</p>
+  </div>
+</Project>

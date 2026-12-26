@@ -14,3 +14,6 @@ export const site = {
 
 // full years with the same brands, since September 2017. Counted again on every build
 export const years = Math.floor((Date.now() - Date.UTC(2017, 8, 1)) / 31557600000);
+
+// drafts show in the preview on this PC (npm run dev) and never in the published site
+export const ready = item => !item.draft || import.meta.env.MODE !== 'production';

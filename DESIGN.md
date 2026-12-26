@@ -90,6 +90,7 @@ Every page looks at a different spot in the same dragon, so moving through the s
 | Review | Review Sharer | 0.1876044120088252, 0.23373404008687548 | 1.0 / 0.5 |
 | Analytics | Analytics Tool | 0.9890589952476226, -0.37984660127727377 | 0.62 / 0.24 |
 | Blog | Blog list and every post | 1.1, -0.08, the tail | 1.5 / 0.85 |
+| Stores | Store Themes | 0, 0, where the same spiral shows up twice, hooked together | 0.084 / 0.046 |
 | Lost | 404 | Same as Sale, turned further round | 0.42 / 0.2 |
 
 A new spot needs a line in `views` at the top of `dragon-worker.js` too: centre, width of view, shape, where the centre sits on the screen, and the turn.
@@ -117,26 +118,24 @@ The dragon is alive. Jacob asked for this on 2026-12-25, then for more of it, an
 
 | Where | What it does |
 |---|---|
-| Home | Swims. Every spiral coils and uncoils, up to about 70 degrees at its heart, once every 8 seconds. The body sways about 16 pixels on a laptop, and the whole dragon slowly leans in and rolls. A glint of light passes over the scales |
-| About | Swims like home, closer to its heart: one big spiral on each side of the portrait |
-| Blog | Swims like home. On a post it stops when the first screen is scrolled away, and goes on again at the top |
-| Projects list, Review Sharer, Analytics Tool | Swim like home. These are close ups cut off by the frame, so the movement calms down toward the edges. The big fan on Review Sharer also turns to and fro, up to about 23 degrees |
-| Sale Manager | Winds into its spiral forever. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam. It speeds up and slows down as it goes, and the arm flexes up to about 26 degrees |
+| Most pages | A trip into the fractal. The whole dragon grows by up to 45% and turns 10 degrees, 5 on a phone, over 11 seconds, then unwinds. A glint of light passes over the scales. On a post it stops when the first screen is scrolled away |
+| Sale Manager | Winds into its spiral forever, at a steady rate. A spiral in this fractal repeats itself after a 16 degree turn and an 11% zoom, so one still picture gives an endless loop, about 4.5 seconds long, with no visible seam |
 | 404 | Winds into its spiral like Sale Manager. Six little ships fly down the dark lane between its arms, turning and shrinking at the rate the spiral does, so they never leave the lane. One trip takes 48 seconds |
 | With a mouse | The dragon leans a little toward the pointer |
 | Computers, while scrolling | The whole picture also grows to 1.5 times and turns 8 degrees. Home turns left, every other page turns right. 8 is the limit, at 12 a bare corner shows on ultrawide screens. Not on the 404, which is one screen |
 
-How it works: `dragon-worker.js` bends the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. The scroll part is CSS only.
+How it works: `dragon-worker.js` redraws the picture that is already on the page, using the graphics chip, in its own thread so the page never waits for it. `dragon.js` tells it what to do. No video is used, and the picture is not downloaded twice. The scroll part is CSS only.
 
 Rules:
 
+- **The dragon never bends.** It only grows, turns and slides. The first version twisted each spiral, swayed the body and flexed the arm. Jacob said on 2026-12-25 that it looked warped, so all of that is gone. Don't bring it back.
 - The still picture comes first and is always underneath. The movement starts only after the page has finished loading.
 - **There is always a pause button**, "Let the dragon rest" and "Wake the dragon". WCAG asks for one on anything that moves by itself for more than five seconds. The choice is remembered on every page.
 - It never starts for people who prefer reduced motion or save data.
 - 30 pictures a second at most. If a device can't keep up it lowers the detail, and if that isn't enough it goes back to the still picture.
 - Measured on an older Intel graphics chip, UHD 630: 4 to 12 thousandths of a second per picture, out of 33 available.
 - The endless winding only repeats within .26 of the spiral's centre. Past that it tears, so anything further out melts into the page colour. On the wide project picture that is the strip behind the words.
-- The flexing stays inside the largest circle that fits the picture, so it never drags an edge into view.
+- More turn than 10 degrees, or 5 on a phone, brings the edge of the picture into view.
 
 ### Small movements
 
@@ -175,7 +174,7 @@ Rules:
 | Stories | Three short true stories under the numbers | Three columns on a computer |
 | Rows | Projects and posts: name and one line, the whole row is the link | A list on purpose, not cards. On the projects page the names are bigger and in teal, with one or two sentences more |
 | Portrait | Cut out, standing in front of the dragon, sweater fading at the edge | Light and dark versions |
-| Three steps | Sale Manager: $40, $32, $40. Analytics Tool: $200, $600, $3 | `Steps.astro`. One of the three is the point, big and teal. Four letters or fewer fit. Made up amounts say "Example" under them |
+| Three steps | Sale Manager: $40, $32, $40. Analytics Tool: $200, $600, $3. Store Themes: 0, 2, Dec | `Steps.astro`. One of the three is the point, big and teal. Four letters or fewer fit. Made up amounts say "Example" under them |
 | Echo | Review Sharer: the same review three times, smaller each time | Lives in that page. Every strong project gets one figure that explains it, drawn in type and rules |
 | Story parts | What was wrong, What I did, The result | Same three headings on every project page |
 | Next | One link in large type: the next project, or the newer and older post | `Next.astro`. `small` for post titles, 46 px on a computer and 32 on a phone |
